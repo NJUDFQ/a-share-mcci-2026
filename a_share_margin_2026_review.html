@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026年A股两融余额周期复盘与反向拥挤度分析</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #94a3b8;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --red: #dc2626;
+    --green: #059669;
+    --amber: #d97706;
+    --violet: #7c3aed;
+    --cyan: #0891b2;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 14px rgba(15,23,42,0.04);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 60px; }
+  .top-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px;
+    margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .nav-brand { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-link {
+    text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--muted);
+    padding: 6px 12px; border-radius: 8px; border: 1px solid transparent; transition: all .15s;
+  }
+  .nav-link:hover { background: #f1f5f9; color: var(--ink); }
+  .nav-link.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; font-weight: 700; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.16);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .hero p.sub { margin: 0; color: #cbd5e1; font-size: 14px; max-width: 860px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+    color: #f1f5f9; font-size: 12px; padding: 4px 10px; border-radius: 999px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .kpi .val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi .det { font-size: 11.5px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .up { color: var(--red); }
+  .dn { color: var(--green); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .card-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
+  .card-desc { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-group { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; gap: 2px; }
+  .btn {
+    border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+    padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all .15s;
+  }
+  .btn:hover { color: var(--ink); }
+  .btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; align-items: center; }
+  .toggle-chip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff;
+    cursor: pointer; user-select: none; transition: all .15s;
+  }
+  .toggle-chip.off { opacity: 0.42; background: #f8fafc; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .chart-box { position: relative; width: 100%; overflow: hidden; }
+  svg.chart { width: 100%; height: auto; display: block; user-select: none; }
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 9999; display: none;
+    background: rgba(15, 23, 42, 0.96); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 10px 12px; font-size: 12px; min-width: 245px; max-width: 330px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28); font-variant-numeric: tabular-nums;
+  }
+  .tt-date { font-weight: 700; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 5px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .tt-row { display: flex; justify-content: space-between; gap: 12px; margin: 2px 0; }
+  .tt-evt { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.2); color: #fde68a; font-size: 11.5px; line-height: 1.4; }
+
+  .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+  @media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 11.5px; }
+  tr:hover td { background: #f8fafc; }
+  .table-scroll { overflow-x: auto; }
+
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-amber { background: #fef3c7; color: #b45309; }
+  .badge-green { background: #d1fae5; color: #047857; }
+  .badge-teal { background: #ccfbf1; color: #0f766e; }
+  .badge-slate { background: #e2e8f0; color: #334155; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+
+  .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 1024px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .timeline { grid-template-columns: 1fr; } }
+  .tl-item {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #fcfcfd;
+    border-top: 3px solid var(--primary);
+  }
+  .tl-item.hot { border-top-color: var(--red); }
+  .tl-item.cool { border-top-color: var(--green); }
+  .tl-item.turn { border-top-color: var(--amber); }
+  .tl-date { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .tl-title { font-size: 14px; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
+  .tl-body { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+  .callout {
+    background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0;
+    font-size: 13px; color: var(--ink); margin-top: 14px;
+  }
+  .callout strong { color: var(--primary); }
+  .mcci-panel { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; align-items: stretch; }
+  @media (max-width: 960px) { .mcci-panel { grid-template-columns: 1fr; } }
+  .formula-box { background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 16px 18px; font-size: 12.5px; }
+  .formula-box code { color: #93c5fd; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+  .factor-bars { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .fbar-row { display: grid; grid-template-columns: 155px 1fr 110px; gap: 10px; align-items: center; font-size: 12.5px; }
+  .fbar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .fbar-fill { height: 100%; border-radius: 999px; transition: width .2s; }
+  footer {
+    text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <div class="nav-brand">📊 2026 A股两融反向拥挤度（MCCI）研究矩阵</div>
+    <div class="nav-links">
+      <a class="nav-link active" href="a_share_margin_2026_review.html">全市场大势 v1</a>
+      <a class="nav-link" href="a_share_mcci_v2_2026_review.html">MCCI v2.0 微观融合复盘</a>
+      <a class="nav-link" href="june_july_2026_tech_review.html">专题：6–7月科技极致复盘</a>
+      <a class="nav-link" href="regime_playbook_2026.html">三大窗口对照</a>
+      <a class="nav-link" href="dec_2026_outlook.html">12月下旬诊断</a>
+      <a class="nav-link" href="zjxc_300308_mcci_2026.html">个股标杆：中际旭创 (300308)</a>
+      <a class="nav-link" href="sw_electronics_mcci_2026.html">行业专题：申万电子 (801080)</a>
+      <a class="nav-link" href="sw_telecom_mcci_2026.html">行业专题：申万通信 (801770)</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>2026年 A股两融余额周期复盘与“反向拥挤度”实战看板</h1>
+        <p class="sub">
+          全景追踪沪深北两市融资融券资金从“2.54万亿开年 → 3.03万亿历史峰值 → 2.13万亿深度去杠杆 → 2.23万亿年末修复”的完整演化，并叠加<strong>上证指数、创业板指、科创50</strong>三大指数验证极端水位的反向预警效力。
+        </p>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span class="pill">两融区间：2025-12-31 至 2026-12-15 (230个交易日)</span>
+      <span class="pill">指数区间：2025-12-31 至 2026-12-16 (232个交易日)</span>
+      <span class="pill">数据源：Wind EDB · Tushare Pro 中转 · 公开监管与市场信息</span>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">最新两融余额 (12-15)</div>
+      <div class="val">22,310.65 亿</div>
+      <div class="det">年初至今 <span class="dn">-3,096.12亿 (-12.19%)</span></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">年内极值跨度</div>
+      <div class="val">30,329 / 21,346</div>
+      <div class="det">06-25 峰值 → 11-26 谷底 (<span class="dn">-29.62%</span>)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">累计融资买还规模</div>
+      <div class="val">51.35 / 51.72 万亿</div>
+      <div class="det">累计净偿还 <span class="dn">-3,725.22 亿</span></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">融券余额与余量 (12-15)</div>
+      <div class="val">298.14 亿 / 46.19亿股</div>
+      <div class="det">金额 <span class="up">+80.35%</span> · 股数 <span class="up">+52.25%</span></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">指数同步相关性 (r)</div>
+      <div class="val">创 0.969 · 沪 0.814</div>
+      <div class="det">科创50 r=0.806（高度绑定成长股）</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">三大指数年初至今 (12-16)</div>
+      <div class="val">创 -26.35% · 科 -0.03%</div>
+      <div class="det">上证 <span class="dn">-8.74%</span> · 创/科 11-26后显著反弹</div>
+    </div>
+  </section>
+
+  <!-- Chart 1: Main Margin + 3 Indices Overlay -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">一、两融余额与三大行情指数叠加走势（含过热 / 出清拥挤带）</h2>
+        <p class="card-desc">默认使用“基准=100归一化”对比弹性；可切换“双轴原始点位（左轴两融亿元，右轴指数）”或单独勾选上证/创业板/科创50。</p>
+      </div>
+      <div class="controls">
+        <div class="btn-group" id="modeBtns">
+          <button class="btn active" data-mode="norm">归一化对比 (=100)</button>
+          <button class="btn" data-mode="raw">双轴原始点位</button>
+        </div>
+        <div class="btn-group" id="rangeBtns">
+          <button class="btn active" data-range="all">全年</button>
+          <button class="btn" data-range="h1">H1冲顶(1-6月)</button>
+          <button class="btn" data-range="jul">7月踩踏(6/15-8/15)</button>
+          <button class="btn" data-range="h2">秋冬出清与修复(9-12月)</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend-row" id="mainLegend">
+      <span class="toggle-chip" data-series="tot"><i class="swatch" style="background:#2563eb"></i>两融余额 (亿元)</span>
+      <span class="toggle-chip" data-series="sse"><i class="swatch" style="background:#0f172a"></i>上证指数 (000001.SH)</span>
+      <span class="toggle-chip" data-series="cyb"><i class="swatch" style="background:#d97706"></i>创业板指 (399006.SZ)</span>
+      <span class="toggle-chip" data-series="kc"><i class="swatch" style="background:#7c3aed"></i>科创50 (000688.SH)</span>
+      <span class="badge badge-red">红色阴影：两融 ≥ 29,500亿 过热拥挤带 (06/17~07/09)</span>
+      <span class="badge badge-green">绿色阴影：两融占比 &lt; 8% 集中冰点带</span>
+    </div>
+    <div class="chart-box">
+      <svg id="mainChart" class="chart" viewBox="0 0 1200 395"></svg>
+      <svg id="crowdChart" class="chart" viewBox="0 0 1200 155" style="margin-top:4px;border-top:1px dashed #e2e8f0"></svg>
+    </div>
+    <div class="callout">
+      <strong>极端水位反向预警全景验证：</strong> 下方副图为基于「余额分位(35%) + 交易占比(25%) + 周转强度(25%) + 20日乖离(15%)」构建的 <strong>0~100 两融反向拥挤度综合指数</strong>（及虚线战术流量拥挤度）。全年 <strong>S1~S6 六次触及极端水位（≥88 过热红线 / ≤8 冰点绿线或阶段流量极值）</strong>，全部提前或精准锁定了上证、创业板、科创50 的关键波段高点与低谷！
+    </div>
+  </section>
+
+  <!-- Chart 2 & 3 -->
+  <section class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">二、资金流向解剖：买-还净流量、交易占比与融券量价</h2>
+          <p class="card-desc">区分“7月高换手集中偿还”与“10月买盘冰冻失血”，并追踪融券余量股数。</p>
+        </div>
+        <div class="btn-group" id="flowTabs">
+          <button class="btn active" data-flow="monthly">月度买还与净流</button>
+          <button class="btn" data-flow="ratio">每日交易占比</button>
+          <button class="btn" data-flow="sec">融券余额vs股数</button>
+        </div>
+      </div>
+      <div class="chart-box">
+        <svg id="flowChart" class="chart" viewBox="0 0 700 320"></svg>
+      </div>
+      <div id="flowCaption" class="callout"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">三、微观持仓分化：AI算力 vs 金融蓝筹 (H2)</h2>
+          <p class="card-desc">6月30日全市场两融余额前二标的的下半年出清对比（亿元）</p>
+        </div>
+      </div>
+      <div class="chart-box">
+        <svg id="stockChart" class="chart" viewBox="0 0 520 320"></svg>
+      </div>
+      <div class="callout">
+        <strong>为何深市回撤远深于沪市？</strong> 6/30 榜首 AI 光模块龙头<strong>中际旭创 (300308.SZ)</strong> 峰谷回撤高达 <strong>-68.09%</strong>（468.98亿 → 149.65亿，最新 174.94亿）；而榜眼<strong>中国平安 (601318.SH)</strong> 仅回撤 <strong>-14.05%</strong>（最新 339.90亿）。科技抱团退潮主导了深市 -32.26% 的峰谷降幅。
+      </div>
+    </div>
+  </section>
+
+  <!-- MCCI 4-Factor Specification & Interactive Inspector -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">多维复合极值指标（MCCI）公式体系与四因子实时解剖仪</h2>
+        <p class="card-desc">点击下方典型拐点日期（或在顶部主图移动鼠标），实时查看当日 4 个正交子因子的分位读数与无未来函数双门禁状态。</p>
+      </div>
+      <div class="btn-group" id="mcciPresetBtns">
+        <button class="btn" data-d="2026-01-14">01-14 早春顶</button>
+        <button class="btn" data-d="2026-04-03">04-03 春季底</button>
+        <button class="btn" data-d="2026-05-11">05-11 沪指顶</button>
+        <button class="btn" data-d="2026-06-25">06-25 3万亿顶</button>
+        <button class="btn" data-d="2026-07-17">07-17 急跌底</button>
+        <button class="btn" data-d="2026-11-20">11-20 极致冰点</button>
+        <button class="btn active" data-d="2026-12-15">12-15 最新水位</button>
+      </div>
+    </div>
+    <div class="mcci-panel">
+      <div class="formula-box">
+        <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;color:#fde68a">MCCI 无未来函数滚动合成 + 双门禁规则</div>
+        <div style="margin-bottom:8px"><code>MCCI_W = 0.35·P(F1) + 0.25·P(F2) + 0.25·P(F3) + 0.15·P(F4)</code></div>
+        <div style="color:#cbd5e1;line-height:1.6">
+          • <b>F1 存量负载(35%)</b>：两融余额（跨年实盘用 两融/流通市值）<br/>
+          • <b>F2 交易拥挤(25%)</b>：两融日交易额 / A股总成交额 (%)<br/>
+          • <b>F3 内生换手(25%)</b>：当日融资买入 / 融资余额 (%) <span style="color:#6ee7b7">[防钝化核心]</span><br/>
+          • <b>F4 短期乖离(15%)</b>：(两融余额 / MA20 - 1) × 100%<br/>
+          <hr style="border:0;border-top:1px dashed rgba(255,255,255,0.18);margin:8px 0"/>
+          <span style="color:#fca5a5">▼ 逃顶门禁：</span><code>WF120 ≥ 88 且 F2 ≥ 10.2% 且 F3 ≥ 11.0%</code> (全年10日)<br/>
+          <span style="color:#6ee7b7">▲ 抄底门禁：</span><code>WF120 ≤  8 且 F2 ≤ 7.65% 且 F3 ≤  5.0%</code> (全年3日)
+        </div>
+      </div>
+      <div>
+        <div id="mcciHead" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e2e8f0"></div>
+        <div id="mcciBars" class="factor-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Contrarian Crowding Backtest & 6 Signals -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">四、“反向拥挤度”极端水位提前预警高点与低谷实证（S1~S6 拐点复盘 + 胜率回测）</h2>
+        <p class="card-desc">当两融综合拥挤度或战术流量进入极端水位（顶分位 ≥88 / 底分位 ≤7~12）时，对三大指数高点逃顶与低谷抄底的前瞻预警表现。</p>
+      </div>
+      <div class="btn-group" id="fwdBtns">
+        <button class="btn" data-fwd="5">未来 5 日</button>
+        <button class="btn active" data-fwd="10">未来 10 日</button>
+        <button class="btn" data-fwd="20">未来 20 日</button>
+      </div>
+    </div>
+    <div class="table-scroll" style="margin-bottom:16px">
+      <table id="signalsTable"></table>
+    </div>
+    <div class="table-scroll">
+      <table id="backtestTable"></table>
+    </div>
+    <div class="callout">
+      <strong>核心实证结论：</strong> ① <strong>高点提前预警（S1 / S3 / S4）</strong>：流量与规模极度拥挤分别提前 <strong>10~11日</strong> 预警早春高点、提前 <strong>5日</strong> 预警 5月沪指大顶、提前 <strong>5~8日</strong> 预警 6月末创/科大顶（两融 ≥ 29,500亿后 20日沪创上涨胜率 <strong>0.0%</strong>，创指均跌 -16.12%、科创50均跌 -14.47%）；② <strong>低谷提前预警（S2 / S5 / S6）</strong>：4/03 流量极寒锁定 Q2 科创+75.8% 主升起点；7/17 战术出清提前 <strong>9日</strong> 预警 8月创/科反弹；11/19~20 综合拥挤度跌入 <strong>≤7 分极致冰点</strong>（买入破千亿+占比7.05%），提前 <strong>3~4日</strong> 预警全年大底，此后 <strong>未来 10 个交易日三大指数上涨胜率全部达到 100.0%</strong>（科创50均涨 <strong>+13.60%</strong>、创业板均涨 <strong>+6.56%</strong>、沪指均涨 <strong>+3.61%</strong>）。
+    </div>
+  </section>
+
+  <!-- Section 5: Public Info + 6-Phase Review Timeline -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">五、基于公开市场信息的 2026 年两融六阶段深度复盘</h2>
+        <p class="card-desc">整合交易所监管调整、行业资金流向与风险缓冲区数据还原全年拐点</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item turn">
+        <div class="tl-date"><span>阶段一 · 2026-01</span><span class="badge badge-amber">政策急刹车</span></div>
+        <h3 class="tl-title">开年冲高与保证金上调至 100%</h3>
+        <p class="tl-body">开年增量快速入场，<strong>01-14</strong> 融资买入达全年峰值 <strong>4,508.32亿</strong>。同日经证监会批准，沪深北交易所宣布将融资最低保证金比例由 <strong>80% 上调至 100%</strong>（01-19 实施），有效遏制过度杠杆，1-28 阶段见顶 27,426.10亿。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date"><span>阶段二 · 2026-02 ~ 04-03</span><span class="badge badge-slate">休整蓄势</span></div>
+        <h3 class="tl-title">监管消化期，二三月份缩量拉锯</h3>
+        <p class="tl-body">新政落地后，2月、3月两融分别净流出 460.71亿、605.49亿，两融周转率由 11.92% 回落至 8.10%，<strong>04-03</strong> 回踩阶段低点 25,807.98亿（科创50 跌至 1,256.21 点），为二季度主升腾出杠杆空间。</p>
+      </div>
+      <div class="tl-item hot">
+        <div class="tl-date"><span>阶段三 · 04-03 ~ 06-30</span><span class="badge badge-red">3万亿时代</span></div>
+        <h3 class="tl-title">AI算力硬科技抱团，历史首破 3 万亿</h3>
+        <p class="tl-body">上半年申万电子融资净买 <strong>2,697亿</strong>、通信净买 <strong>710亿</strong>，前十大重仓科技占七席。<strong>06-23</strong> 两融历史首破 3万亿（占流通市值 2.83%，担保比例 296.44% 远高于140%警戒线），<strong>06-25</strong> 创指与两融双双见顶 30,329.64亿。</p>
+      </div>
+      <div class="tl-item hot">
+        <div class="tl-date"><span>阶段四 · 07-01 ~ 07-30</span><span class="badge badge-red">集中去杠杆</span></div>
+        <h3 class="tl-title">中报检验与获利了结，7月骤降 4,091 亿</h3>
+        <p class="tl-body">创指/科创高估值获利盘松动，7月全月净偿还 <strong>-4,225亿</strong>。<strong>07-17</strong> 沪指跌至 3,764点、创指单日大跌，触发年内最大单日融资净偿还 <strong>-799.28亿</strong>（两融日降 -811.10亿），高拥挤科技筹码剧烈出清。</p>
+      </div>
+      <div class="tl-item cool">
+        <div class="tl-date"><span>阶段五 · 08 ~ 11-26</span><span class="badge badge-green">融券扩容与冰点</span></div>
+        <h3 class="tl-title">中报排雷融券升 +85%，买盘冰冻探底</h3>
+        <p class="tl-body">8月起机构借融券套保与个股排雷需求升温，融券余量由 7月末 36.15亿股跳增至 11-26 的 <strong>48.84亿股</strong>（余额突破 300亿）。9~11月买盘枯竭（10月周转仅 5.20%），<strong>11-20</strong> 买入破千亿且占比 <strong>7.05%</strong> 提前预警，11-26 余额探底 21,346.35亿。</p>
+      </div>
+      <div class="tl-item turn">
+        <div class="tl-date"><span>阶段六 · 11-22 ~ 12-16</span><span class="badge badge-blue">政策托底修复</span></div>
+        <h3 class="tl-title">保证金调回 80%，12月企稳 2.23 万亿</h3>
+        <p class="tl-body"><strong>11-22</strong> 沪深北宣布融资保证金下限由 <strong>100% 调降至 80%</strong>（11-30 正式施行）。11-27 科创50 暴涨 <strong>+15.07%</strong>，11-30 净买入创年内极值 <strong>+573.64亿</strong>（占比 11.85%）。12月迄今余额稳于 2.23 万亿箱体，12-16 创指放量三连阳。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Monthly Table -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">六、2026 年月度两融全景明细表</h2>
+        <p class="card-desc">单位：亿元（除交易占比、周转率与股数外）</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table id="monthlyTable"></table>
+    </div>
+  </section>
+
+  <footer>
+    数据来源于万得 Wind 金融数据服务及 Tushare 中转服务，公开政策与行业流向信息整理自证券时报、每日经济新闻、沪深北交易所公告及公开财经报道。<br />
+    生成时间：2026-12-16 · 仅作量化复盘与市场研究参考，不构成任何投资建议。
+  </footer>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+const RAW = {"dataset":[{"d":"2025-12-31","tot":25406.77,"fin":25241.46,"sec":165.31,"buy":2178.28,"repay":2324.74,"net":-146.46,"ratio":10.57,"rqyl":30.34,"sh":12799.16,"sz":12527.99,"bj":79.68,"sse":3968.84,"cyb":3203.17,"kc":1344.2,"sseTurn":8295,"cybTurn":5437,"kcTurn":493,"turn":8.63,"bias20":0},{"d":"2026-01-05","tot":25606.62,"fin":25434.31,"sec":172.31,"buy":2905.52,"repay":2724.87,"net":180.65,"ratio":11.36,"rqyl":30.71,"sh":12886.02,"sz":12639.08,"bj":81.38,"sse":4023.42,"cyb":3294.55,"kc":1403.41,"sseTurn":10673,"cybTurn":6962,"kcTurn":812,"turn":11.42,"bias20":0.39,"pTot":21.3,"pRatio":98.3,"pTurn":88.3,"pBias":64.8,"crowd":63.8,"tac":87.6},{"d":"2026-01-06","tot":25799.01,"fin":25623.05,"sec":175.96,"buy":3280.08,"repay":3090.38,"net":189.7,"ratio":11.61,"rqyl":30.88,"sh":12977.05,"sz":12739.06,"bj":82.89,"sse":4083.67,"cyb":3319.29,"kc":1429.3,"sseTurn":11758,"cybTurn":7565,"kcTurn":808,"turn":12.8,"bias20":0.76,"pTot":22.6,"pRatio":99.1,"pTurn":96.5,"pBias":68.7,"crowd":67.1,"tac":92},{"d":"2026-01-07","tot":26047.36,"fin":25872,"sec":175.36,"buy":3304.45,"repay":3055.01,"net":249.44,"ratio":11.49,"rqyl":30.82,"sh":13100.1,"sz":12865.06,"bj":82.26,"sse":4085.77,"cyb":3329.69,"kc":1443.39,"sseTurn":11974,"cybTurn":7570,"kcTurn":871,"turn":12.77,"bias20":1.29,"pTot":25.7,"pRatio":98.7,"pTurn":95.7,"pBias":74.3,"crowd":68.7,"tac":92.6},{"d":"2026-01-08","tot":26206.01,"fin":26031.43,"sec":174.58,"buy":3118.69,"repay":2958.79,"net":159.9,"ratio":11.06,"rqyl":30.66,"sh":13177.58,"sz":12944.64,"bj":83.87,"sse":4082.98,"cyb":3302.31,"kc":1455.17,"sseTurn":11832,"cybTurn":7503,"kcTurn":992,"turn":11.98,"bias20":1.52,"pTot":32.6,"pRatio":97.4,"pTurn":92.2,"pBias":76.5,"crowd":70.3,"tac":91.1},{"d":"2026-01-09","tot":26275.91,"fin":26099.21,"sec":176.7,"buy":3447.28,"repay":3378.57,"net":68.71,"ratio":10.96,"rqyl":30.18,"sh":13212.13,"sz":12979.4,"bj":84.48,"sse":4120.43,"cyb":3327.81,"kc":1475.97,"sseTurn":12892,"cybTurn":8721,"kcTurn":910,"turn":13.21,"bias20":1.49,"pTot":34.3,"pRatio":96.1,"pTurn":97.8,"pBias":75.7,"crowd":71.8,"tac":92.7},{"d":"2026-01-12","tot":26740.49,"fin":26559.71,"sec":180.78,"buy":4263.4,"repay":3864.11,"net":399.3,"ratio":11.72,"rqyl":30.67,"sh":13400.75,"sz":13250.71,"bj":89.16,"sse":4165.29,"cyb":3388.34,"kc":1511.84,"sseTurn":14462,"cybTurn":10858,"kcTurn":1066,"turn":16.05,"bias20":2.8,"pTot":61.7,"pRatio":99.6,"pTurn":99.6,"pBias":87.8,"crowd":84.6,"tac":97.2},{"d":"2026-01-13","tot":26829.77,"fin":26653.71,"sec":176.06,"buy":4042.99,"repay":3948.32,"net":94.67,"ratio":10.95,"rqyl":30.15,"sh":13431.01,"sz":13307.81,"bj":91.11,"sse":4138.76,"cyb":3321.89,"kc":1469.57,"sseTurn":14816,"cybTurn":10777,"kcTurn":1044,"turn":15.17,"bias20":2.74,"pTot":63,"pRatio":95.7,"pTurn":99.1,"pBias":86.1,"crowd":83.7,"tac":95.1},{"d":"2026-01-14","tot":26982,"fin":26806.04,"sec":175.96,"buy":4508.32,"repay":4355.35,"net":152.97,"ratio":11.34,"rqyl":30.09,"sh":13513.1,"sz":13376.36,"bj":92.85,"sse":4126.09,"cyb":3349.14,"kc":1500.91,"sseTurn":16070,"cybTurn":11515,"kcTurn":1239,"turn":16.82,"bias20":2.94,"pTot":65.2,"pRatio":97.8,"pTurn":100,"pBias":89.1,"crowd":85.6,"tac":96.9},{"d":"2026-01-15","tot":27187.27,"fin":27012.16,"sec":175.11,"buy":3170.86,"repay":2964.21,"net":206.64,"ratio":10.82,"rqyl":29.77,"sh":13604.3,"sz":13491.83,"bj":91.38,"sse":4112.6,"cyb":3367.92,"kc":1493.94,"sseTurn":11759,"cybTurn":8413,"kcTurn":958,"turn":11.74,"bias20":3.34,"pTot":70.9,"pRatio":93.9,"pTurn":90.4,"pBias":93.5,"crowd":84.9,"tac":92.4},{"d":"2026-01-16","tot":27315.03,"fin":27144.06,"sec":170.97,"buy":3357.1,"repay":3224.94,"net":132.16,"ratio":11.01,"rqyl":28.91,"sh":13731.98,"sz":13493.58,"bj":89.81,"sse":4101.91,"cyb":3361.02,"kc":1514.07,"sseTurn":13380,"cybTurn":8392,"kcTurn":1168,"turn":12.37,"bias20":3.47,"pTot":76.1,"pRatio":97,"pTurn":94.8,"pBias":94.3,"crowd":88.7,"tac":95.6},{"d":"2026-01-19","tot":27231.49,"fin":27059.03,"sec":172.46,"buy":2674.21,"repay":2758.83,"net":-84.62,"ratio":9.82,"rqyl":29.15,"sh":13721.89,"sz":13418.74,"bj":91.12,"sse":4114,"cyb":3337.61,"kc":1506.86,"sseTurn":11901,"cybTurn":7092,"kcTurn":933,"turn":9.88,"bias20":2.88,"pTot":72.6,"pRatio":72.6,"pTurn":73.5,"pBias":88.3,"crowd":75.2,"tac":76.1},{"d":"2026-01-20","tot":27093.38,"fin":26919.88,"sec":173.49,"buy":2634.74,"repay":2773.41,"net":-138.67,"ratio":9.43,"rqyl":29.61,"sh":13644.95,"sz":13358.87,"bj":89.76,"sse":4113.65,"cyb":3277.98,"kc":1482.99,"sseTurn":12215,"cybTurn":7027,"kcTurn":978,"turn":9.79,"bias20":2.17,"pTot":67.8,"pRatio":56.5,"pTurn":73,"pBias":80.4,"crowd":68.2,"tac":67.9},{"d":"2026-01-21","tot":27211.52,"fin":27036.9,"sec":174.62,"buy":2679.24,"repay":2483.93,"net":115.46,"ratio":10.24,"rqyl":29.31,"sh":13746.08,"sz":13373.67,"bj":90.48,"sse":4116.94,"cyb":3295.52,"kc":1535.39,"sseTurn":11802,"cybTurn":6512,"kcTurn":1173,"turn":9.91,"bias20":2.43,"pTot":72.2,"pRatio":86.5,"pTurn":74.8,"pBias":83,"crowd":78,"tac":81.1},{"d":"2026-01-22","tot":27248.88,"fin":27075.08,"sec":173.8,"buy":2679.03,"repay":2640.76,"net":38.27,"ratio":9.89,"rqyl":29.11,"sh":13767.95,"sz":13391.33,"bj":89.85,"sse":4122.58,"cyb":3328.65,"kc":1541.64,"sseTurn":12018,"cybTurn":6815,"kcTurn":1145,"turn":9.89,"bias20":2.39,"pTot":74.3,"pRatio":74.8,"pTurn":74.3,"pBias":82.6,"crowd":75.7,"tac":76.2},{"d":"2026-01-23","tot":27234.49,"fin":27061.04,"sec":173.45,"buy":3027.63,"repay":3040.94,"net":-13.31,"ratio":9.73,"rqyl":28.35,"sh":13770.38,"sz":13374.45,"bj":89.93,"sse":4136.16,"cyb":3349.5,"kc":1553.71,"sseTurn":13369,"cybTurn":8169,"kcTurn":1108,"turn":11.19,"bias20":2.19,"pTot":73.5,"pRatio":69.1,"pTurn":85.2,"pBias":80.9,"crowd":76.4,"tac":77.9},{"d":"2026-01-26","tot":27254.11,"fin":27079.83,"sec":174.28,"buy":3103.63,"repay":3084.38,"net":19.25,"ratio":9.49,"rqyl":28.83,"sh":13785.02,"sz":13380.19,"bj":89.19,"sse":4132.61,"cyb":3319.15,"kc":1532.8,"sseTurn":14519,"cybTurn":8385,"kcTurn":1089,"turn":11.46,"bias20":2.13,"pTot":74.8,"pRatio":58.7,"pTurn":88.7,"pBias":80,"crowd":75,"tac":75},{"d":"2026-01-27","tot":27233.6,"fin":27058.63,"sec":174.97,"buy":2784.97,"repay":2805.68,"net":-20.71,"ratio":9.57,"rqyl":28.99,"sh":13772.62,"sz":13371.73,"bj":89.55,"sse":4139.9,"cyb":3342.6,"kc":1555.98,"sseTurn":12894,"cybTurn":7450,"kcTurn":1021,"turn":10.29,"bias20":1.93,"pTot":73,"pRatio":63.9,"pTurn":79.6,"pBias":79.6,"crowd":73.4,"tac":73.3},{"d":"2026-01-28","tot":27426.1,"fin":27252.17,"sec":173.93,"buy":2955.34,"repay":2761.17,"net":194.17,"ratio":9.9,"rqyl":28.49,"sh":13907.58,"sz":13429.24,"bj":89.61,"sse":4151.24,"cyb":3323.56,"kc":1554.8,"sseTurn":13655,"cybTurn":7442,"kcTurn":1046,"turn":10.84,"bias20":2.51,"pTot":77.4,"pRatio":75.2,"pTurn":83,"pBias":83.5,"crowd":79.2,"tac":80},{"d":"2026-01-29","tot":27393.27,"fin":27221.87,"sec":171.41,"buy":3122.75,"repay":3152.49,"net":-29.74,"ratio":9.61,"rqyl":28.02,"sh":13879.34,"sz":13424.89,"bj":89.39,"sse":4157.98,"cyb":3304.51,"kc":1507.64,"sseTurn":14858,"cybTurn":7895,"kcTurn":986,"turn":11.47,"bias20":2.27,"pTot":77,"pRatio":65.7,"pTurn":89.1,"pBias":81.7,"crowd":77.9,"tac":78.3,"wf":60.3,"dualGate":0},{"d":"2026-01-30","tot":27152.51,"fin":26986.42,"sec":166.09,"buy":2669.79,"repay":2904.92,"net":-235.13,"ratio":9.36,"rqyl":27.85,"sh":13741.11,"sz":13323.63,"bj":88.13,"sse":4117.95,"cyb":3346.36,"kc":1509.4,"sseTurn":12699,"cybTurn":7261,"kcTurn":930,"turn":9.89,"bias20":1.04,"pTot":69.6,"pRatio":53.5,"pTurn":74.3,"pBias":71.3,"crowd":67,"tac":65.4,"wf":28.3,"dualGate":0},{"d":"2026-02-02","tot":27090.84,"fin":26926.64,"sec":164.19,"buy":2418.66,"repay":2478.32,"net":-59.65,"ratio":9.33,"rqyl":28.71,"sh":13728.63,"sz":13274.91,"bj":87.33,"sse":4015.75,"cyb":3264.11,"kc":1450.9,"sseTurn":11635,"cybTurn":6769,"kcTurn":866,"turn":8.98,"bias20":0.53,"pTot":67.4,"pRatio":50.9,"pTurn":60,"pBias":67.4,"crowd":61.4,"tac":57.8,"wf":21.4,"dualGate":0},{"d":"2026-02-03","tot":27065.4,"fin":26898.27,"sec":167.12,"buy":2443.36,"repay":2477.13,"net":-33.77,"ratio":9.56,"rqyl":28.3,"sh":13685.83,"sz":13291.92,"bj":87.88,"sse":4067.74,"cyb":3324.89,"kc":1471.07,"sseTurn":11107,"cybTurn":6773,"kcTurn":988,"turn":9.08,"bias20":0.2,"pTot":66.5,"pRatio":62.6,"pTurn":61.3,"pBias":59.6,"crowd":63.2,"tac":61.5,"wf":25.2,"dualGate":0},{"d":"2026-02-04","tot":26928.68,"fin":26758.85,"sec":169.83,"buy":2242.61,"repay":2381.59,"net":-138.99,"ratio":9,"rqyl":28.7,"sh":13598.65,"sz":13242.6,"bj":87.47,"sse":4102.2,"cyb":3311.51,"kc":1453.48,"sseTurn":10635,"cybTurn":6756,"kcTurn":766,"turn":8.38,"bias20":-0.47,"pTot":64.3,"pRatio":37.4,"pTurn":53,"pBias":47.8,"crowd":52.3,"tac":45.7,"wf":15.9,"dualGate":0},{"d":"2026-02-05","tot":26808.45,"fin":26640.54,"sec":167.92,"buy":1983.77,"repay":2101.36,"net":-117.59,"ratio":9.09,"rqyl":28.83,"sh":13547.7,"sz":13174.17,"bj":86.73,"sse":4075.92,"cyb":3260.28,"kc":1432.52,"sseTurn":9470,"cybTurn":5523,"kcTurn":677,"turn":7.45,"bias20":-1.02,"pTot":62.6,"pRatio":45.2,"pTurn":39.1,"pBias":38.3,"crowd":48.7,"tac":41.4,"wf":14.8,"dualGate":0},{"d":"2026-02-06","tot":26636.69,"fin":26470.32,"sec":166.37,"buy":1902.71,"repay":2072.58,"net":-169.86,"ratio":8.84,"rqyl":28.63,"sh":13470.36,"sz":13079.62,"bj":86.62,"sse":4065.58,"cyb":3236.46,"kc":1422.41,"sseTurn":8987,"cybTurn":5607,"kcTurn":623,"turn":7.19,"bias20":-1.72,"pTot":54.8,"pRatio":29.1,"pTurn":34.3,"pBias":28.3,"crowd":39.3,"tac":31,"wf":11.9,"dualGate":0},{"d":"2026-02-09","tot":26643.95,"fin":26475.54,"sec":168.41,"buy":2159.47,"repay":2153.95,"net":5.52,"ratio":9.54,"rqyl":28.42,"sh":13475.12,"sz":13081.01,"bj":87.87,"sse":4123.09,"cyb":3332.77,"kc":1458.16,"sseTurn":9497,"cybTurn":6393,"kcTurn":729,"turn":8.16,"bias20":-1.68,"pTot":55.2,"pRatio":61.3,"pTurn":50,"pBias":28.7,"crowd":51.4,"tac":50.3,"wf":21.6,"dualGate":0},{"d":"2026-02-10","tot":26604.68,"fin":26437.26,"sec":167.42,"buy":1920.11,"repay":1959.15,"net":-39.04,"ratio":9.07,"rqyl":28.33,"sh":13459.14,"sz":13058.69,"bj":86.92,"sse":4128.37,"cyb":3320.54,"kc":1471.5,"sseTurn":8822,"cybTurn":5926,"kcTurn":684,"turn":7.26,"bias20":-1.78,"pTot":52.2,"pRatio":42.2,"pTurn":35.7,"pBias":27.8,"crowd":41.9,"tac":36.7,"wf":13.7,"dualGate":0},{"d":"2026-02-11","tot":26444.27,"fin":26278.08,"sec":166.19,"buy":1800.1,"repay":1958.98,"net":-158.88,"ratio":9.03,"rqyl":28.14,"sh":13370.89,"sz":12987.01,"bj":86.44,"sse":4131.99,"cyb":3284.74,"kc":1455.11,"sseTurn":8226,"cybTurn":5603,"kcTurn":486,"turn":6.85,"bias20":-2.28,"pTot":40,"pRatio":38.3,"pTurn":30.4,"pBias":26.1,"crowd":35.1,"tac":32.7,"wf":12.4,"dualGate":0},{"d":"2026-02-12","tot":26455.94,"fin":26293.2,"sec":162.73,"buy":2156.95,"repay":2141.54,"net":15.41,"ratio":10,"rqyl":27.67,"sh":13414.21,"sz":12954.4,"bj":87.4,"sse":4134.02,"cyb":3328.06,"kc":1480.99,"sseTurn":8980,"cybTurn":6135,"kcTurn":693,"turn":8.2,"bias20":-2.1,"pTot":40.9,"pRatio":78.3,"pTurn":50.4,"pBias":27,"crowd":50.5,"tac":56.9,"wf":30.3,"dualGate":0},{"d":"2026-02-13","tot":25881.16,"fin":25723.61,"sec":157.54,"buy":1791.68,"repay":2360.72,"net":-569.05,"ratio":9,"rqyl":27.46,"sh":13113.7,"sz":12683.88,"bj":83.67,"sse":4082.07,"cyb":3275.96,"kc":1470.33,"sseTurn":8468,"cybTurn":5421,"kcTurn":616,"turn":6.97,"bias20":-3.97,"pTot":23.9,"pRatio":37.4,"pTurn":32.2,"pBias":17.8,"crowd":28.4,"tac":31.4,"wf":9,"dualGate":0},{"d":"2026-02-24","tot":26227.45,"fin":26062.48,"sec":164.97,"buy":2270.06,"repay":1930.86,"net":339.2,"ratio":10,"rqyl":28.13,"sh":13280.4,"sz":12861.99,"bj":85.18,"sse":4117.41,"cyb":3308.26,"kc":1465.37,"sseTurn":9386,"cybTurn":5934,"kcTurn":689,"turn":8.71,"bias20":-2.51,"pTot":33,"pRatio":78.3,"pTurn":55.7,"pBias":24.8,"crowd":48.8,"tac":58.6,"wf":32.1,"dualGate":0},{"d":"2026-02-25","tot":26466.13,"fin":26298.84,"sec":167.29,"buy":2465.84,"repay":2229.24,"net":236.6,"ratio":9.97,"rqyl":28.03,"sh":13421.04,"sz":12960,"bj":85.22,"sse":4147.23,"cyb":3354.82,"kc":1473.28,"sseTurn":10860,"cybTurn":6222,"kcTurn":700,"turn":9.38,"bias20":-1.5,"pTot":42.2,"pRatio":77,"pTurn":67,"pBias":30,"crowd":55.3,"tac":63.6,"wf":39.5,"dualGate":0},{"d":"2026-02-26","tot":26670.26,"fin":26499.53,"sec":170.74,"buy":2561.62,"repay":2358.26,"net":203.36,"ratio":10.06,"rqyl":28.66,"sh":13514.2,"sz":13070.41,"bj":85.79,"sse":4146.63,"cyb":3344.98,"kc":1485.86,"sseTurn":10672,"cybTurn":6928,"kcTurn":836,"turn":9.67,"bias20":-0.64,"pTot":57.8,"pRatio":81.3,"pTurn":70.9,"pBias":43,"crowd":64.7,"tac":69.5,"wf":46.3,"dualGate":0},{"d":"2026-02-27","tot":26691.8,"fin":26518.4,"sec":173.4,"buy":2428.89,"repay":2409.41,"net":19.48,"ratio":9.73,"rqyl":28.75,"sh":13525.55,"sz":13080.34,"bj":86.09,"sse":4162.88,"cyb":3310.3,"kc":1488.02,"sseTurn":10724,"cybTurn":6628,"kcTurn":784,"turn":9.16,"bias20":-0.46,"pTot":59.6,"pRatio":69.1,"pTurn":64.8,"pBias":48.3,"crowd":61.6,"tac":63.2,"wf":41.8,"dualGate":0},{"d":"2026-03-02","tot":26740.05,"fin":26562.76,"sec":177.29,"buy":2796.43,"repay":2751.89,"net":44.54,"ratio":9.22,"rqyl":29.25,"sh":13557.16,"sz":13098.4,"bj":84.52,"sse":4182.59,"cyb":3294.16,"kc":1464.77,"sseTurn":13459,"cybTurn":7384,"kcTurn":793,"turn":10.53,"bias20":-0.19,"pTot":61.3,"pRatio":48.7,"pTurn":81.3,"pBias":51.7,"crowd":61.7,"tac":62.3,"wf":42.1,"dualGate":0},{"d":"2026-03-03","tot":26513,"fin":26337.74,"sec":175.25,"buy":2820.57,"repay":3045.27,"net":-224.7,"ratio":8.98,"rqyl":29.71,"sh":13457.79,"sz":12971.04,"bj":84.28,"sse":4122.68,"cyb":3209.48,"kc":1388.41,"sseTurn":14258,"cybTurn":7505,"kcTurn":882,"turn":10.71,"bias20":-0.9,"pTot":44.8,"pRatio":35.7,"pTurn":81.7,"pBias":40.4,"crowd":51.1,"tac":55,"wf":32.3,"dualGate":0},{"d":"2026-03-04","tot":26426.66,"fin":26254.78,"sec":171.88,"buy":2114.27,"repay":2196.89,"net":-82.62,"ratio":8.9,"rqyl":29.28,"sh":13432.43,"sz":12910.64,"bj":83.81,"sse":4082.47,"cyb":3164.37,"kc":1381.56,"sseTurn":11131,"cybTurn":5410,"kcTurn":655,"turn":8.05,"bias20":-1.07,"pTot":39.1,"pRatio":31.7,"pTurn":46.5,"pBias":35.7,"crowd":38.6,"tac":38.4,"wf":17.1,"dualGate":0},{"d":"2026-03-05","tot":26518.01,"fin":26338.19,"sec":179.83,"buy":2281.86,"repay":2200.99,"net":80.86,"ratio":9.51,"rqyl":30.48,"sh":13466.92,"sz":12967.2,"bj":83.94,"sse":4108.57,"cyb":3216.94,"kc":1405.35,"sseTurn":10680,"cybTurn":6089,"kcTurn":823,"turn":8.66,"bias20":-0.56,"pTot":46.1,"pRatio":59.1,"pTurn":54.8,"pBias":45.2,"crowd":51.4,"tac":54.6,"wf":33.6,"dualGate":0},{"d":"2026-03-06","tot":26455.47,"fin":26276.56,"sec":178.91,"buy":2018.32,"repay":2082.47,"net":-64.15,"ratio":9.13,"rqyl":29.96,"sh":13434.17,"sz":12937.86,"bj":83.59,"sse":4124.19,"cyb":3229.3,"kc":1414.39,"sseTurn":9788,"cybTurn":5403,"kcTurn":601,"turn":7.68,"bias20":-0.62,"pTot":40.4,"pRatio":47,"pTurn":42.2,"pBias":43.5,"crowd":43,"tac":44.4,"wf":23.9,"dualGate":0},{"d":"2026-03-09","tot":26456.24,"fin":26275.06,"sec":181.18,"buy":2390.36,"repay":2391.32,"net":-0.96,"ratio":9,"rqyl":30.45,"sh":13456.49,"sz":12915.2,"bj":84.7,"sse":4096.6,"cyb":3208.58,"kc":1390.48,"sseTurn":11941,"cybTurn":6502,"kcTurn":743,"turn":9.1,"bias20":-0.49,"pTot":41.3,"pRatio":37.4,"pTurn":62.2,"pBias":47,"crowd":46.4,"tac":49.2,"wf":30,"dualGate":0},{"d":"2026-03-10","tot":26553.32,"fin":26372.77,"sec":180.55,"buy":2341.54,"repay":2243.54,"net":97.99,"ratio":9.72,"rqyl":29.91,"sh":13488.93,"sz":12979.32,"bj":85.15,"sse":4123.14,"cyb":3306.14,"kc":1420.54,"sseTurn":10364,"cybTurn":6449,"kcTurn":651,"turn":8.88,"bias20":-0.02,"pTot":48.7,"pRatio":68.3,"pTurn":58.3,"pBias":53.9,"crowd":56.8,"tac":61.4,"wf":41.8,"dualGate":0},{"d":"2026-03-11","tot":26612.31,"fin":26426.73,"sec":185.58,"buy":2431.96,"repay":2377.58,"net":54.38,"ratio":9.67,"rqyl":30.89,"sh":13485.49,"sz":13042.02,"bj":84.9,"sse":4133.43,"cyb":3349.53,"kc":1401.08,"sseTurn":10636,"cybTurn":6596,"kcTurn":655,"turn":9.2,"bias20":0.28,"pTot":53,"pRatio":66.5,"pTurn":65.2,"pBias":61.7,"crowd":60.7,"tac":65,"wf":46.4,"dualGate":0},{"d":"2026-03-12","tot":26646.47,"fin":26459.29,"sec":187.18,"buy":2325.71,"repay":2292.72,"net":32.99,"ratio":9.49,"rqyl":31.33,"sh":13521.95,"sz":13039.58,"bj":85.05,"sse":4129.1,"cyb":3317.52,"kc":1383.65,"sseTurn":10782,"cybTurn":5961,"kcTurn":630,"turn":8.79,"bias20":0.47,"pTot":55.7,"pRatio":58.7,"pTurn":57,"pBias":67,"crowd":58.5,"tac":59.7,"wf":42.7,"dualGate":0},{"d":"2026-03-13","tot":26517,"fin":26332.42,"sec":184.57,"buy":2185.41,"repay":2311.91,"net":-126.5,"ratio":9.08,"rqyl":31.25,"sh":13476.71,"sz":12956.13,"bj":84.28,"sse":4095.45,"cyb":3310.28,"kc":1373.64,"sseTurn":10639,"cybTurn":5764,"kcTurn":668,"turn":8.3,"bias20":0.03,"pTot":45.7,"pRatio":43.9,"pTurn":51.7,"pBias":55.7,"crowd":48.3,"tac":49.4,"wf":30,"dualGate":0},{"d":"2026-03-16","tot":26613.67,"fin":26429.81,"sec":183.85,"buy":2232.93,"repay":2135.22,"net":97.71,"ratio":9.58,"rqyl":30.96,"sh":13526.55,"sz":13002.78,"bj":84.47,"sse":4084.79,"cyb":3357.02,"kc":1384.99,"sseTurn":10372,"cybTurn":5558,"kcTurn":738,"turn":8.45,"bias20":0.4,"pTot":53.5,"pRatio":64.8,"pTurn":53.9,"pBias":65.7,"crowd":58.3,"tac":60.6,"wf":42.6,"dualGate":0},{"d":"2026-03-17","tot":26520.22,"fin":26339.73,"sec":180.49,"buy":1993.48,"repay":2083.39,"net":-89.91,"ratio":9,"rqyl":30.76,"sh":13484.96,"sz":12950.96,"bj":84.44,"sse":4049.91,"cyb":3280.06,"kc":1354.15,"sseTurn":9512,"cybTurn":5597,"kcTurn":584,"turn":7.57,"bias20":0.07,"pTot":46.5,"pRatio":37.4,"pTurn":40.4,"pBias":56.5,"crowd":44.2,"tac":42.4,"wf":27.3,"dualGate":0},{"d":"2026-03-18","tot":26545.59,"fin":26365.14,"sec":180.45,"buy":1925.79,"repay":1901.43,"net":24.36,"ratio":9.39,"rqyl":30.32,"sh":13499.41,"sz":12962.22,"bj":84.13,"sse":4062.98,"cyb":3346.37,"kc":1372.58,"sseTurn":8763,"cybTurn":5399,"kcTurn":636,"turn":7.3,"bias20":0.18,"pTot":47.8,"pRatio":55.2,"pTurn":37.8,"pBias":59.1,"crowd":48.8,"tac":49,"wf":32,"dualGate":0},{"d":"2026-03-19","tot":26501.11,"fin":26322.28,"sec":178.84,"buy":1918.69,"repay":1961.39,"net":-42.7,"ratio":9.07,"rqyl":30.59,"sh":13488.17,"sz":12928.95,"bj":84.16,"sse":4006.55,"cyb":3309.1,"kc":1339.03,"sseTurn":9353,"cybTurn":5417,"kcTurn":620,"turn":7.29,"bias20":0,"pTot":44.3,"pRatio":42.2,"pTurn":37.4,"pBias":54.3,"crowd":43.5,"tac":42.7,"wf":24.8,"dualGate":0},{"d":"2026-03-20","tot":26322.76,"fin":26148.19,"sec":174.57,"buy":2074.81,"repay":2248.82,"net":-174.01,"ratio":9.05,"rqyl":30.05,"sh":13403.72,"sz":12836.48,"bj":82.74,"sse":3957.05,"cyb":3352.1,"kc":1318.31,"sseTurn":9649,"cybTurn":6596,"kcTurn":726,"turn":7.93,"bias20":-0.65,"pTot":36.1,"pRatio":41.3,"pTurn":45.2,"pBias":42.6,"crowd":40.7,"tac":43.1,"wf":19.4,"dualGate":0},{"d":"2026-03-23","tot":26200.03,"fin":26033.08,"sec":166.95,"buy":2101.86,"repay":2216.56,"net":-114.7,"ratio":8.63,"rqyl":29.97,"sh":13349.72,"sz":12768.96,"bj":81.63,"sse":3813.28,"cyb":3235.22,"kc":1261.44,"sseTurn":10862,"cybTurn":6124,"kcTurn":737,"turn":8.07,"bias20":-1.17,"pTot":32.2,"pRatio":24.8,"pTurn":47.4,"pBias":33.5,"crowd":34.3,"tac":35.6,"wf":13.1,"dualGate":0},{"d":"2026-03-24","tot":26135.78,"fin":25964.09,"sec":171.69,"buy":1802.67,"repay":1871.5,"net":-68.83,"ratio":8.65,"rqyl":30.33,"sh":13333.08,"sz":12721.51,"bj":81.4,"sse":3881.28,"cyb":3251.55,"kc":1290.79,"sseTurn":9314,"cybTurn":5154,"kcTurn":673,"turn":6.94,"bias20":-1.39,"pTot":29.6,"pRatio":25.7,"pTurn":31.7,"pBias":30.9,"crowd":29.3,"tac":29.1,"wf":8.5,"dualGate":0},{"d":"2026-03-25","tot":26174.36,"fin":25995.68,"sec":178.67,"buy":2062.4,"repay":2031.92,"net":30.48,"ratio":9.46,"rqyl":31.23,"sh":13336.36,"sz":12757.12,"bj":81.28,"sse":3931.84,"cyb":3316.97,"kc":1315.41,"sseTurn":9679,"cybTurn":5548,"kcTurn":716,"turn":7.93,"bias20":-1.19,"pTot":31.7,"pRatio":57.4,"pTurn":45.2,"pBias":33,"crowd":41.7,"tac":47.6,"wf":23.5,"dualGate":0},{"d":"2026-03-26","tot":26165.3,"fin":25987.31,"sec":177.99,"buy":1761.6,"repay":1769.85,"net":-8.25,"ratio":9.05,"rqyl":31.65,"sh":13332,"sz":12751.94,"bj":81.55,"sse":3889.08,"cyb":3272.49,"kc":1288.81,"sseTurn":8484,"cybTurn":4895,"kcTurn":555,"turn":6.78,"bias20":-1.13,"pTot":30.9,"pRatio":41.3,"pTurn":30,"pBias":34.8,"crowd":33.9,"tac":35.5,"wf":13.9,"dualGate":0},{"d":"2026-03-27","tot":26088.21,"fin":25907.83,"sec":180.38,"buy":1658.77,"repay":1738.45,"net":-79.68,"ratio":8.95,"rqyl":32.16,"sh":13276.33,"sz":12730.92,"bj":81.2,"sse":3913.72,"cyb":3295.88,"kc":1300.76,"sseTurn":7997,"cybTurn":4608,"kcTurn":528,"turn":6.4,"bias20":-1.31,"pTot":27.4,"pRatio":33,"pTurn":23.9,"pBias":31.7,"crowd":28.6,"tac":29.1,"wf":9.3,"dualGate":0},{"d":"2026-03-30","tot":26168.89,"fin":25985.82,"sec":183.07,"buy":1733.45,"repay":1655.45,"net":77.99,"ratio":9.05,"rqyl":32.65,"sh":13316.43,"sz":12771.52,"bj":81.18,"sse":3923.29,"cyb":3273.36,"kc":1289.78,"sseTurn":8398,"cybTurn":4540,"kcTurn":534,"turn":6.67,"bias20":-0.9,"pTot":31.3,"pRatio":41.3,"pTurn":29.6,"pBias":40.4,"crowd":34.7,"tac":36.4,"wf":17.3,"dualGate":0},{"d":"2026-03-31","tot":26086.31,"fin":25904.45,"sec":181.87,"buy":1791.19,"repay":1873.42,"net":-82.23,"ratio":8.98,"rqyl":32.92,"sh":13287.18,"sz":12718,"bj":81.39,"sse":3891.86,"cyb":3184.95,"kc":1256.33,"sseTurn":8919,"cybTurn":4740,"kcTurn":576,"turn":6.91,"bias20":-1.13,"pTot":26.5,"pRatio":35.7,"pTurn":31.3,"pBias":34.8,"crowd":31.2,"tac":33.8,"wf":12.6,"dualGate":0},{"d":"2026-04-01","tot":26097.75,"fin":25911.96,"sec":185.79,"buy":1884.74,"repay":1878.97,"net":5.77,"ratio":9.35,"rqyl":32.74,"sh":13288.15,"sz":12728.02,"bj":81.62,"sse":3948.55,"cyb":3247.52,"kc":1298.2,"sseTurn":8973,"cybTurn":5106,"kcTurn":678,"turn":7.27,"bias20":-1.03,"pTot":28.3,"pRatio":52.2,"pTurn":36.5,"pBias":37.8,"crowd":37.8,"tac":43,"wf":23.2,"dualGate":0},{"d":"2026-04-02","tot":25986.7,"fin":25801.99,"sec":184.71,"buy":1630.05,"repay":1739.69,"net":-109.64,"ratio":8.83,"rqyl":33.06,"sh":13234.85,"sz":12670.34,"bj":81.54,"sse":3919.29,"cyb":3172.65,"kc":1262.18,"sseTurn":8119,"cybTurn":4541,"kcTurn":526,"turn":6.32,"bias20":-1.35,"pTot":24.3,"pRatio":28.7,"pTurn":22.6,"pBias":31.3,"crowd":26,"tac":26.8,"wf":7.2,"dualGate":0},{"d":"2026-04-03","tot":25807.98,"fin":25627.13,"sec":180.85,"buy":1503.04,"repay":1677.73,"net":-174.68,"ratio":9.05,"rqyl":32.55,"sh":13149.44,"sz":12578.56,"bj":80.01,"sse":3880.1,"cyb":3149.6,"kc":1256.21,"sseTurn":7138,"cybTurn":4343,"kcTurn":432,"turn":5.87,"bias20":-1.91,"pTot":23,"pRatio":41.3,"pTurn":17.4,"pBias":27.4,"crowd":26.8,"tac":29,"wf":11.1,"dualGate":0},{"d":"2026-04-07","tot":25849.61,"fin":25665.79,"sec":183.82,"buy":1491.89,"repay":1453.02,"net":38.87,"ratio":9.24,"rqyl":32.71,"sh":13157.38,"sz":12611.59,"bj":80.67,"sse":3890.16,"cyb":3160.82,"kc":1274.01,"sseTurn":7239,"cybTurn":3944,"kcTurn":586,"turn":5.81,"bias20":-1.64,"pTot":23.5,"pRatio":49.6,"pTurn":16.1,"pBias":29.6,"crowd":29.1,"tac":32.2,"wf":15.3,"dualGate":0},{"d":"2026-04-08","tot":26015.29,"fin":25828.42,"sec":186.88,"buy":2421.91,"repay":2259.31,"net":162.61,"ratio":9.92,"rqyl":31.45,"sh":13224.07,"sz":12709.26,"bj":82.01,"sse":3995,"cyb":3347.61,"kc":1352.69,"sseTurn":10742,"cybTurn":6554,"kcTurn":864,"turn":9.38,"bias20":-0.9,"pTot":24.8,"pRatio":75.7,"pTurn":67,"pBias":40.4,"crowd":50.4,"tac":65.2,"wf":44.4,"dualGate":0},{"d":"2026-04-09","tot":26087.05,"fin":25901.94,"sec":185.11,"buy":2040.39,"repay":1966.69,"net":73.7,"ratio":9.54,"rqyl":31.29,"sh":13251.76,"sz":12754.01,"bj":81.33,"sse":3966.17,"cyb":3323.3,"kc":1343.95,"sseTurn":9025,"cybTurn":5715,"kcTurn":677,"turn":7.88,"bias20":-0.53,"pTot":27,"pRatio":61.3,"pTurn":43.9,"pBias":46.5,"crowd":42.7,"tac":51.4,"wf":34.2,"dualGate":0},{"d":"2026-04-10","tot":26143.97,"fin":25954.96,"sec":189.02,"buy":2347.78,"repay":2295.45,"net":52.33,"ratio":10.08,"rqyl":31.69,"sh":13280.75,"sz":12782.23,"bj":81.05,"sse":3986.22,"cyb":3448.79,"kc":1364.49,"sseTurn":9557,"cybTurn":6479,"kcTurn":756,"turn":9.05,"bias20":-0.22,"pTot":30,"pRatio":82.2,"pTurn":60.4,"pBias":51.3,"crowd":53.8,"tac":67.3,"wf":49.7,"dualGate":0},{"d":"2026-04-13","tot":26307.28,"fin":26115.91,"sec":191.37,"buy":2111.79,"repay":1950.56,"net":161.22,"ratio":9.81,"rqyl":32.16,"sh":13361.11,"sz":12864.37,"bj":81.88,"sse":3988.56,"cyb":3476.44,"kc":1375.29,"sseTurn":9194,"cybTurn":5649,"kcTurn":797,"turn":8.09,"bias20":0.44,"pTot":35.2,"pRatio":72.2,"pTurn":47.8,"pBias":66.5,"crowd":52.3,"tac":61.3,"wf":48.7,"dualGate":0},{"d":"2026-04-14","tot":26476.16,"fin":26278.73,"sec":197.43,"buy":2467.42,"repay":2304.41,"net":163.01,"ratio":10.34,"rqyl":32.95,"sh":13442,"sz":12953,"bj":81.28,"sse":4026.63,"cyb":3558.53,"kc":1405.07,"sseTurn":9984,"cybTurn":6559,"kcTurn":913,"turn":9.39,"bias20":1.12,"pTot":43,"pRatio":88.3,"pTurn":67.4,"pBias":72.6,"crowd":64.9,"tac":76.8,"wf":64.7,"dualGate":0},{"d":"2026-04-15","tot":26576.6,"fin":26380.61,"sec":195.99,"buy":2462.81,"repay":2360.81,"net":102,"ratio":10.17,"rqyl":32.83,"sh":13488.53,"sz":13006.84,"bj":81.34,"sse":4027.21,"cyb":3514.96,"kc":1406.32,"sseTurn":10289,"cybTurn":6465,"kcTurn":963,"turn":9.34,"bias20":1.49,"pTot":50.9,"pRatio":84.8,"pTurn":65.7,"pBias":75.7,"crowd":66.8,"tac":75.3,"wf":67.5,"dualGate":0},{"d":"2026-04-16","tot":26687.19,"fin":26488.98,"sec":198.21,"buy":2371.93,"repay":2264.06,"net":107.87,"ratio":10.11,"rqyl":32.8,"sh":13538.19,"sz":13066.74,"bj":82.38,"sse":4055.55,"cyb":3626.27,"kc":1422.23,"sseTurn":9766,"cybTurn":6623,"kcTurn":863,"turn":8.95,"bias20":1.88,"pTot":58.7,"pRatio":83,"pTurn":58.7,"pBias":78.7,"crowd":67.8,"tac":72.4,"wf":68.8,"dualGate":0},{"d":"2026-04-17","tot":26710.14,"fin":26511.85,"sec":198.29,"buy":2478.08,"repay":2455.43,"net":22.65,"ratio":10.13,"rqyl":32.58,"sh":13543.63,"sz":13083.07,"bj":83.6,"sse":4051.43,"cyb":3678.29,"kc":1423.35,"sseTurn":10135,"cybTurn":6843,"kcTurn":883,"turn":9.35,"bias20":1.93,"pTot":60,"pRatio":83.9,"pTurn":66.1,"pBias":79.6,"crowd":70.4,"tac":75.9,"wf":72.5,"dualGate":0},{"d":"2026-04-20","tot":27002.44,"fin":26803.34,"sec":199.1,"buy":2701.32,"repay":2643.53,"net":57.78,"ratio":10.39,"rqyl":32.52,"sh":13686.75,"sz":13231.32,"bj":84.53,"sse":4082.13,"cyb":3677.58,"kc":1450.52,"sseTurn":10846,"cybTurn":6985,"kcTurn":884,"turn":10.08,"bias20":2.91,"pTot":66.1,"pRatio":88.7,"pTurn":77.4,"pBias":88.7,"crowd":78,"tac":84.2,"wf":82.4,"dualGate":0},{"d":"2026-04-21","tot":27066.51,"fin":26867.9,"sec":198.62,"buy":2348.54,"repay":2354.35,"net":-5.81,"ratio":9.71,"rqyl":32.33,"sh":13719.39,"sz":13262.23,"bj":85.08,"sse":4085.08,"cyb":3688.94,"kc":1426.68,"sseTurn":10333,"cybTurn":6340,"kcTurn":802,"turn":8.74,"bias20":2.99,"pTot":67,"pRatio":67.8,"pTurn":56.5,"pBias":90,"crowd":68,"tac":67.7,"wf":69.2,"dualGate":0},{"d":"2026-04-22","tot":27206.7,"fin":27004.3,"sec":202.4,"buy":2635.01,"repay":2497.17,"net":137.84,"ratio":10.25,"rqyl":32.32,"sh":13798.16,"sz":13323.86,"bj":84.89,"sse":4106.26,"cyb":3752.76,"kc":1451.14,"sseTurn":10936,"cybTurn":6910,"kcTurn":834,"turn":9.76,"bias20":3.31,"pTot":71.7,"pRatio":87.4,"pTurn":72.2,"pBias":93,"crowd":78.9,"tac":82.4,"wf":82.7,"dualGate":0},{"d":"2026-04-23","tot":27242.53,"fin":27042.02,"sec":200.51,"buy":2830.48,"repay":2791.74,"net":38.74,"ratio":10.06,"rqyl":32.24,"sh":13807.83,"sz":13350.29,"bj":84.6,"sse":4093.25,"cyb":3720.25,"kc":1432.59,"sseTurn":12344,"cybTurn":7418,"kcTurn":964,"turn":10.47,"bias20":3.24,"pTot":73.9,"pRatio":81.3,"pTurn":80.9,"pBias":92.2,"crowd":80.2,"tac":83.3,"wf":85,"dualGate":0},{"d":"2026-04-24","tot":27127.64,"fin":26929.63,"sec":198.01,"buy":2589.49,"repay":2701.29,"net":-111.8,"ratio":9.78,"rqyl":32.19,"sh":13775.37,"sz":13267.88,"bj":84.61,"sse":4079.9,"cyb":3667.79,"kc":1453.69,"sseTurn":11430,"cybTurn":7295,"kcTurn":1123,"turn":9.62,"bias20":2.61,"pTot":68.7,"pRatio":70.9,"pTurn":70,"pBias":83.9,"crowd":71.9,"tac":73.1,"wf":73.2,"dualGate":0},{"d":"2026-04-27","tot":27285.07,"fin":27085.44,"sec":199.64,"buy":2616.73,"repay":2460.22,"net":156.51,"ratio":10.08,"rqyl":32.44,"sh":13869.46,"sz":13330.83,"bj":85.01,"sse":4086.34,"cyb":3648.79,"kc":1508.38,"sseTurn":11361,"cybTurn":6742,"kcTurn":1235,"turn":9.66,"bias20":2.98,"pTot":75.7,"pRatio":82.2,"pTurn":70.4,"pBias":89.6,"crowd":78.1,"tac":79,"wf":82.9,"dualGate":0},{"d":"2026-04-28","tot":27284.12,"fin":27086.64,"sec":197.49,"buy":2480,"repay":2477.77,"net":2.22,"ratio":9.76,"rqyl":32.39,"sh":13863.83,"sz":13335.87,"bj":84.66,"sse":4078.64,"cyb":3596.71,"kc":1488.66,"sseTurn":11140,"cybTurn":6649,"kcTurn":1019,"turn":9.16,"bias20":2.76,"pTot":75.2,"pRatio":69.6,"pTurn":64.8,"pBias":87.4,"crowd":73,"tac":71.2,"wf":74.8,"dualGate":0},{"d":"2026-04-29","tot":27322.72,"fin":27124.55,"sec":198.17,"buy":2630.62,"repay":2594.44,"net":36.18,"ratio":10.12,"rqyl":32.25,"sh":13914.2,"sz":13322.83,"bj":85.99,"sse":4107.51,"cyb":3687.17,"kc":1493.5,"sseTurn":11266,"cybTurn":6794,"kcTurn":963,"turn":9.7,"bias20":2.66,"pTot":76.5,"pRatio":83.5,"pTurn":71.3,"pBias":84.8,"crowd":78.2,"tac":78.9,"wf":83.1,"dualGate":0},{"d":"2026-04-30","tot":27151.82,"fin":26955.47,"sec":196.35,"buy":2688.07,"repay":2855.5,"net":-167.43,"ratio":9.77,"rqyl":32.01,"sh":13838.29,"sz":13229.5,"bj":84.3,"sse":4112.16,"cyb":3677.15,"kc":1571.07,"sseTurn":12762,"cybTurn":6381,"kcTurn":1434,"turn":9.97,"bias20":1.82,"pTot":69.1,"pRatio":70.4,"pTurn":76.5,"pBias":77.8,"crowd":72.6,"tac":74.3,"wf":71.9,"dualGate":0},{"d":"2026-05-06","tot":27567.09,"fin":27367.35,"sec":199.74,"buy":3503.01,"repay":3087.93,"net":415.08,"ratio":10.83,"rqyl":31.34,"sh":14066.38,"sz":13415.63,"bj":85.12,"sse":4160.17,"cyb":3778.16,"kc":1656.95,"sseTurn":14659,"cybTurn":8381,"kcTurn":2023,"turn":12.8,"bias20":3.07,"pTot":77.8,"pRatio":94.8,"pTurn":96.5,"pBias":90.4,"crowd":88.6,"tac":94.6,"wf":95.1,"dualGate":-1},{"d":"2026-05-07","tot":27864.35,"fin":27663.36,"sec":200.99,"buy":3344.28,"repay":3044.08,"net":300.2,"ratio":10.59,"rqyl":31.17,"sh":14223.68,"sz":13554.46,"bj":86.22,"sse":4180.09,"cyb":3833.06,"kc":1678.89,"sseTurn":13591,"cybTurn":8394,"kcTurn":1471,"turn":12.09,"bias20":3.78,"pTot":78.7,"pRatio":90.4,"pTurn":93.9,"pBias":96.1,"crowd":88,"tac":92.9,"wf":94.1,"dualGate":-1},{"d":"2026-05-08","tot":28024.98,"fin":27823.13,"sec":201.85,"buy":3076.38,"repay":2913.56,"net":162.82,"ratio":10.03,"rqyl":31.38,"sh":14299.14,"sz":13637.92,"bj":87.95,"sse":4179.95,"cyb":3796.13,"kc":1640.46,"sseTurn":13317,"cybTurn":7824,"kcTurn":1344,"turn":11.06,"bias20":3.96,"pTot":79.1,"pRatio":79.6,"pTurn":84.8,"pBias":96.5,"crowd":83.3,"tac":85.1,"wf":87.7,"dualGate":0},{"d":"2026-05-11","tot":28338.52,"fin":28130.25,"sec":208.27,"buy":3748.79,"repay":3445.49,"net":303.3,"ratio":10.55,"rqyl":32.11,"sh":14461.97,"sz":13787.04,"bj":89.57,"sse":4225.02,"cyb":3928.97,"kc":1716.69,"sseTurn":15844,"cybTurn":9228,"kcTurn":1831,"turn":13.33,"bias20":4.67,"pTot":79.6,"pRatio":90,"pTurn":98.3,"pBias":98.7,"crowd":89.7,"tac":95.1,"wf":95.1,"dualGate":-1},{"d":"2026-05-12","tot":28507.37,"fin":28298.51,"sec":208.86,"buy":3278.83,"repay":3108.33,"net":170.5,"ratio":10.06,"rqyl":32.38,"sh":14544.4,"sz":13874.01,"bj":89.04,"sse":4214.49,"cyb":3934.88,"kc":1723.78,"sseTurn":14653,"cybTurn":8383,"kcTurn":1632,"turn":11.59,"bias20":4.83,"pTot":80,"pRatio":81.3,"pTurn":90,"pBias":99.1,"crowd":85.7,"tac":88.3,"wf":89.2,"dualGate":0},{"d":"2026-05-13","tot":28739.36,"fin":28528.39,"sec":210.97,"buy":3396.03,"repay":3163.38,"net":232.65,"ratio":10.43,"rqyl":32.49,"sh":14661.41,"sz":13988.36,"bj":89.69,"sse":4242.57,"cyb":4038.33,"kc":1770.15,"sseTurn":14475,"cybTurn":8607,"kcTurn":1587,"turn":11.9,"bias20":5.18,"pTot":81.7,"pRatio":89.6,"pTurn":91.7,"pBias":100,"crowd":88.9,"tac":92.5,"wf":92.6,"dualGate":-1},{"d":"2026-05-14","tot":28827.44,"fin":28619.91,"sec":207.53,"buy":3459.31,"repay":3366.33,"net":92.98,"ratio":10.24,"rqyl":32.8,"sh":14698.32,"sz":14039.45,"bj":89.78,"sse":4177.92,"cyb":3951.14,"kc":1725.09,"sseTurn":14981,"cybTurn":8874,"kcTurn":1709,"turn":12.09,"bias20":5.02,"pTot":83,"pRatio":86.5,"pTurn":93.9,"pBias":99.6,"crowd":89.1,"tac":92.1,"wf":91.9,"dualGate":-1},{"d":"2026-05-15","tot":28764.47,"fin":28561.6,"sec":202.88,"buy":3308.77,"repay":3367.07,"net":-58.3,"ratio":9.85,"rqyl":32.35,"sh":14655.57,"sz":14019.93,"bj":89.11,"sse":4135.39,"cyb":3929.06,"kc":1696.26,"sseTurn":15192,"cybTurn":8765,"kcTurn":1911,"turn":11.58,"bias20":4.35,"pTot":82.2,"pRatio":73.5,"pTurn":89.6,"pBias":97.8,"crowd":84.2,"tac":84.8,"wf":84,"dualGate":0},{"d":"2026-05-18","tot":28923.59,"fin":28718.79,"sec":204.8,"buy":2849.72,"repay":2693.27,"net":156.45,"ratio":9.81,"rqyl":32.42,"sh":14756.14,"sz":14076.97,"bj":90.68,"sse":4131.53,"cyb":3914.88,"kc":1709.96,"sseTurn":13151,"cybTurn":7574,"kcTurn":1524,"turn":9.92,"bias20":4.48,"pTot":84.8,"pRatio":72.2,"pTurn":75.7,"pBias":98.3,"crowd":81.4,"tac":78.8,"wf":80.3,"dualGate":0},{"d":"2026-05-19","tot":28979.22,"fin":28770.65,"sec":208.57,"buy":2814.23,"repay":2761.36,"net":52.86,"ratio":9.71,"rqyl":32.55,"sh":14788.93,"sz":14100.14,"bj":90.32,"sse":4169.54,"cyb":3908.44,"kc":1775.13,"sseTurn":13065,"cybTurn":7627,"kcTurn":1693,"turn":9.78,"bias20":4.25,"pTot":85.7,"pRatio":67.8,"pTurn":72.6,"pBias":97.4,"crowd":79.7,"tac":75.6,"wf":76.3,"dualGate":0},{"d":"2026-05-20","tot":29049.21,"fin":28835.94,"sec":213.27,"buy":2931.3,"repay":2863.12,"net":68.19,"ratio":9.89,"rqyl":33.3,"sh":14842.76,"sz":14116.78,"bj":89.86,"sse":4162.18,"cyb":3921.79,"kc":1832.02,"sseTurn":13589,"cybTurn":7563,"kcTurn":1904,"turn":10.17,"bias20":4.07,"pTot":87.8,"pRatio":74.8,"pTurn":78.3,"pBias":97,"crowd":83.6,"tac":80.6,"wf":81.7,"dualGate":0},{"d":"2026-05-21","tot":28961.91,"fin":28752.54,"sec":209.36,"buy":3470.94,"repay":3551.55,"net":-80.6,"ratio":9.93,"rqyl":33.23,"sh":14812.37,"sz":14059.75,"bj":89.99,"sse":4077.28,"cyb":3829.78,"kc":1764.17,"sseTurn":15957,"cybTurn":8960,"kcTurn":2164,"turn":12.07,"bias20":3.39,"pTot":85.2,"pRatio":76.1,"pTurn":92.6,"pBias":93.9,"crowd":86.1,"tac":86.3,"wf":85.2,"dualGate":0},{"d":"2026-05-22","tot":28991.3,"fin":28781.93,"sec":209.37,"buy":2916.05,"repay":2886.38,"net":29.67,"ratio":10,"rqyl":32.78,"sh":14825.13,"sz":14076.9,"bj":89.49,"sse":4112.9,"cyb":3938.5,"kc":1790.77,"sseTurn":12858,"cybTurn":7874,"kcTurn":1620,"turn":10.13,"bias20":3.14,"pTot":86.5,"pRatio":78.3,"pTurn":77.8,"pBias":91.7,"crowd":83.1,"tac":80.8,"wf":81.2,"dualGate":0},{"d":"2026-05-25","tot":29251.89,"fin":29035.1,"sec":216.79,"buy":3506.12,"repay":3251.36,"net":254.76,"ratio":10.91,"rqyl":33.37,"sh":14949.9,"sz":14212.18,"bj":90.01,"sse":4152.57,"cyb":4021.16,"kc":1896.04,"sseTurn":14457,"cybTurn":8785,"kcTurn":2220,"turn":12.08,"bias20":3.69,"pTot":91.3,"pRatio":95.2,"pTurn":93,"pBias":95.7,"crowd":93.4,"tac":94.4,"wf":92.9,"dualGate":-1},{"d":"2026-05-26","tot":29326.07,"fin":29108.22,"sec":217.85,"buy":3319.83,"repay":3245.35,"net":74.48,"ratio":10.21,"rqyl":33.63,"sh":14989.03,"sz":14247.53,"bj":89.73,"sse":4145.37,"cyb":4043.07,"kc":1867.71,"sseTurn":14617,"cybTurn":8372,"kcTurn":1932,"turn":11.41,"bias20":3.57,"pTot":91.7,"pRatio":85.2,"pTurn":87.8,"pBias":95.2,"crowd":89.6,"tac":88.2,"wf":86.9,"dualGate":0},{"d":"2026-05-27","tot":29366.41,"fin":29149.03,"sec":217.38,"buy":3280.81,"repay":3238.63,"net":42.18,"ratio":10.1,"rqyl":34.02,"sh":15001.3,"sz":14275.51,"bj":89.86,"sse":4093.73,"cyb":4045.77,"kc":1815.45,"sseTurn":14734,"cybTurn":8346,"kcTurn":1928,"turn":11.26,"bias20":3.31,"pTot":92.2,"pRatio":82.6,"pTurn":86.1,"pBias":93,"crowd":88.4,"tac":86.1,"wf":84.8,"dualGate":0},{"d":"2026-05-28","tot":29424.36,"fin":29206.31,"sec":218.04,"buy":2991.56,"repay":2919.12,"net":57.56,"ratio":10.05,"rqyl":33.92,"sh":15036.8,"sz":14296.85,"bj":90.37,"sse":4098.64,"cyb":4125.07,"kc":1844.25,"sseTurn":13613,"cybTurn":7683,"kcTurn":1771,"turn":10.24,"bias20":3.12,"pTot":92.6,"pRatio":80,"pTurn":79.1,"pBias":91.3,"crowd":85.9,"tac":81.9,"wf":80.7,"dualGate":0},{"d":"2026-05-29","tot":29123.91,"fin":28909.36,"sec":214.55,"buy":3117.97,"repay":3413.75,"net":-295.78,"ratio":9.37,"rqyl":33.91,"sh":14862.01,"sz":14173.98,"bj":88.2,"sse":4068.57,"cyb":4037.95,"kc":1751.32,"sseTurn":15321,"cybTurn":8504,"kcTurn":1821,"turn":10.79,"bias20":1.74,"pTot":89.6,"pRatio":54.3,"pTurn":82.2,"pBias":77.4,"crowd":77.1,"tac":70.1,"wf":67.5,"dualGate":0},{"d":"2026-06-01","tot":29042.97,"fin":28833.83,"sec":209.14,"buy":2630.78,"repay":2705.71,"net":-74.93,"ratio":9.12,"rqyl":33.01,"sh":14817.11,"sz":14136.85,"bj":89.06,"sse":4057.74,"cyb":3950.94,"kc":1663.69,"sseTurn":13198,"cybTurn":7285,"kcTurn":1499,"turn":9.12,"bias20":1.16,"pTot":87.4,"pRatio":46.1,"pTurn":62.6,"pBias":73.9,"crowd":68.8,"tac":58.3,"wf":56.8,"dualGate":0},{"d":"2026-06-02","tot":29055.95,"fin":28847.04,"sec":208.91,"buy":2636.53,"repay":2622.51,"net":14.03,"ratio":9.41,"rqyl":32.84,"sh":14825.24,"sz":14141.88,"bj":88.83,"sse":4075.1,"cyb":4055.87,"kc":1690.56,"sseTurn":12810,"cybTurn":7140,"kcTurn":1337,"turn":9.14,"bias20":0.87,"pTot":88.3,"pRatio":56.1,"pTurn":63.5,"pBias":69.6,"crowd":71.2,"tac":61.8,"wf":59.2,"dualGate":0},{"d":"2026-06-03","tot":29143.76,"fin":28932.07,"sec":211.69,"buy":3185.92,"repay":3100.11,"net":85.81,"ratio":10.14,"rqyl":33.16,"sh":14879.45,"sz":14175.39,"bj":88.92,"sse":4083.97,"cyb":4122.99,"kc":1726.18,"sseTurn":14298,"cybTurn":8030,"kcTurn":1663,"turn":11.01,"bias20":0.89,"pTot":90,"pRatio":84.3,"pTurn":83.9,"pBias":70.4,"crowd":84.1,"tac":81.4,"wf":78.9,"dualGate":0},{"d":"2026-06-04","tot":29206.85,"fin":28996.92,"sec":209.93,"buy":2778.53,"repay":2712.88,"net":65.65,"ratio":10.03,"rqyl":33.08,"sh":14903.31,"sz":14215.44,"bj":88.12,"sse":4057.78,"cyb":4088.88,"kc":1738.06,"sseTurn":12747,"cybTurn":6976,"kcTurn":1326,"turn":9.58,"bias20":0.88,"pTot":90.4,"pRatio":79.6,"pTurn":69.6,"pBias":70,"crowd":79.4,"tac":73.7,"wf":70.2,"dualGate":0},{"d":"2026-06-05","tot":29066.85,"fin":28857.02,"sec":209.83,"buy":2980.11,"repay":3119.44,"net":-139.33,"ratio":9.65,"rqyl":33.33,"sh":14790.51,"sz":14187.71,"bj":88.66,"sse":4027.74,"cyb":3957.94,"kc":1668.33,"sseTurn":13639,"cybTurn":8161,"kcTurn":1369,"turn":10.33,"bias20":0.21,"pTot":88.7,"pRatio":66.1,"pTurn":80,"pBias":60.4,"crowd":76.6,"tac":70.5,"wf":66.6,"dualGate":0},{"d":"2026-06-08","tot":28828.01,"fin":28623.38,"sec":204.63,"buy":2502.06,"repay":2729.93,"net":-232.03,"ratio":8.9,"rqyl":33.14,"sh":14669.94,"sz":14069.52,"bj":89.5,"sse":3959.34,"cyb":3811.79,"kc":1596.57,"sseTurn":12673,"cybTurn":7224,"kcTurn":1194,"turn":8.74,"bias20":-0.69,"pTot":83.5,"pRatio":31.7,"pTurn":56.5,"pBias":41.7,"crowd":57.5,"tac":43.6,"wf":43.2,"dualGate":0},{"d":"2026-06-09","tot":28872.7,"fin":28661.68,"sec":211.01,"buy":2539.22,"repay":2500.66,"net":38.56,"ratio":9.57,"rqyl":33.86,"sh":14659.94,"sz":14122.28,"bj":90.54,"sse":4010.03,"cyb":3961.75,"kc":1663.11,"sseTurn":11731,"cybTurn":7202,"kcTurn":1124,"turn":8.86,"bias20":-0.6,"pTot":83.9,"pRatio":63.9,"pTurn":57.8,"pBias":43.9,"crowd":66.4,"tac":57.5,"wf":52.9,"dualGate":0},{"d":"2026-06-10","tot":28791.07,"fin":28579.67,"sec":211.41,"buy":2400.83,"repay":2482.02,"net":-81.18,"ratio":9.13,"rqyl":34.18,"sh":14616.7,"sz":14085.01,"bj":89.44,"sse":3993.23,"cyb":3854.79,"kc":1652.22,"sseTurn":12271,"cybTurn":6488,"kcTurn":1391,"turn":8.4,"bias20":-0.89,"pTot":82.6,"pRatio":47,"pTurn":53.5,"pBias":40.9,"crowd":60.2,"tac":48.4,"wf":45.4,"dualGate":0},{"d":"2026-06-11","tot":28736.17,"fin":28526.93,"sec":209.24,"buy":2369.39,"repay":2420.94,"net":-51.55,"ratio":9.24,"rqyl":34.13,"sh":14619.07,"sz":14028.24,"bj":88.95,"sse":3987.01,"cyb":3811.25,"kc":1662.44,"sseTurn":11856,"cybTurn":6499,"kcTurn":1172,"turn":8.31,"bias20":-1.06,"pTot":81.3,"pRatio":49.6,"pTurn":52.2,"pBias":36.5,"crowd":59.4,"tac":48,"wf":44.1,"dualGate":0},{"d":"2026-06-12","tot":28734.72,"fin":28523.04,"sec":211.68,"buy":2914.04,"repay":2916.91,"net":-2.87,"ratio":9.04,"rqyl":34.36,"sh":14627.64,"sz":14018.09,"bj":89.1,"sse":4031.51,"cyb":3830.35,"kc":1663.22,"sseTurn":15374,"cybTurn":8057,"kcTurn":1758,"turn":10.22,"bias20":-1.06,"pTot":80.9,"pRatio":39.1,"pTurn":78.7,"pBias":36.5,"crowd":63.2,"tac":54.4,"wf":51.1,"dualGate":0},{"d":"2026-06-15","tot":28979.27,"fin":28763.53,"sec":215.73,"buy":2996.4,"repay":2756.58,"net":239.82,"ratio":9.86,"rqyl":33.9,"sh":14758.32,"sz":14132.06,"bj":89.01,"sse":4096.47,"cyb":4033.53,"kc":1748.33,"sseTurn":14036,"cybTurn":7905,"kcTurn":1585,"turn":10.42,"bias20":-0.23,"pTot":86.1,"pRatio":73.9,"pTurn":80.4,"pBias":50.9,"crowd":76.3,"tac":71.9,"wf":68.5,"dualGate":0},{"d":"2026-06-16","tot":29248.48,"fin":29028.71,"sec":219.77,"buy":3197.79,"repay":2931.84,"net":265.95,"ratio":10.4,"rqyl":34.2,"sh":14879.96,"sz":14278.11,"bj":90.55,"sse":4091.89,"cyb":4102.94,"kc":1758.42,"sseTurn":13696,"cybTurn":8298,"kcTurn":1426,"turn":11.02,"bias20":0.65,"pTot":90.9,"pRatio":89.1,"pTurn":84.3,"pBias":68.3,"crowd":85.4,"tac":83,"wf":81.7,"dualGate":0},{"d":"2026-06-17","tot":29528.68,"fin":29309.39,"sec":219.29,"buy":3314.9,"repay":3033.44,"net":281.46,"ratio":10.68,"rqyl":33.79,"sh":15025,"sz":14412.7,"bj":91.16,"sse":4108.08,"cyb":4167.05,"kc":1840.82,"sseTurn":14031,"cybTurn":8249,"kcTurn":1769,"turn":11.31,"bias20":1.53,"pTot":93.5,"pRatio":91.3,"pTurn":87.4,"pBias":77,"crowd":89,"tac":86.9,"wf":86.3,"dualGate":0},{"d":"2026-06-18","tot":29654.63,"fin":29437.72,"sec":216.91,"buy":3574.52,"repay":3444.08,"net":129.8,"ratio":10.76,"rqyl":33.2,"sh":15092.75,"sz":14470.65,"bj":91.72,"sse":4090.48,"cyb":4252.39,"kc":1911.51,"sseTurn":15605,"cybTurn":8622,"kcTurn":2095,"turn":12.14,"bias20":1.84,"pTot":94.8,"pRatio":93,"pTurn":94.3,"pBias":78.3,"crowd":91.8,"tac":90.6,"wf":89.6,"dualGate":-1},{"d":"2026-06-22","tot":29950.12,"fin":29728.25,"sec":221.86,"buy":3995.92,"repay":3704.28,"net":291.64,"ratio":10.66,"rqyl":33.28,"sh":15198.95,"sz":14659.57,"bj":91.79,"sse":4163.1,"cyb":4359.39,"kc":1948.93,"sseTurn":17040,"cybTurn":10206,"kcTurn":2009,"turn":13.44,"bias20":2.69,"pTot":96.1,"pRatio":90.9,"pTurn":98.7,"pBias":85.2,"crowd":93.8,"tac":92.9,"wf":92.3,"dualGate":-1},{"d":"2026-06-23","tot":30009.43,"fin":29789.6,"sec":219.83,"buy":3537.87,"repay":3475.63,"net":62.24,"ratio":10.25,"rqyl":33.62,"sh":15188.48,"sz":14729.39,"bj":91.84,"sse":4106.25,"cyb":4192.19,"kc":1916.21,"sseTurn":15945,"cybTurn":9016,"kcTurn":1868,"turn":11.88,"bias20":2.76,"pTot":96.5,"pRatio":87.4,"pTurn":91.3,"pBias":87.4,"crowd":91.6,"tac":89,"wf":87.7,"dualGate":0},{"d":"2026-06-24","tot":30151.25,"fin":29926.43,"sec":224.83,"buy":3378.4,"repay":3240.18,"net":138.22,"ratio":10.26,"rqyl":33.99,"sh":15248.43,"sz":14810.89,"bj":92.17,"sse":4110.81,"cyb":4251.42,"kc":1989.43,"sseTurn":15142,"cybTurn":8474,"kcTurn":1946,"turn":11.29,"bias20":3.1,"pTot":98.3,"pRatio":87.8,"pTurn":86.5,"pBias":90.9,"crowd":91.6,"tac":87.9,"wf":86.7,"dualGate":0},{"d":"2026-06-25","tot":30329.64,"fin":30101.61,"sec":228.03,"buy":3889.15,"repay":3712.62,"net":176.52,"ratio":10.78,"rqyl":34.12,"sh":15358.31,"sz":14879.06,"bj":92.54,"sse":4120.28,"cyb":4371.99,"kc":2066.33,"sseTurn":16190,"cybTurn":9765,"kcTurn":2205,"turn":12.92,"bias20":3.54,"pTot":100,"pRatio":93.5,"pTurn":97,"pBias":94.8,"crowd":96.8,"tac":95.2,"wf":94.5,"dualGate":-1},{"d":"2026-06-26","tot":30119.31,"fin":29895.02,"sec":224.3,"buy":3550.42,"repay":3756.69,"net":-206.27,"ratio":9.97,"rqyl":34.39,"sh":15276.74,"sz":14750.93,"bj":91.95,"sse":4027.26,"cyb":4194.21,"kc":2032.28,"sseTurn":16212,"cybTurn":9325,"kcTurn":2017,"turn":11.88,"bias20":2.7,"pTot":97.8,"pRatio":77,"pTurn":91.3,"pBias":85.7,"crowd":89.2,"tac":84.5,"wf":81.3,"dualGate":0},{"d":"2026-06-29","tot":30036.49,"fin":29808.64,"sec":227.86,"buy":3368.12,"repay":3453.66,"net":-85.54,"ratio":9.56,"rqyl":34.69,"sh":15201.96,"sz":14742.52,"bj":92.34,"sse":4073.9,"cyb":4216.7,"kc":2126.01,"sseTurn":16662,"cybTurn":9164,"kcTurn":2301,"turn":11.3,"bias20":2.25,"pTot":97.4,"pRatio":62.6,"pTurn":87,"pBias":81.3,"crowd":83.7,"tac":76.1,"wf":72.4,"dualGate":0},{"d":"2026-06-30","tot":30203.65,"fin":29970.51,"sec":233.14,"buy":3355.29,"repay":3192.55,"net":162.75,"ratio":10.22,"rqyl":35.03,"sh":15322.95,"sz":14787.96,"bj":93.05,"sse":4094.4,"cyb":4342.71,"kc":2207.86,"sseTurn":15303,"cybTurn":8598,"kcTurn":2194,"turn":11.2,"bias20":2.62,"pTot":98.7,"pRatio":85.7,"pTurn":85.7,"pBias":84.3,"crowd":90,"tac":85.4,"wf":82.6,"dualGate":0},{"d":"2026-07-01","tot":30304.74,"fin":30069.8,"sec":234.94,"buy":3928.49,"repay":3828.62,"net":99.87,"ratio":10.7,"rqyl":35.1,"sh":15351.37,"sz":14859.29,"bj":94.08,"sse":4112.45,"cyb":4260.72,"kc":2153.04,"sseTurn":16985,"cybTurn":9815,"kcTurn":2323,"turn":13.06,"bias20":2.75,"pTot":99.6,"pRatio":92.2,"pTurn":97.4,"pBias":86.5,"crowd":95.2,"tac":93.1,"wf":91.5,"dualGate":-1},{"d":"2026-07-02","tot":30228.98,"fin":30004.49,"sec":224.5,"buy":3243.88,"repay":3309.15,"net":-65.28,"ratio":9.37,"rqyl":34.44,"sh":15296.51,"sz":14839.25,"bj":93.2,"sse":4028.9,"cyb":4017.27,"kc":1987.29,"sseTurn":15772,"cybTurn":8904,"kcTurn":2150,"turn":10.81,"bias20":2.3,"pTot":99.1,"pRatio":54.3,"pTurn":82.6,"pBias":82.2,"crowd":81.2,"tac":71.2,"wf":68.4,"dualGate":0},{"d":"2026-07-03","tot":30033.36,"fin":29807.13,"sec":226.23,"buy":2968.97,"repay":3165.75,"net":-196.78,"ratio":9.3,"rqyl":34.69,"sh":15165.75,"sz":14775.09,"bj":92.52,"sse":4043.64,"cyb":4019.93,"kc":1975.6,"sseTurn":14656,"cybTurn":8038,"kcTurn":1748,"turn":9.96,"bias20":1.5,"pTot":97,"pRatio":50,"pTurn":76.1,"pBias":76.1,"crowd":76.9,"tac":65.7,"wf":61.5,"dualGate":0},{"d":"2026-07-06","tot":29926.07,"fin":29701.41,"sec":224.66,"buy":2816.76,"repay":2921.93,"net":-105.17,"ratio":9.09,"rqyl":34.78,"sh":15088.15,"sz":14746.21,"bj":91.77,"sse":4041.24,"cyb":3948.86,"kc":1996.1,"sseTurn":14321,"cybTurn":7640,"kcTurn":1735,"turn":9.48,"bias20":0.99,"pTot":95.7,"pRatio":45.2,"pTurn":68.7,"pBias":70.9,"crowd":72.6,"tac":59.7,"wf":55.6,"dualGate":0},{"d":"2026-07-07","tot":29790.08,"fin":29570.23,"sec":219.86,"buy":2289.77,"repay":2420.31,"net":-130.55,"ratio":8.86,"rqyl":34.52,"sh":15025.95,"sz":14673.19,"bj":90.98,"sse":3990.24,"cyb":3911.91,"kc":2001.59,"sseTurn":11964,"cybTurn":6220,"kcTurn":1596,"turn":7.74,"bias20":0.37,"pTot":95.2,"pRatio":30,"pTurn":43,"pBias":63.9,"crowd":61.2,"tac":42,"wf":42.8,"dualGate":0},{"d":"2026-07-08","tot":29596.52,"fin":29381,"sec":215.52,"buy":2277.29,"repay":2465.87,"net":-188.58,"ratio":8.86,"rqyl":34.34,"sh":14945.52,"sz":14560.16,"bj":90.89,"sse":3970.88,"cyb":3845.35,"kc":2016.23,"sseTurn":11924,"cybTurn":6518,"kcTurn":1694,"turn":7.75,"bias20":-0.41,"pTot":94.3,"pRatio":30,"pTurn":43.5,"pBias":48.7,"crowd":58.7,"tac":39.1,"wf":41.3,"dualGate":0},{"d":"2026-07-09","tot":29561.88,"fin":29341.49,"sec":220.39,"buy":2792.23,"repay":2831.04,"net":-38.81,"ratio":9.57,"rqyl":33.94,"sh":14936.58,"sz":14534.82,"bj":90.56,"sse":4036.59,"cyb":4018.17,"kc":2185.83,"sseTurn":13642,"cybTurn":7220,"kcTurn":2245,"turn":9.52,"bias20":-0.65,"pTot":93.9,"pRatio":63.9,"pTurn":69.1,"pBias":42.6,"crowd":72.5,"tac":61.7,"wf":57.2,"dualGate":0},{"d":"2026-07-10","tot":29447.66,"fin":29227.87,"sec":219.79,"buy":3212.01,"repay":3325.29,"net":-113.27,"ratio":9.46,"rqyl":34.28,"sh":14856.19,"sz":14501.19,"bj":90.35,"sse":3996.16,"cyb":3842.73,"kc":2064.98,"sseTurn":15631,"cybTurn":8539,"kcTurn":2351,"turn":10.99,"bias20":-1.15,"pTot":93,"pRatio":57.4,"pTurn":83.5,"pBias":33.9,"crowd":72.9,"tac":63.1,"wf":59.4,"dualGate":0},{"d":"2026-07-13","tot":29101.86,"fin":28891.14,"sec":210.72,"buy":2327.42,"repay":2821.65,"net":-494.23,"ratio":8.26,"rqyl":33.6,"sh":14712.65,"sz":14300.33,"bj":88.97,"sse":3913.79,"cyb":3723.52,"kc":1994.32,"sseTurn":13349,"cybTurn":6930,"kcTurn":2149,"turn":8.06,"bias20":-2.38,"pTot":89.1,"pRatio":16.5,"pTurn":47,"pBias":25.7,"crowd":50.9,"tac":30.5,"wf":33.5,"dualGate":0},{"d":"2026-07-14","tot":28994.2,"fin":28780.98,"sec":213.23,"buy":2412.84,"repay":2522.22,"net":-109.38,"ratio":8.92,"rqyl":33.49,"sh":14658.99,"sz":14247.01,"bj":88.39,"sse":3967.13,"cyb":3851.14,"kc":2009.73,"sseTurn":12718,"cybTurn":6533,"kcTurn":2021,"turn":8.38,"bias20":-2.74,"pTot":87,"pRatio":32.2,"pTurn":53,"pBias":23,"crowd":55.2,"tac":38.7,"wf":35.5,"dualGate":0},{"d":"2026-07-15","tot":28874.83,"fin":28663.33,"sec":211.51,"buy":2336.54,"repay":2453.3,"net":-116.76,"ratio":9.08,"rqyl":33.43,"sh":14585.43,"sz":14202.12,"bj":87.42,"sse":3955.58,"cyb":3804.7,"kc":1924.27,"sseTurn":12263,"cybTurn":5928,"kcTurn":1696,"turn":8.15,"bias20":-3.08,"pTot":84.3,"pRatio":43.9,"pTurn":49.1,"pBias":21.3,"crowd":55.9,"tac":41.5,"wf":36.2,"dualGate":0},{"d":"2026-07-16","tot":28580.87,"fin":28376.23,"sec":204.64,"buy":2080.12,"repay":2366.44,"net":-287.2,"ratio":8.65,"rqyl":33.09,"sh":14440.45,"sz":14054.36,"bj":86.75,"sse":3882.41,"cyb":3692.46,"kc":1846.88,"sseTurn":11242,"cybTurn":5774,"kcTurn":1748,"turn":7.33,"bias20":-3.91,"pTot":80.4,"pRatio":25.7,"pTurn":38.3,"pBias":18.7,"crowd":46.9,"tac":29.3,"wf":26.3,"dualGate":0},{"d":"2026-07-17","tot":27769.77,"fin":27575.44,"sec":194.32,"buy":2063.4,"repay":2862.69,"net":-799.28,"ratio":7.77,"rqyl":32.51,"sh":14053.64,"sz":13632,"bj":84.23,"sse":3764.15,"cyb":3428.63,"kc":1715.4,"sseTurn":12464,"cybTurn":6826,"kcTurn":1915,"turn":7.48,"bias20":-6.34,"pTot":78.3,"pRatio":6.1,"pTurn":39.6,"pBias":4.8,"crowd":39.5,"tac":19.2,"wf":24.5,"dualGate":0},{"d":"2026-07-20","tot":27175.55,"fin":26977.54,"sec":198,"buy":2147.69,"repay":2744.22,"net":-596.53,"ratio":7.96,"rqyl":33.31,"sh":13755.97,"sz":13336.65,"bj":83.16,"sse":3796.28,"cyb":3443.1,"kc":1718.69,"sseTurn":12947,"cybTurn":6712,"kcTurn":1837,"turn":7.96,"bias20":-7.92,"pTot":70,"pRatio":10.4,"pTurn":45.7,"pBias":0.4,"crowd":38.6,"tac":22.5,"wf":22,"dualGate":0},{"d":"2026-07-21","tot":27182.67,"fin":26978.53,"sec":204.14,"buy":2675.87,"repay":2673.7,"net":2.17,"ratio":9.04,"rqyl":33.43,"sh":13768,"sz":13331.25,"bj":83.58,"sse":3864.37,"cyb":3685.97,"kc":1903.16,"sseTurn":13965,"cybTurn":7416,"kcTurn":2131,"turn":9.92,"bias20":-7.45,"pTot":70.4,"pRatio":39.1,"pTurn":75.7,"pBias":1.3,"crowd":53.5,"tac":46.2,"wf":37.2,"dualGate":0},{"d":"2026-07-22","tot":27197.59,"fin":26985.97,"sec":211.62,"buy":2468.61,"repay":2460.58,"net":8.03,"ratio":9.32,"rqyl":34.85,"sh":13769.39,"sz":13344.78,"bj":83.58,"sse":3867.03,"cyb":3566.73,"kc":1860.08,"sseTurn":12581,"cybTurn":6398,"kcTurn":1929,"turn":9.15,"bias20":-6.93,"pTot":71.3,"pRatio":50.4,"pTurn":63.9,"pBias":2.2,"crowd":53.9,"tac":46.2,"wf":36.5,"dualGate":0},{"d":"2026-07-23","tot":27102.95,"fin":26888.32,"sec":214.63,"buy":1908.5,"repay":2005.67,"net":-97.17,"ratio":8.69,"rqyl":35.29,"sh":13724.79,"sz":13294.19,"bj":84.15,"sse":3876.78,"cyb":3575.52,"kc":1789.69,"sseTurn":10259,"cybTurn":5163,"kcTurn":1392,"turn":7.1,"bias20":-6.74,"pTot":68.3,"pRatio":26.1,"pTurn":32.6,"pBias":3,"crowd":39,"tac":24.1,"wf":19.1,"dualGate":0},{"d":"2026-07-24","tot":26879.19,"fin":26665.73,"sec":213.46,"buy":1635.89,"repay":1858.09,"net":-222.2,"ratio":8.47,"rqyl":35.45,"sh":13643.75,"sz":13152.09,"bj":83.52,"sse":3814.2,"cyb":3480.87,"kc":1787.2,"sseTurn":9154,"cybTurn":4469,"kcTurn":1205,"turn":6.13,"bias20":-6.99,"pTot":63.5,"pRatio":21.3,"pTurn":20,"pBias":1.7,"crowd":32.8,"tac":16.9,"wf":15.2,"dualGate":0},{"d":"2026-07-27","tot":26985.51,"fin":26766.48,"sec":219.03,"buy":1844.98,"repay":1743.85,"net":101.13,"ratio":8.89,"rqyl":35.34,"sh":13783.06,"sz":13118.63,"bj":84.02,"sse":3858.25,"cyb":3590.79,"kc":1807.95,"sseTurn":10313,"cybTurn":4808,"kcTurn":1231,"turn":6.89,"bias20":-6.13,"pTot":65.7,"pRatio":30.9,"pTurn":30.9,"pBias":5.7,"crowd":39.3,"tac":25.9,"wf":19.4,"dualGate":0},{"d":"2026-07-28","tot":26690.91,"fin":26468.71,"sec":222.19,"buy":1695.26,"repay":1992.34,"net":-297.08,"ratio":8.4,"rqyl":36.59,"sh":13633.35,"sz":12973.9,"bj":83.85,"sse":3813.31,"cyb":3327.03,"kc":1693.48,"sseTurn":9497,"cybTurn":5201,"kcTurn":1341,"turn":6.4,"bias20":-6.58,"pTot":59.1,"pRatio":20.4,"pTurn":23.9,"pBias":4.3,"crowd":32.4,"tac":18.6,"wf":15.1,"dualGate":0},{"d":"2026-07-29","tot":26434.47,"fin":26212.79,"sec":221.67,"buy":1907.71,"repay":2163.4,"net":-255.69,"ratio":8.3,"rqyl":36.01,"sh":13509.51,"sz":12841.73,"bj":83.44,"sse":3828.47,"cyb":3378.7,"kc":1678.74,"sseTurn":10874,"cybTurn":5659,"kcTurn":1472,"turn":7.28,"bias20":-6.85,"pTot":39.6,"pRatio":18.3,"pTurn":37,"pBias":2.6,"crowd":28.1,"tac":22.6,"wf":11.1,"dualGate":0},{"d":"2026-07-30","tot":26064.97,"fin":25844.8,"sec":220.17,"buy":1934.82,"repay":2302.97,"net":-368.68,"ratio":8.26,"rqyl":36.31,"sh":13363.63,"sz":12619.54,"bj":82.11,"sse":3804.69,"cyb":3244.62,"kc":1588.41,"sseTurn":11065,"cybTurn":5985,"kcTurn":1518,"turn":7.49,"bias20":-7.47,"pTot":26.1,"pRatio":16.5,"pTurn":40,"pBias":0.9,"crowd":23.4,"tac":22.8,"wf":7.8,"dualGate":0},{"d":"2026-07-31","tot":26113.04,"fin":25890.82,"sec":222.22,"buy":2440.95,"repay":2394.53,"net":46.42,"ratio":9.59,"rqyl":36.15,"sh":13416.08,"sz":12615.71,"bj":81.48,"sse":3832.26,"cyb":3343.96,"kc":1635.96,"sseTurn":11877,"cybTurn":6712,"kcTurn":1630,"turn":9.43,"bias20":-6.65,"pTot":29.1,"pRatio":65.2,"pTurn":67.8,"pBias":3.9,"crowd":44,"tac":54,"wf":32.4,"dualGate":0},{"d":"2026-08-03","tot":26025.29,"fin":25803.46,"sec":221.83,"buy":1660.98,"repay":1748.45,"net":-87.47,"ratio":8.31,"rqyl":36.17,"sh":13374.65,"sz":12568.79,"bj":81.82,"sse":3809.66,"cyb":3302.55,"kc":1552.89,"sseTurn":9523,"cybTurn":4865,"kcTurn":1245,"turn":6.44,"bias20":-6.31,"pTot":25.2,"pRatio":18.7,"pTurn":24.8,"pBias":5.2,"crowd":20.5,"tac":18.4,"wf":5.8,"dualGate":0},{"d":"2026-08-04","tot":26152.24,"fin":25923.04,"sec":229.19,"buy":2109.85,"repay":1990.82,"net":119.03,"ratio":9.53,"rqyl":36.64,"sh":13440.25,"sz":12630.27,"bj":81.68,"sse":3822.28,"cyb":3488.97,"kc":1616.36,"sseTurn":10084,"cybTurn":6016,"kcTurn":1265,"turn":8.14,"bias20":-5.23,"pTot":30.4,"pRatio":60,"pTurn":48.7,"pBias":9.6,"crowd":39.3,"tac":45.4,"wf":26,"dualGate":0},{"d":"2026-08-05","tot":26284.69,"fin":26045.27,"sec":239.42,"buy":2604.65,"repay":2482.46,"net":122.2,"ratio":9.77,"rqyl":37.43,"sh":13506.56,"sz":12695.34,"bj":82.77,"sse":3878.43,"cyb":3535.14,"kc":1693.67,"sseTurn":12087,"cybTurn":7205,"kcTurn":1543,"turn":10,"bias20":-4.18,"pTot":34.8,"pRatio":70.4,"pTurn":77,"pBias":15.2,"crowd":51.3,"tac":62,"wf":40.6,"dualGate":0},{"d":"2026-08-06","tot":26398.61,"fin":26155.57,"sec":243.04,"buy":2368.39,"repay":2257.81,"net":110.58,"ratio":9.35,"rqyl":38.05,"sh":13559.11,"sz":12756.52,"bj":82.97,"sse":3900.35,"cyb":3515.56,"kc":1701.29,"sseTurn":11668,"cybTurn":6579,"kcTurn":1238,"turn":9.06,"bias20":-3.21,"pTot":38.7,"pRatio":52.2,"pTurn":60.9,"pBias":20.9,"crowd":45,"tac":49.4,"wf":31,"dualGate":0},{"d":"2026-08-07","tot":26475.43,"fin":26225.33,"sec":250.1,"buy":2557.77,"repay":2489.98,"net":67.79,"ratio":9.58,"rqyl":38.62,"sh":13607.07,"sz":12785.52,"bj":82.82,"sse":3940.04,"cyb":3563.12,"kc":1744.02,"sseTurn":12095,"cybTurn":7301,"kcTurn":1363,"turn":9.75,"bias20":-2.39,"pTot":42.6,"pRatio":64.8,"pTurn":71.7,"pBias":25.2,"crowd":52.8,"tac":59.6,"wf":41.1,"dualGate":0},{"d":"2026-08-10","tot":26621.57,"fin":26366.04,"sec":255.53,"buy":2362.17,"repay":2221.13,"net":141.05,"ratio":9.36,"rqyl":39.12,"sh":13665.97,"sz":12872.35,"bj":83.24,"sse":3966.59,"cyb":3537.21,"kc":1737.77,"sseTurn":11669,"cybTurn":6579,"kcTurn":1285,"turn":8.96,"bias20":-1.4,"pTot":53.9,"pRatio":53.5,"pTurn":59.1,"pBias":30.4,"crowd":51.6,"tac":51.1,"wf":37.9,"dualGate":0},{"d":"2026-08-11","tot":26633.29,"fin":26379.07,"sec":254.22,"buy":2173.83,"repay":2161.69,"net":12.13,"ratio":9.35,"rqyl":39.16,"sh":13668.08,"sz":12881.93,"bj":83.28,"sse":3934.09,"cyb":3549.16,"kc":1709.5,"sseTurn":10667,"cybTurn":5975,"kcTurn":1104,"turn":8.24,"bias20":-0.93,"pTot":54.3,"pRatio":52.2,"pTurn":51.3,"pBias":39.1,"crowd":50.7,"tac":49.2,"wf":36.8,"dualGate":0},{"d":"2026-08-12","tot":26731.71,"fin":26473.69,"sec":258.02,"buy":2022.82,"repay":1928.06,"net":94.76,"ratio":9.38,"rqyl":39.65,"sh":13718.29,"sz":12929.41,"bj":84.04,"sse":3946.68,"cyb":3602.08,"kc":1736.99,"sseTurn":9861,"cybTurn":5615,"kcTurn":1033,"turn":7.64,"bias20":-0.16,"pTot":60.4,"pRatio":54.8,"pTurn":41.7,"pBias":52.6,"crowd":53.2,"tac":49.1,"wf":38.3,"dualGate":0},{"d":"2026-08-13","tot":26757.15,"fin":26497.25,"sec":259.9,"buy":2421.1,"repay":2397.25,"net":23.85,"ratio":9.48,"rqyl":40.15,"sh":13729.37,"sz":12944.09,"bj":83.72,"sse":3926.96,"cyb":3586.04,"kc":1717.75,"sseTurn":11642,"cybTurn":6615,"kcTurn":1257,"turn":9.14,"bias20":0.27,"pTot":62.2,"pRatio":57.8,"pTurn":63.5,"pBias":61.3,"crowd":61.3,"tac":60.8,"wf":47.2,"dualGate":0},{"d":"2026-08-14","tot":26738.56,"fin":26478.69,"sec":259.87,"buy":2008.74,"repay":2027.07,"net":-18.33,"ratio":9.36,"rqyl":40.06,"sh":13715.61,"sz":12939.41,"bj":83.57,"sse":3927.18,"cyb":3626.3,"kc":1717.68,"sseTurn":9904,"cybTurn":5534,"kcTurn":989,"turn":7.59,"bias20":0.4,"pTot":60.9,"pRatio":53.5,"pTurn":40.9,"pBias":65.7,"crowd":54.8,"tac":50.9,"wf":38.3,"dualGate":0},{"d":"2026-08-17","tot":26924.69,"fin":26656.53,"sec":268.16,"buy":2355.55,"repay":2177.8,"net":177.75,"ratio":9.85,"rqyl":40.37,"sh":13819.32,"sz":13021.64,"bj":83.77,"sse":3982.65,"cyb":3740.16,"kc":1788.85,"sseTurn":11128,"cybTurn":6291,"kcTurn":1272,"turn":8.84,"bias20":1.15,"pTot":63.9,"pRatio":73.5,"pTurn":57.4,"pBias":73.5,"crowd":66.1,"tac":67.1,"wf":51.8,"dualGate":0},{"d":"2026-08-18","tot":26979.06,"fin":26708.5,"sec":270.57,"buy":2295.52,"repay":2243.35,"net":52.16,"ratio":9.53,"rqyl":40.54,"sh":13844.47,"sz":13051.13,"bj":83.53,"sse":3990.3,"cyb":3705.56,"kc":1790.87,"sseTurn":11352,"cybTurn":6061,"kcTurn":1225,"turn":8.59,"bias20":1.39,"pTot":64.8,"pRatio":60,"pTurn":54.3,"pBias":74.8,"crowd":62.5,"tac":60.7,"wf":46.8,"dualGate":0},{"d":"2026-08-19","tot":26675.97,"fin":26411.31,"sec":264.66,"buy":2155.12,"repay":2452.06,"net":-296.94,"ratio":8.58,"rqyl":40.59,"sh":13704.72,"sz":12888.29,"bj":83.04,"sse":3894.42,"cyb":3473.49,"kc":1667.52,"sseTurn":12181,"cybTurn":6336,"kcTurn":1325,"turn":8.16,"bias20":0.35,"pTot":58.3,"pRatio":23.5,"pTurn":50,"pBias":63,"crowd":48.2,"tac":42,"wf":30.1,"dualGate":0},{"d":"2026-08-20","tot":26663.46,"fin":26395,"sec":268.45,"buy":1888.29,"repay":1908.49,"net":-20.19,"ratio":9.08,"rqyl":40.74,"sh":13695.11,"sz":12884.83,"bj":83.63,"sse":3903.72,"cyb":3495.59,"kc":1652.97,"sseTurn":10186,"cybTurn":5227,"kcTurn":998,"turn":7.15,"bias20":0.38,"pTot":57,"pRatio":43.9,"pTurn":33.5,"pBias":64.3,"crowd":48.9,"tac":43.8,"wf":30.6,"dualGate":0},{"d":"2026-08-21","tot":26603.6,"fin":26332.93,"sec":270.67,"buy":1686.45,"repay":1748.26,"net":-61.81,"ratio":8.97,"rqyl":40.95,"sh":13660.42,"sz":12860.13,"bj":83.15,"sse":3905.2,"cyb":3545.58,"kc":1653.56,"sseTurn":8834,"cybTurn":4913,"kcTurn":776,"turn":6.4,"bias20":0.21,"pTot":51.7,"pRatio":33.9,"pTurn":23.9,"pBias":60.4,"crowd":41.6,"tac":35.2,"wf":24.3,"dualGate":0},{"d":"2026-08-24","tot":26564.83,"fin":26290.52,"sec":274.32,"buy":1705.39,"repay":1747.33,"net":-41.94,"ratio":8.51,"rqyl":41.7,"sh":13639.21,"sz":12843.14,"bj":82.59,"sse":3882.01,"cyb":3431.89,"kc":1602.34,"sseTurn":9520,"cybTurn":5058,"kcTurn":938,"turn":6.49,"bias20":0.14,"pTot":50,"pRatio":21.7,"pTurn":26.1,"pBias":57.8,"crowd":38.1,"tac":30.7,"wf":21.4,"dualGate":0},{"d":"2026-08-25","tot":26559.54,"fin":26283.52,"sec":276.03,"buy":1573.88,"repay":1580.68,"net":-6.79,"ratio":8.6,"rqyl":41.7,"sh":13641.18,"sz":12835.39,"bj":83.1,"sse":3889.44,"cyb":3397.52,"kc":1604.59,"sseTurn":8589,"cybTurn":4640,"kcTurn":753,"turn":5.99,"bias20":0.15,"pTot":49.1,"pRatio":23.9,"pTurn":18.7,"pBias":58.3,"crowd":36.6,"tac":28.7,"wf":20.3,"dualGate":0},{"d":"2026-08-26","tot":26531.56,"fin":26250.28,"sec":281.28,"buy":1580.45,"repay":1613.08,"net":-32.62,"ratio":8.74,"rqyl":42.13,"sh":13620.88,"sz":12828.05,"bj":82.81,"sse":3912.52,"cyb":3414.88,"kc":1632.02,"sseTurn":8572,"cybTurn":4436,"kcTurn":794,"turn":6.02,"bias20":0.02,"pTot":47,"pRatio":27.4,"pTurn":19.1,"pBias":54.8,"crowd":36.3,"tac":29.6,"wf":20.1,"dualGate":0},{"d":"2026-08-27","tot":26651,"fin":26363.82,"sec":287.18,"buy":2031.68,"repay":1917.86,"net":113.83,"ratio":9.55,"rqyl":42.39,"sh":13674.78,"sz":12893.09,"bj":83.3,"sse":3956.57,"cyb":3473.35,"kc":1693.48,"sseTurn":10102,"cybTurn":5423,"kcTurn":1018,"turn":7.71,"bias20":0.36,"pTot":56.5,"pRatio":61.7,"pTurn":42.6,"pBias":63.5,"crowd":55.4,"tac":54.4,"wf":39.8,"dualGate":0},{"d":"2026-08-28","tot":26590.94,"fin":26302.22,"sec":288.72,"buy":1904.29,"repay":1965.59,"net":-61.29,"ratio":9.05,"rqyl":42.55,"sh":13613.85,"sz":12893.93,"bj":83.32,"sse":3952.18,"cyb":3424.4,"kc":1662.15,"sseTurn":9704,"cybTurn":5443,"kcTurn":851,"turn":7.24,"bias20":0.05,"pTot":51.3,"pRatio":41.3,"pTurn":34.8,"pBias":56.1,"crowd":45.4,"tac":41.7,"wf":28.2,"dualGate":0},{"d":"2026-08-31","tot":26647.32,"fin":26354.61,"sec":292.71,"buy":1915.23,"repay":1862.36,"net":52.87,"ratio":8.98,"rqyl":42.73,"sh":13662.89,"sz":12900.89,"bj":83.72,"sse":3986.3,"cyb":3438.68,"kc":1684.39,"sseTurn":10143,"cybTurn":5282,"kcTurn":908,"turn":7.27,"bias20":0.14,"pTot":56.1,"pRatio":35.7,"pTurn":36.5,"pBias":57.8,"crowd":46.4,"tac":40.4,"wf":28.9,"dualGate":0},{"d":"2026-09-01","tot":26665.24,"fin":26369.06,"sec":296.19,"buy":1755.12,"repay":1740.51,"net":14.61,"ratio":8.62,"rqyl":43.55,"sh":13657.48,"sz":12923.98,"bj":83.77,"sse":3979.89,"cyb":3393.43,"kc":1647.53,"sseTurn":9443,"cybTurn":5071,"kcTurn":711,"turn":6.66,"bias20":0.11,"pTot":57.4,"pRatio":24.3,"pTurn":29.1,"pBias":57,"crowd":42,"tac":32.8,"wf":24.5,"dualGate":0},{"d":"2026-09-02","tot":26609.94,"fin":26315.54,"sec":294.41,"buy":1499.07,"repay":1552.27,"net":-53.19,"ratio":8.29,"rqyl":43.67,"sh":13638.43,"sz":12886.6,"bj":84.86,"sse":3941.39,"cyb":3312.24,"kc":1617.6,"sseTurn":8354,"cybTurn":4387,"kcTurn":643,"turn":5.7,"bias20":-0.15,"pTot":52.6,"pRatio":17.8,"pTurn":13.9,"pBias":53,"crowd":34.3,"tac":23.3,"wf":17.8,"dualGate":0},{"d":"2026-09-03","tot":26567.06,"fin":26275.15,"sec":291.9,"buy":1493.82,"repay":1533.49,"net":-39.67,"ratio":8.45,"rqyl":43.33,"sh":13613.23,"sz":12868.92,"bj":84.86,"sse":3942.09,"cyb":3312.54,"kc":1611.17,"sseTurn":8199,"cybTurn":4307,"kcTurn":566,"turn":5.69,"bias20":-0.35,"pTot":50.4,"pRatio":20.9,"pTurn":13.5,"pBias":50.4,"crowd":33.8,"tac":23.8,"wf":17.3,"dualGate":0},{"d":"2026-09-04","tot":26378.43,"fin":26092.48,"sec":285.95,"buy":1676.48,"repay":1858.71,"net":-182.23,"ratio":8.22,"rqyl":42.92,"sh":13500.17,"sz":12793.42,"bj":84.82,"sse":3930.12,"cyb":3286.55,"kc":1577.36,"sseTurn":9383,"cybTurn":4998,"kcTurn":742,"turn":6.43,"bias20":-1.04,"pTot":37.4,"pRatio":14.3,"pTurn":24.3,"pBias":37.4,"crowd":28.3,"tac":22.9,"wf":13.8,"dualGate":0},{"d":"2026-09-07","tot":26494.79,"fin":26207.3,"sec":287.49,"buy":1746.49,"repay":1631.38,"net":115.11,"ratio":8.95,"rqyl":42.68,"sh":13576.93,"sz":12833.47,"bj":84.38,"sse":3932.7,"cyb":3398.68,"kc":1615.53,"sseTurn":8979,"cybTurn":5085,"kcTurn":883,"turn":6.66,"bias20":-0.58,"pTot":43.9,"pRatio":33,"pTurn":29.1,"pBias":44.3,"crowd":37.5,"tac":33.7,"wf":22.5,"dualGate":0},{"d":"2026-09-08","tot":26515.02,"fin":26226.23,"sec":288.8,"buy":1710.22,"repay":1690.56,"net":19.66,"ratio":8.7,"rqyl":42.43,"sh":13583.26,"sz":12847.59,"bj":84.17,"sse":3940.55,"cyb":3359.72,"kc":1591,"sseTurn":9156,"cybTurn":4737,"kcTurn":787,"turn":6.52,"bias20":-0.48,"pTot":45.2,"pRatio":26.5,"pTurn":27.4,"pBias":47.4,"crowd":36.4,"tac":31,"wf":21.5,"dualGate":0},{"d":"2026-09-09","tot":26486.01,"fin":26193.91,"sec":292.09,"buy":1549.67,"repay":1581.61,"net":-31.94,"ratio":8.33,"rqyl":42.75,"sh":13564.57,"sz":12837.65,"bj":83.78,"sse":3951.51,"cyb":3354.97,"kc":1580.06,"sseTurn":8737,"cybTurn":4333,"kcTurn":592,"turn":5.92,"bias20":-0.54,"pTot":43.5,"pRatio":19.1,"pTurn":17.8,"pBias":46.1,"crowd":31.4,"tac":24,"wf":16.4,"dualGate":0},{"d":"2026-09-10","tot":26463.68,"fin":26171.76,"sec":291.91,"buy":1363.11,"repay":1384.64,"net":-21.53,"ratio":8.25,"rqyl":42.91,"sh":13559.06,"sz":12820.94,"bj":83.69,"sse":3934.4,"cyb":3338.42,"kc":1569.22,"sseTurn":7797,"cybTurn":3801,"kcTurn":537,"turn":5.21,"bias20":-0.57,"pTot":41.7,"pRatio":15.2,"pTurn":9.6,"pBias":44.8,"crowd":27.5,"tac":18.9,"wf":13.9,"dualGate":0},{"d":"2026-09-11","tot":26316.25,"fin":26025.82,"sec":290.43,"buy":1598.72,"repay":1743.6,"net":-144.88,"ratio":8.11,"rqyl":43.24,"sh":13495.37,"sz":12738.06,"bj":82.83,"sse":3888.11,"cyb":3322.04,"kc":1553.39,"sseTurn":9582,"cybTurn":4577,"kcTurn":779,"turn":6.14,"bias20":-1.05,"pTot":35.7,"pRatio":12.6,"pTurn":20.9,"pBias":37,"crowd":26.4,"tac":20.8,"wf":13.1,"dualGate":0},{"d":"2026-09-14","tot":26269.13,"fin":25977.01,"sec":292.12,"buy":1312.11,"repay":1351.21,"net":-48.71,"ratio":8.05,"rqyl":43.42,"sh":13469.24,"sz":12716.11,"bj":83.19,"sse":3885.33,"cyb":3285.58,"kc":1528.27,"sseTurn":7793,"cybTurn":3956,"kcTurn":610,"turn":5.05,"bias20":-1.1,"pTot":33.5,"pRatio":11.3,"pTurn":8.3,"pBias":35.2,"crowd":21.9,"tac":14.9,"wf":9.9,"dualGate":0},{"d":"2026-09-15","tot":26274.68,"fin":25982.73,"sec":291.95,"buy":1349.99,"repay":1344.03,"net":5.96,"ratio":8.36,"rqyl":43.48,"sh":13470.02,"sz":12721.92,"bj":82.77,"sse":3864.28,"cyb":3247.92,"kc":1551.96,"sseTurn":7640,"cybTurn":3869,"kcTurn":725,"turn":5.2,"bias20":-0.95,"pTot":33.9,"pRatio":20,"pTurn":9.1,"pBias":38.7,"crowd":24.9,"tac":19.4,"wf":12.9,"dualGate":0},{"d":"2026-09-16","tot":26367.96,"fin":26075.23,"sec":292.73,"buy":1694.91,"repay":1602.16,"net":92.75,"ratio":9.19,"rqyl":43.14,"sh":13518.59,"sz":12765.93,"bj":83.5,"sse":3891.6,"cyb":3311.47,"kc":1616.19,"sseTurn":8711,"cybTurn":4617,"kcTurn":955,"turn":6.5,"bias20":-0.54,"pTot":36.5,"pRatio":47.8,"pTurn":26.5,"pBias":46.1,"crowd":38.3,"tac":38.9,"wf":25.8,"dualGate":0},{"d":"2026-09-17","tot":26390.92,"fin":26098.47,"sec":292.45,"buy":1621.32,"repay":1597.53,"net":23.79,"ratio":8.88,"rqyl":43.17,"sh":13526.84,"sz":12780.77,"bj":83.37,"sse":3875.6,"cyb":3298.31,"kc":1606.29,"sseTurn":8688,"cybTurn":4432,"kcTurn":854,"turn":6.21,"bias20":-0.4,"pTot":38.3,"pRatio":30.4,"pTurn":22.2,"pBias":49.1,"crowd":33.9,"tac":30.9,"wf":21,"dualGate":0},{"d":"2026-09-18","tot":26382.96,"fin":26087.56,"sec":295.4,"buy":1892.91,"repay":1893.43,"net":-11.31,"ratio":9.09,"rqyl":43.11,"sh":13532.75,"sz":12765.3,"bj":84.19,"sse":3911.87,"cyb":3372.68,"kc":1652.63,"sseTurn":9942,"cybTurn":5224,"kcTurn":1177,"turn":7.26,"bias20":-0.39,"pTot":37.8,"pRatio":45.2,"pTurn":35.7,"pBias":49.6,"crowd":40.9,"tac":42.3,"wf":27.7,"dualGate":0},{"d":"2026-09-21","tot":26532.49,"fin":26233.94,"sec":298.55,"buy":1880,"repay":1724.4,"net":142.39,"ratio":9.22,"rqyl":43.28,"sh":13588.15,"sz":12854.76,"bj":85.14,"sse":3949.91,"cyb":3399.59,"kc":1657.48,"sseTurn":9468,"cybTurn":5222,"kcTurn":893,"turn":7.17,"bias20":0.18,"pTot":47.4,"pRatio":48.7,"pTurn":33.9,"pBias":59.1,"crowd":46.1,"tac":44.9,"wf":32.2,"dualGate":0},{"d":"2026-09-22","tot":26562.99,"fin":26263.36,"sec":299.63,"buy":2099.35,"repay":2070.99,"net":28.36,"ratio":9.79,"rqyl":43.49,"sh":13597.32,"sz":12880.89,"bj":84.87,"sse":3952.13,"cyb":3399.93,"kc":1665.04,"sseTurn":10080,"cybTurn":5413,"kcTurn":1135,"turn":7.99,"bias20":0.29,"pTot":49.6,"pRatio":71.3,"pTurn":46.1,"pBias":62.2,"crowd":56,"tac":59.4,"wf":42.4,"dualGate":0},{"d":"2026-09-23","tot":26549.96,"fin":26252.91,"sec":297.05,"buy":1610.78,"repay":1620.93,"net":-10.15,"ratio":9.08,"rqyl":43.27,"sh":13595.69,"sz":12869.36,"bj":85.03,"sse":3936.52,"cyb":3379.61,"kc":1660.85,"sseTurn":8341,"cybTurn":4398,"kcTurn":752,"turn":6.14,"bias20":0.24,"pTot":48.3,"pRatio":43.9,"pTurn":20.9,"pBias":60.9,"crowd":42.2,"tac":38.1,"wf":27.6,"dualGate":0},{"d":"2026-09-24","tot":26372.93,"fin":26078.48,"sec":294.45,"buy":1419.78,"repay":1594.05,"net":-174.27,"ratio":8.57,"rqyl":43.64,"sh":13505.06,"sz":12784.37,"bj":83.6,"sse":3888.37,"cyb":3288.95,"kc":1621.87,"sseTurn":7836,"cybTurn":4119,"kcTurn":700,"turn":5.44,"bias20":-0.37,"pTot":37,"pRatio":23,"pTurn":12.2,"pBias":50,"crowd":29.3,"tac":24.1,"wf":15,"dualGate":0},{"d":"2026-09-28","tot":26106.83,"fin":25816.72,"sec":290.12,"buy":1372.86,"repay":1634.2,"net":-261.34,"ratio":8.06,"rqyl":43.95,"sh":13371.88,"sz":12653.3,"bj":81.76,"sse":3823.62,"cyb":3139.82,"kc":1555.98,"sseTurn":8045,"cybTurn":4304,"kcTurn":806,"turn":5.32,"bias20":-1.29,"pTot":28.7,"pRatio":11.7,"pTurn":10.4,"pBias":32.2,"crowd":20.4,"tac":15.3,"wf":6.3,"dualGate":0},{"d":"2026-09-29","tot":26089.79,"fin":25796.66,"sec":293.13,"buy":1238.56,"repay":1259.67,"net":-21.11,"ratio":8.79,"rqyl":44.02,"sh":13381.67,"sz":12626.06,"bj":82.18,"sse":3830.45,"cyb":3142.56,"kc":1569.34,"sseTurn":6617,"cybTurn":3565,"kcTurn":645,"turn":4.8,"bias20":-1.25,"pTot":27.8,"pRatio":27.8,"pTurn":3.5,"pBias":32.6,"crowd":22.4,"tac":19,"wf":10.2,"dualGate":0},{"d":"2026-09-30","tot":25698.41,"fin":25404.34,"sec":294.07,"buy":1139.81,"repay":1531.83,"net":-392.02,"ratio":7.92,"rqyl":44.08,"sh":13154.13,"sz":12464.02,"bj":80.38,"sse":3842.19,"cyb":3135.28,"kc":1530.01,"sseTurn":6794,"cybTurn":3662,"kcTurn":719,"turn":4.49,"bias20":-2.55,"pTot":21.7,"pRatio":9.1,"pTurn":0.4,"pBias":24.3,"crowd":13.6,"tac":8.7,"wf":3.3,"dualGate":0},{"d":"2026-10-08","tot":25741.62,"fin":25445.87,"sec":295.75,"buy":1391.25,"repay":1349.19,"net":42.07,"ratio":8.28,"rqyl":44.49,"sh":13173.75,"sz":12486.54,"bj":81.31,"sse":3811.9,"cyb":3036.66,"kc":1456.32,"sseTurn":8112,"cybTurn":4228,"kcTurn":824,"turn":5.47,"bias20":-2.23,"pTot":22.2,"pRatio":17.4,"pTurn":12.6,"pBias":26.5,"crowd":19.2,"tac":17.3,"wf":7.3,"dualGate":0},{"d":"2026-10-09","tot":25596.6,"fin":25300.46,"sec":296.13,"buy":1504.15,"repay":1648.75,"net":-144.6,"ratio":7.9,"rqyl":44.26,"sh":13103.81,"sz":12411.05,"bj":81.7,"sse":3813.79,"cyb":3043.33,"kc":1457.27,"sseTurn":8886,"cybTurn":4920,"kcTurn":920,"turn":5.95,"bias20":-2.6,"pTot":20.9,"pRatio":7.8,"pTurn":18.3,"pBias":23.9,"crowd":17.4,"tac":15.2,"wf":5.6,"dualGate":0},{"d":"2026-10-12","tot":25550.19,"fin":25252.87,"sec":297.32,"buy":1217.24,"repay":1264.46,"net":-47.22,"ratio":7.92,"rqyl":44.65,"sh":13082.05,"sz":12387.04,"bj":81.07,"sse":3797.24,"cyb":2963.82,"kc":1426.72,"sseTurn":7149,"cybTurn":3923,"kcTurn":646,"turn":4.82,"bias20":-2.62,"pTot":20.4,"pRatio":9.1,"pTurn":4.3,"pBias":23.5,"crowd":14,"tac":10.1,"wf":4.1,"dualGate":0},{"d":"2026-10-13","tot":25458.47,"fin":25162.69,"sec":295.78,"buy":1358.67,"repay":1449.57,"net":-90.9,"ratio":8.1,"rqyl":44.31,"sh":13049.77,"sz":12327.12,"bj":81.55,"sse":3800.86,"cyb":2958.34,"kc":1427.18,"sseTurn":7793,"cybTurn":4497,"kcTurn":770,"turn":5.4,"bias20":-2.78,"pTot":20,"pRatio":12.2,"pTurn":11.7,"pBias":22.6,"crowd":16.4,"tac":14.1,"wf":5.9,"dualGate":0},{"d":"2026-10-14","tot":25350.83,"fin":25055.36,"sec":295.48,"buy":1132.45,"repay":1234.15,"net":-106.78,"ratio":8,"rqyl":44.63,"sh":12990.05,"sz":12280.16,"bj":80.7,"sse":3767.23,"cyb":2866.76,"kc":1380.26,"sseTurn":6625,"cybTurn":3598,"kcTurn":576,"turn":4.52,"bias20":-2.97,"pTot":19.6,"pRatio":10.9,"pTurn":0.9,"pBias":22.2,"crowd":13.1,"tac":9.2,"wf":4.2,"dualGate":0},{"d":"2026-10-15","tot":25031.92,"fin":24741.84,"sec":290.08,"buy":1242.82,"repay":1559.75,"net":-316.93,"ratio":7.61,"rqyl":44.56,"sh":12840.61,"sz":12110.95,"bj":80.35,"sse":3707.48,"cyb":2783.17,"kc":1359.52,"sseTurn":7744,"cybTurn":4149,"kcTurn":825,"turn":5.02,"bias20":-3.93,"pTot":19.1,"pRatio":2.6,"pTurn":7,"pBias":18.3,"crowd":11.8,"tac":7.5,"wf":3.4,"dualGate":0},{"d":"2026-10-16","tot":24888.56,"fin":24596.95,"sec":291.62,"buy":1218.57,"repay":1363.07,"net":-144.49,"ratio":7.82,"rqyl":44.5,"sh":12769.21,"sz":12039.87,"bj":79.49,"sse":3716.28,"cyb":2772.38,"kc":1358.65,"sseTurn":7325,"cybTurn":3942,"kcTurn":716,"turn":4.95,"bias20":-4.19,"pTot":18.7,"pRatio":7,"pTurn":6.5,"pBias":14.8,"crowd":12.1,"tac":8.4,"wf":3.7,"dualGate":0},{"d":"2026-10-19","tot":24825.42,"fin":24533.63,"sec":291.79,"buy":1182.39,"repay":1275.02,"net":-92.64,"ratio":8.21,"rqyl":44.13,"sh":12777.25,"sz":11969.4,"bj":78.77,"sse":3730.92,"cyb":2746.29,"kc":1329.19,"sseTurn":6870,"cybTurn":3563,"kcTurn":687,"turn":4.82,"bias20":-4.16,"pTot":18.3,"pRatio":13.9,"pTurn":4.3,"pBias":16.1,"crowd":13.4,"tac":10.5,"wf":6,"dualGate":0},{"d":"2026-10-20","tot":24803.43,"fin":24512.33,"sec":291.1,"buy":1210.24,"repay":1232.97,"net":-22.74,"ratio":8.28,"rqyl":43.91,"sh":12766.29,"sz":11958.29,"bj":78.88,"sse":3735.37,"cyb":2739.2,"kc":1342.42,"sseTurn":7000,"cybTurn":3745,"kcTurn":753,"turn":4.94,"bias20":-3.97,"pTot":17.8,"pRatio":17.4,"pTurn":6.1,"pBias":17.8,"crowd":14.8,"tac":13,"wf":7.6,"dualGate":0},{"d":"2026-10-21","tot":24791.3,"fin":24502.65,"sec":288.66,"buy":1173.42,"repay":1182.74,"net":-9.33,"ratio":8.19,"rqyl":44.25,"sh":12758.01,"sz":11954.49,"bj":78.81,"sse":3713.03,"cyb":2694.71,"kc":1343.28,"sseTurn":6428,"cybTurn":3980,"kcTurn":626,"turn":4.79,"bias20":-3.74,"pTot":17.4,"pRatio":13.5,"pTurn":3,"pBias":19.6,"crowd":13.2,"tac":10.5,"wf":6.1,"dualGate":0},{"d":"2026-10-22","tot":24556.89,"fin":24269.01,"sec":287.88,"buy":1184.52,"repay":1419.53,"net":-235.01,"ratio":7.76,"rqyl":44.73,"sh":12654.37,"sz":11824.41,"bj":78.13,"sse":3658.03,"cyb":2576.9,"kc":1305.87,"sseTurn":7061,"cybTurn":4041,"kcTurn":728,"turn":4.88,"bias20":-4.31,"pTot":17,"pRatio":5.7,"pTurn":4.8,"pBias":13.9,"crowd":10.7,"tac":7,"wf":3.9,"dualGate":0},{"d":"2026-10-23","tot":24317.52,"fin":24026.49,"sec":291.04,"buy":1557.41,"repay":1798.94,"net":-241.54,"ratio":7.94,"rqyl":44.46,"sh":12559.2,"sz":11679.98,"bj":78.41,"sse":3690.48,"cyb":2684.1,"kc":1345.51,"sseTurn":8987,"cybTurn":5345,"kcTurn":969,"turn":6.48,"bias20":-4.86,"pTot":16.5,"pRatio":10,"pTurn":25.7,"pBias":11.7,"crowd":16.5,"tac":16.6,"wf":10.4,"dualGate":0},{"d":"2026-10-26","tot":24261.76,"fin":23970.55,"sec":291.21,"buy":1267.43,"repay":1322.93,"net":-55.51,"ratio":7.87,"rqyl":44.44,"sh":12533.42,"sz":11650.28,"bj":78.1,"sse":3697.52,"cyb":2638.23,"kc":1315.5,"sseTurn":7465,"cybTurn":4281,"kcTurn":817,"turn":5.29,"bias20":-4.69,"pTot":16.1,"pRatio":7.4,"pTurn":10,"pBias":12.6,"crowd":11.9,"tac":9.5,"wf":6.1,"dualGate":0},{"d":"2026-10-27","tot":24097.51,"fin":23809.72,"sec":287.78,"buy":1138.8,"repay":1299.07,"net":-160.27,"ratio":7.8,"rqyl":44.57,"sh":12457.46,"sz":11562.17,"bj":77.91,"sse":3648.3,"cyb":2548.15,"kc":1252.28,"sseTurn":6724,"cybTurn":3816,"kcTurn":640,"turn":4.78,"bias20":-4.88,"pTot":15.2,"pRatio":6.5,"pTurn":2.6,"pBias":11.3,"crowd":9.3,"tac":5.9,"wf":3.5,"dualGate":0},{"d":"2026-10-28","tot":24120.38,"fin":23830.03,"sec":290.35,"buy":1393.07,"repay":1372.29,"net":20.78,"ratio":8.54,"rqyl":43.74,"sh":12488.64,"sz":11554.19,"bj":77.58,"sse":3681.47,"cyb":2634.76,"kc":1282.93,"sseTurn":7510,"cybTurn":4522,"kcTurn":757,"turn":5.85,"bias20":-4.32,"pTot":15.7,"pRatio":22.6,"pTurn":17,"pBias":13.5,"crowd":17.4,"tac":18.5,"wf":14.4,"dualGate":0},{"d":"2026-10-29","tot":23849.41,"fin":23567.07,"sec":282.34,"buy":1185.96,"repay":1447.65,"net":-261.87,"ratio":7.64,"rqyl":43.82,"sh":12363.97,"sz":11409.79,"bj":75.86,"sse":3651.43,"cyb":2517.59,"kc":1228.09,"sseTurn":7156,"cybTurn":4194,"kcTurn":711,"turn":5.03,"bias20":-4.89,"pTot":14.8,"pRatio":3.9,"pTurn":7.4,"pBias":10.9,"crowd":9.6,"tac":6.7,"wf":5,"dualGate":0},{"d":"2026-10-30","tot":23431.27,"fin":23152.77,"sec":278.5,"buy":1270.86,"repay":1684.08,"net":-413.22,"ratio":7.59,"rqyl":43.91,"sh":12168.67,"sz":11187.83,"bj":74.82,"sse":3599.02,"cyb":2413.63,"kc":1160.84,"sseTurn":7642,"cybTurn":4522,"kcTurn":704,"turn":5.49,"bias20":-6.01,"pTot":14.3,"pRatio":2.2,"pTurn":13,"pBias":6.5,"crowd":9.8,"tac":7.4,"wf":6.5,"dualGate":0},{"d":"2026-11-02","tot":23308.44,"fin":23026.47,"sec":281.97,"buy":1332.77,"repay":1458.27,"net":-125.76,"ratio":7.48,"rqyl":44,"sh":12103.98,"sz":11128.98,"bj":75.48,"sse":3638.03,"cyb":2458.7,"kc":1196.94,"sseTurn":8475,"cybTurn":4668,"kcTurn":813,"turn":5.79,"bias20":-5.97,"pTot":13.9,"pRatio":1.3,"pTurn":15.7,"pBias":7,"crowd":10.2,"tac":8.2,"wf":7.2,"dualGate":0},{"d":"2026-11-03","tot":22988.63,"fin":22704.93,"sec":283.7,"buy":1221.39,"repay":1541.5,"net":-320.12,"ratio":7.19,"rqyl":44.35,"sh":11949.56,"sz":10964.3,"bj":74.75,"sse":3608.1,"cyb":2391.65,"kc":1151.28,"sseTurn":8108,"cybTurn":4465,"kcTurn":873,"turn":5.38,"bias20":-6.68,"pTot":11.7,"pRatio":0.9,"pTurn":11.3,"pBias":3.5,"crowd":7.7,"tac":5.6,"wf":5.2,"dualGate":0},{"d":"2026-11-04","tot":23004.45,"fin":22718.11,"sec":286.34,"buy":1684.95,"repay":1671.26,"net":13.69,"ratio":8.26,"rqyl":43.68,"sh":11960.14,"sz":10969.66,"bj":74.64,"sse":3686.17,"cyb":2544.73,"kc":1265.47,"sseTurn":9533,"cybTurn":5471,"kcTurn":1045,"turn":7.42,"bias20":-6.1,"pTot":12.2,"pRatio":16.5,"pTurn":38.7,"pBias":6.1,"crowd":19,"tac":23.3,"wf":19.2,"dualGate":0},{"d":"2026-11-05","tot":23073.33,"fin":22785.14,"sec":288.19,"buy":1870.76,"repay":1803.24,"net":67.52,"ratio":8.81,"rqyl":43.87,"sh":11992.44,"sz":11005.45,"bj":75.45,"sse":3689.91,"cyb":2566.8,"kc":1286.67,"sseTurn":9797,"cybTurn":5761,"kcTurn":1173,"turn":8.21,"bias20":-5.3,"pTot":13.5,"pRatio":28.3,"pTurn":50.9,"pBias":9.1,"crowd":25.9,"tac":33.5,"wf":27.4,"dualGate":0},{"d":"2026-11-06","tot":22833.55,"fin":22549.3,"sec":284.25,"buy":1287.48,"repay":1522.78,"net":-235.3,"ratio":7.75,"rqyl":43.78,"sh":11870.89,"sz":10887.93,"bj":74.71,"sse":3649.18,"cyb":2465.23,"kc":1253.2,"sseTurn":7726,"cybTurn":4411,"kcTurn":896,"turn":5.71,"bias20":-5.75,"pTot":10,"pRatio":5.2,"pTurn":14.3,"pBias":7.4,"crowd":9.5,"tac":9.3,"wf":8.9,"dualGate":0},{"d":"2026-11-09","tot":22892.03,"fin":22604.38,"sec":287.64,"buy":1208.57,"repay":1087.54,"net":121.03,"ratio":8.15,"rqyl":44.24,"sh":11967.44,"sz":10915.47,"bj":74.93,"sse":3660.79,"cyb":2458.56,"kc":1256.96,"sseTurn":6825,"cybTurn":4021,"kcTurn":717,"turn":5.35,"bias20":-4.99,"pTot":10.9,"pRatio":13,"pTurn":10.9,"pBias":10.4,"crowd":11.3,"tac":11.6,"wf":11.4,"dualGate":0},{"d":"2026-11-10","tot":22945.64,"fin":22656.54,"sec":289.1,"buy":1318.59,"repay":1332.11,"net":-13.52,"ratio":8.74,"rqyl":44.06,"sh":11930.12,"sz":10940.39,"bj":75.1,"sse":3663.72,"cyb":2494.4,"kc":1265.02,"sseTurn":6740,"cybTurn":4161,"kcTurn":660,"turn":5.82,"bias20":-4.27,"pTot":11.3,"pRatio":27.4,"pTurn":16.5,"pBias":14.3,"crowd":17.1,"tac":20.4,"wf":20.5,"dualGate":0},{"d":"2026-11-11","tot":23022.97,"fin":22731.28,"sec":291.68,"buy":1513.23,"repay":1438.29,"net":74.94,"ratio":9.01,"rqyl":44.26,"sh":11955.73,"sz":10992.28,"bj":74.93,"sse":3680.64,"cyb":2572.07,"kc":1300.38,"sseTurn":7362,"cybTurn":4784,"kcTurn":764,"turn":6.66,"bias20":-3.48,"pTot":12.6,"pRatio":37.8,"pTurn":29.1,"pBias":20,"crowd":24.1,"tac":30.8,"wf":29.1,"dualGate":0},{"d":"2026-11-12","tot":23028.64,"fin":22738.21,"sec":290.43,"buy":1733.79,"repay":1726.47,"net":7.32,"ratio":8.96,"rqyl":44.52,"sh":11966.79,"sz":10986.84,"bj":75.02,"sse":3655.83,"cyb":2509.43,"kc":1309.84,"sseTurn":8795,"cybTurn":5251,"kcTurn":1173,"turn":7.63,"bias20":-3.05,"pTot":13,"pRatio":33.5,"pTurn":41.3,"pBias":21.7,"crowd":26.5,"tac":34.3,"wf":32.2,"dualGate":0},{"d":"2026-11-13","tot":22865.27,"fin":22571.87,"sec":293.39,"buy":1362.51,"repay":1528.22,"net":-165.71,"ratio":8.25,"rqyl":45.44,"sh":11882.2,"sz":10908.93,"bj":74.12,"sse":3634.35,"cyb":2426.08,"kc":1279.66,"sseTurn":7706,"cybTurn":4353,"kcTurn":1000,"turn":6.04,"bias20":-3.32,"pTot":10.4,"pRatio":15.2,"pTurn":19.6,"pBias":20.4,"crowd":15.4,"tac":18,"wf":17.8,"dualGate":0},{"d":"2026-11-16","tot":22650.13,"fin":22357.18,"sec":292.95,"buy":1129.31,"repay":1343.46,"net":-214.15,"ratio":7.63,"rqyl":46.08,"sh":11786.6,"sz":10790,"bj":73.52,"sse":3602.57,"cyb":2320.02,"kc":1213.68,"sseTurn":7062,"cybTurn":3693,"kcTurn":851,"turn":5.05,"bias20":-3.79,"pTot":9.6,"pRatio":3.5,"pTurn":8.3,"pBias":19.1,"crowd":9.2,"tac":8.5,"wf":8.5,"dualGate":0},{"d":"2026-11-17","tot":22466.03,"fin":22170.82,"sec":295.21,"buy":1123.52,"repay":1309.36,"net":-185.84,"ratio":7.73,"rqyl":46.41,"sh":11709.31,"sz":10683.5,"bj":73.24,"sse":3584.58,"cyb":2292.2,"kc":1221.19,"sseTurn":6905,"cybTurn":3658,"kcTurn":968,"turn":5.07,"bias20":-4.09,"pTot":9.1,"pRatio":4.8,"pTurn":8.7,"pBias":16.5,"crowd":9,"tac":8.7,"wf":8.7,"dualGate":0},{"d":"2026-11-18","tot":22378.26,"fin":22082.48,"sec":295.78,"buy":1082.81,"repay":1170.68,"net":-87.87,"ratio":7.91,"rqyl":46.54,"sh":11676.41,"sz":10629.3,"bj":72.58,"sse":3587.83,"cyb":2311.62,"kc":1247.99,"sseTurn":6502,"cybTurn":3368,"kcTurn":907,"turn":4.9,"bias20":-3.97,"pTot":8.3,"pRatio":8.3,"pTurn":5.7,"pBias":17.8,"crowd":9.1,"tac":9.2,"wf":9.4,"dualGate":0},{"d":"2026-11-19","tot":22222.84,"fin":21927.3,"sec":295.54,"buy":1003.22,"repay":1157.66,"net":-154.44,"ratio":7.7,"rqyl":46.55,"sh":11602.89,"sz":10547.68,"bj":72.28,"sse":3577.62,"cyb":2293.34,"kc":1270.78,"sseTurn":6369,"cybTurn":3101,"kcTurn":1101,"turn":4.58,"bias20":-4.16,"pTot":4.3,"pRatio":4.3,"pTurn":1.3,"pBias":16.1,"crowd":5.3,"tac":5.5,"wf":6.2,"dualGate":0},{"d":"2026-11-20","tot":21797.92,"fin":21508.48,"sec":289.44,"buy":999.36,"repay":1416.39,"net":-417.03,"ratio":7.05,"rqyl":47,"sh":11394.48,"sz":10332.78,"bj":70.7,"sse":3533.79,"cyb":2212.13,"kc":1231.09,"sseTurn":7026,"cybTurn":3350,"kcTurn":919,"turn":4.65,"bias20":-5.48,"pTot":2.6,"pRatio":0.4,"pTurn":1.7,"pBias":7.8,"crowd":2.6,"tac":2.4,"wf":3.6,"dualGate":1},{"d":"2026-11-23","tot":21711.3,"fin":21419.23,"sec":292.07,"buy":1232.04,"repay":1319.81,"net":-87.77,"ratio":7.94,"rqyl":46.81,"sh":11376.77,"sz":10263.27,"bj":71.31,"sse":3538.95,"cyb":2280.2,"kc":1227.89,"sseTurn":7385,"cybTurn":4006,"kcTurn":896,"turn":5.75,"bias20":-5.33,"pTot":1.7,"pRatio":10,"pTurn":14.8,"pBias":8.7,"crowd":8.1,"tac":11.7,"wf":13.7,"dualGate":0},{"d":"2026-11-24","tot":21717.71,"fin":21421.84,"sec":295.87,"buy":1411.1,"repay":1408.09,"net":3.01,"ratio":8.53,"rqyl":47.95,"sh":11385.63,"sz":10260.42,"bj":71.73,"sse":3548.37,"cyb":2278.99,"kc":1250.09,"sseTurn":7719,"cybTurn":4489,"kcTurn":1001,"turn":6.59,"bias20":-4.81,"pTot":2.2,"pRatio":22.2,"pTurn":27.8,"pBias":12.2,"crowd":15.1,"tac":22.4,"wf":24.9,"dualGate":0},{"d":"2026-11-25","tot":21504.09,"fin":21213.7,"sec":290.4,"buy":1038.1,"repay":1245.45,"net":-207.35,"ratio":7.52,"rqyl":48.35,"sh":11277.04,"sz":10156.11,"bj":71.01,"sse":3476.47,"cyb":2183.58,"kc":1186.14,"sseTurn":6527,"cybTurn":3549,"kcTurn":823,"turn":4.89,"bias20":-5.2,"pTot":1.3,"pRatio":1.7,"pTurn":5.2,"pBias":10,"crowd":3.7,"tac":4.8,"wf":6.2,"dualGate":1},{"d":"2026-11-26","tot":21346.35,"fin":21055.62,"sec":290.73,"buy":1000.02,"repay":1157.24,"net":-157.22,"ratio":7.62,"rqyl":48.84,"sh":11197.32,"sz":10079.23,"bj":69.87,"sse":3476.88,"cyb":2189.82,"kc":1169.99,"sseTurn":6133,"cybTurn":3335,"kcTurn":734,"turn":4.75,"bias20":-5.38,"pTot":0.4,"pRatio":3,"pTurn":2.2,"pBias":8.3,"crowd":2.7,"tac":3.7,"wf":5.2,"dualGate":1},{"d":"2026-11-27","tot":21437.23,"fin":21142.34,"sec":294.89,"buy":1839.01,"repay":1751.68,"net":87.33,"ratio":9.16,"rqyl":46.36,"sh":11248.86,"sz":10117.09,"bj":71.4,"sse":3606.49,"cyb":2443.96,"kc":1346.25,"sseTurn":9298,"cybTurn":5440,"kcTurn":1316,"turn":8.7,"bias20":-4.55,"pTot":0.9,"pRatio":47.4,"pTurn":55.2,"pBias":13,"crowd":27.9,"tac":43.6,"wf":40.2,"dualGate":0},{"d":"2026-11-30","tot":22020.88,"fin":21720.64,"sec":300.24,"buy":2768.36,"repay":2167.86,"net":573.64,"ratio":11.85,"rqyl":46.39,"sh":11548.11,"sz":10392.82,"bj":74.22,"sse":3674.49,"cyb":2542.18,"kc":1422,"sseTurn":10948,"cybTurn":6488,"kcTurn":1674,"turn":12.75,"bias20":-1.67,"pTot":3,"pRatio":100,"pTurn":95.2,"pBias":29.1,"crowd":54.2,"tac":83.9,"wf":58.8,"dualGate":0},{"d":"2026-12-01","tot":22175.73,"fin":21874.34,"sec":301.4,"buy":2065.11,"repay":1827.18,"net":149.64,"ratio":10.83,"rqyl":46.95,"sh":11625.44,"sz":10472.31,"bj":74.03,"sse":3653.22,"cyb":2469.09,"kc":1371.68,"sseTurn":8873,"cybTurn":5040,"kcTurn":1150,"turn":9.44,"bias20":-0.8,"pTot":3.5,"pRatio":94.8,"pTurn":68.3,"pBias":41.3,"crowd":48.2,"tac":73.5,"wf":56.6,"dualGate":0},{"d":"2026-12-02","tot":22328.68,"fin":22022.69,"sec":305.99,"buy":2002.22,"repay":1853.58,"net":148.64,"ratio":10.97,"rqyl":47.7,"sh":11696.62,"sz":10557.17,"bj":74.86,"sse":3667.76,"cyb":2484.3,"kc":1397.74,"sseTurn":8354,"cybTurn":4847,"kcTurn":1168,"turn":9.09,"bias20":0.03,"pTot":7.4,"pRatio":96.5,"pTurn":61.7,"pBias":55.7,"crowd":50.5,"tac":74.4,"wf":58.4,"dualGate":0},{"d":"2026-12-03","tot":22381.03,"fin":22074.79,"sec":306.25,"buy":1750.71,"repay":1698.18,"net":52.53,"ratio":10.69,"rqyl":47.56,"sh":11714.53,"sz":10591.26,"bj":75.22,"sse":3664.02,"cyb":2464.51,"kc":1383.2,"sseTurn":7287,"cybTurn":4217,"kcTurn":872,"turn":7.93,"bias20":0.42,"pTot":8.7,"pRatio":91.7,"pTurn":45.2,"pBias":66.1,"crowd":47.2,"tac":68,"wf":56.3,"dualGate":0},{"d":"2026-12-04","tot":22230.3,"fin":21927.07,"sec":303.24,"buy":1966.9,"repay":2114.28,"net":-147.38,"ratio":9.7,"rqyl":48.19,"sh":11649.1,"sz":10507.2,"bj":73.99,"sse":3618.69,"cyb":2354.09,"kc":1361.08,"sseTurn":9342,"cybTurn":5181,"kcTurn":1257,"turn":8.97,"bias20":-0.12,"pTot":4.8,"pRatio":67,"pTurn":59.6,"pBias":53.5,"crowd":41.4,"tac":61.3,"wf":54.1,"dualGate":0},{"d":"2026-12-07","tot":22182.43,"fin":21880.13,"sec":302.3,"buy":1413.62,"repay":1459.96,"net":-46.33,"ratio":8.98,"rqyl":47.93,"sh":11625.32,"sz":10483.08,"bj":74.04,"sse":3600.62,"cyb":2301.07,"kc":1328.37,"sseTurn":7332,"cybTurn":3820,"kcTurn":1021,"turn":6.46,"bias20":-0.17,"pTot":3.9,"pRatio":35.7,"pTurn":25.2,"pBias":52.2,"crowd":24.4,"tac":34.8,"wf":38.6,"dualGate":0},{"d":"2026-12-08","tot":22260.24,"fin":21953.72,"sec":306.52,"buy":1563.01,"repay":1489.2,"net":73.81,"ratio":10.02,"rqyl":47.99,"sh":11677.93,"sz":10508.09,"bj":74.22,"sse":3639.59,"cyb":2335.84,"kc":1366.16,"sseTurn":7431,"cybTurn":3613,"kcTurn":1018,"turn":7.12,"bias20":0.33,"pTot":5.2,"pRatio":78.7,"pTurn":33,"pBias":62.6,"crowd":39.1,"tac":57.2,"wf":51,"dualGate":0},{"d":"2026-12-09","tot":22278.63,"fin":21972.45,"sec":306.19,"buy":1357.36,"repay":1338.45,"net":18.91,"ratio":9.54,"rqyl":48.14,"sh":11685.66,"sz":10519.08,"bj":73.9,"sse":3635.07,"cyb":2304.29,"kc":1381,"sseTurn":6859,"cybTurn":3210,"kcTurn":997,"turn":6.18,"bias20":0.58,"pTot":6.1,"pRatio":61.3,"pTurn":21.7,"pBias":67.8,"crowd":33.1,"tac":46.8,"wf":46.4,"dualGate":0},{"d":"2026-12-10","tot":22361.74,"fin":22059.68,"sec":302.06,"buy":1790.31,"repay":1702.82,"net":87.49,"ratio":10.72,"rqyl":47.58,"sh":11737.5,"sz":10550.26,"bj":74.04,"sse":3652.71,"cyb":2339.31,"kc":1387.14,"sseTurn":8038,"cybTurn":3969,"kcTurn":1329,"turn":8.12,"bias20":1.11,"pTot":7.8,"pRatio":92.6,"pTurn":48.3,"pBias":72.2,"crowd":48.8,"tac":70.8,"wf":59.1,"dualGate":0},{"d":"2026-12-11","tot":22267.59,"fin":21969.64,"sec":297.95,"buy":1432.26,"repay":1521.95,"net":-89.69,"ratio":8.34,"rqyl":46.86,"sh":11704.71,"sz":10489.06,"bj":73.87,"sse":3629.1,"cyb":2316.96,"kc":1347.97,"sseTurn":8519,"cybTurn":3880,"kcTurn":1349,"turn":6.52,"bias20":0.82,"pTot":5.7,"pRatio":19.6,"pTurn":27.4,"pBias":69.1,"crowd":24.1,"tac":32.6,"wf":38.2,"dualGate":0},{"d":"2026-12-14","tot":22313.01,"fin":22013.1,"sec":299.91,"buy":1358.89,"repay":1315.17,"net":43.72,"ratio":9.12,"rqyl":46.9,"sh":11725.06,"sz":10513.84,"bj":74.13,"sse":3632.59,"cyb":2322.64,"kc":1333.12,"sseTurn":7144,"cybTurn":1366,"kcTurn":998,"turn":6.17,"bias20":1.11,"pTot":7,"pRatio":46.1,"pTurn":21.3,"pBias":72.2,"crowd":30.1,"tac":41.4,"wf":44.5,"dualGate":0},{"d":"2026-12-15","tot":22310.65,"fin":22012.51,"sec":298.14,"buy":1271.22,"repay":1271.41,"net":-0.2,"ratio":9.4,"rqyl":46.19,"sh":11733.24,"sz":10503.21,"bj":74.24,"sse":3627.56,"cyb":2329.16,"kc":1343.8,"sseTurn":6495,"cybTurn":1261,"kcTurn":823,"turn":5.77,"bias20":1.13,"pTot":6.5,"pRatio":55.7,"pTurn":15.2,"pBias":73,"crowd":30.9,"tac":43,"wf":44.9,"dualGate":0},{"d":"2026-12-16","tot":null,"fin":null,"sec":null,"buy":null,"repay":null,"net":null,"ratio":null,"rqyl":null,"sh":null,"sz":null,"bj":null,"sse":3622.14,"cyb":2359.21,"kc":1343.79,"sseTurn":6620,"cybTurn":1559,"kcTurn":970}],"h2Dates":[{"d":"2026-06-23","zjxc":465.32,"zgpa":384.62},{"d":"2026-06-24","zjxc":468.98,"zgpa":386.25},{"d":"2026-06-25","zjxc":459.06,"zgpa":385.16},{"d":"2026-06-26","zjxc":435.93,"zgpa":386.42},{"d":"2026-06-29","zjxc":444.26,"zgpa":384.37},{"d":"2026-06-30","zjxc":437.98,"zgpa":385.55},{"d":"2026-07-01","zjxc":436.43,"zgpa":385.04},{"d":"2026-07-02","zjxc":437.64,"zgpa":384.87},{"d":"2026-07-03","zjxc":424.76,"zgpa":384.31},{"d":"2026-07-06","zjxc":422.45,"zgpa":382.46},{"d":"2026-07-07","zjxc":425.87,"zgpa":383.61},{"d":"2026-07-08","zjxc":438.16,"zgpa":382.88},{"d":"2026-07-09","zjxc":445.07,"zgpa":382.35},{"d":"2026-07-10","zjxc":445.6,"zgpa":381.95},{"d":"2026-07-13","zjxc":439.3,"zgpa":380.4},{"d":"2026-07-14","zjxc":431.48,"zgpa":378.7},{"d":"2026-07-15","zjxc":431.07,"zgpa":375.43},{"d":"2026-07-16","zjxc":424.72,"zgpa":374.57},{"d":"2026-07-17","zjxc":396.99,"zgpa":371.59},{"d":"2026-07-20","zjxc":386.78,"zgpa":365.69},{"d":"2026-07-21","zjxc":414.42,"zgpa":366.66},{"d":"2026-07-22","zjxc":409.24,"zgpa":365.98},{"d":"2026-07-23","zjxc":409.72,"zgpa":365.55},{"d":"2026-07-24","zjxc":403.59,"zgpa":364.27},{"d":"2026-07-27","zjxc":399.06,"zgpa":361.94},{"d":"2026-07-28","zjxc":366.21,"zgpa":361.57},{"d":"2026-07-29","zjxc":363.42,"zgpa":360.34},{"d":"2026-07-30","zjxc":322.82,"zgpa":356.47},{"d":"2026-07-31","zjxc":321.48,"zgpa":359.88},{"d":"2026-08-03","zjxc":311.75,"zgpa":357.91},{"d":"2026-08-04","zjxc":322.59,"zgpa":361.18},{"d":"2026-08-05","zjxc":327.11,"zgpa":360.95},{"d":"2026-08-06","zjxc":327.11,"zgpa":362.57},{"d":"2026-08-07","zjxc":312.24,"zgpa":362.59},{"d":"2026-08-10","zjxc":310.92,"zgpa":362.78},{"d":"2026-08-11","zjxc":312.12,"zgpa":365.17},{"d":"2026-08-12","zjxc":305.31,"zgpa":365.53},{"d":"2026-08-13","zjxc":307.92,"zgpa":365.45},{"d":"2026-08-14","zjxc":305.43,"zgpa":367.99},{"d":"2026-08-17","zjxc":314.87,"zgpa":368.69},{"d":"2026-08-18","zjxc":312.15,"zgpa":369.28},{"d":"2026-08-19","zjxc":310.81,"zgpa":367.35},{"d":"2026-08-20","zjxc":316.19,"zgpa":367.06},{"d":"2026-08-21","zjxc":321.55,"zgpa":366.46},{"d":"2026-08-24","zjxc":329.71,"zgpa":363.79},{"d":"2026-08-25","zjxc":327.57,"zgpa":362.74},{"d":"2026-08-26","zjxc":320.33,"zgpa":360.77},{"d":"2026-08-27","zjxc":319.69,"zgpa":360.57},{"d":"2026-08-28","zjxc":330.76,"zgpa":360.02},{"d":"2026-08-31","zjxc":318.84,"zgpa":358.85},{"d":"2026-09-01","zjxc":322.75,"zgpa":357.56},{"d":"2026-09-02","zjxc":322.19,"zgpa":357.68},{"d":"2026-09-03","zjxc":316.95,"zgpa":356.06},{"d":"2026-09-04","zjxc":314.6,"zgpa":356.63},{"d":"2026-09-07","zjxc":320.59,"zgpa":358.98},{"d":"2026-09-08","zjxc":326.2,"zgpa":361.18},{"d":"2026-09-09","zjxc":321.56,"zgpa":360.39},{"d":"2026-09-10","zjxc":317.7,"zgpa":359.28},{"d":"2026-09-11","zjxc":322.7,"zgpa":358.85},{"d":"2026-09-14","zjxc":321.61,"zgpa":358},{"d":"2026-09-15","zjxc":320.72,"zgpa":358.44},{"d":"2026-09-16","zjxc":319.29,"zgpa":359.06},{"d":"2026-09-17","zjxc":326.29,"zgpa":359.55},{"d":"2026-09-18","zjxc":321.65,"zgpa":360.94},{"d":"2026-09-21","zjxc":318.5,"zgpa":361.4},{"d":"2026-09-22","zjxc":328.52,"zgpa":361.44},{"d":"2026-09-23","zjxc":334.42,"zgpa":361.83},{"d":"2026-09-24","zjxc":335.05,"zgpa":361.52},{"d":"2026-09-28","zjxc":329.05,"zgpa":362.54},{"d":"2026-09-29","zjxc":327.27,"zgpa":361.68},{"d":"2026-09-30","zjxc":324.59,"zgpa":358.43},{"d":"2026-10-08","zjxc":321.95,"zgpa":359.52},{"d":"2026-10-09","zjxc":315.61,"zgpa":358.89},{"d":"2026-10-12","zjxc":309.6,"zgpa":359.6},{"d":"2026-10-13","zjxc":294.65,"zgpa":365.19},{"d":"2026-10-14","zjxc":286.77,"zgpa":365.21},{"d":"2026-10-15","zjxc":266.12,"zgpa":363.61},{"d":"2026-10-16","zjxc":263.24,"zgpa":363.23},{"d":"2026-10-19","zjxc":261.74,"zgpa":364.02},{"d":"2026-10-20","zjxc":258.57,"zgpa":364.34},{"d":"2026-10-21","zjxc":258.17,"zgpa":363},{"d":"2026-10-22","zjxc":240.79,"zgpa":362.69},{"d":"2026-10-23","zjxc":226.27,"zgpa":361.55},{"d":"2026-10-26","zjxc":216.39,"zgpa":360.46},{"d":"2026-10-27","zjxc":210.44,"zgpa":357.98},{"d":"2026-10-28","zjxc":208.7,"zgpa":356.6},{"d":"2026-10-29","zjxc":206.7,"zgpa":353.02},{"d":"2026-10-30","zjxc":194.12,"zgpa":352.48},{"d":"2026-11-02","zjxc":197.18,"zgpa":350.88},{"d":"2026-11-03","zjxc":177.33,"zgpa":347.34},{"d":"2026-11-04","zjxc":176.3,"zgpa":347.06},{"d":"2026-11-05","zjxc":182.78,"zgpa":346.59},{"d":"2026-11-06","zjxc":167.61,"zgpa":345.69},{"d":"2026-11-09","zjxc":167.1,"zgpa":345.38},{"d":"2026-11-10","zjxc":163.92,"zgpa":344.54},{"d":"2026-11-11","zjxc":160.72,"zgpa":344.9},{"d":"2026-11-12","zjxc":160.64,"zgpa":344.8},{"d":"2026-11-13","zjxc":160.98,"zgpa":344.09},{"d":"2026-11-16","zjxc":156.44,"zgpa":342.5},{"d":"2026-11-17","zjxc":152.75,"zgpa":341.39},{"d":"2026-11-18","zjxc":153.96,"zgpa":341.39},{"d":"2026-11-19","zjxc":152.45,"zgpa":339.86},{"d":"2026-11-20","zjxc":149.65,"zgpa":337.33},{"d":"2026-11-23","zjxc":152.77,"zgpa":338.68},{"d":"2026-11-24","zjxc":156.66,"zgpa":335.6},{"d":"2026-11-25","zjxc":153.99,"zgpa":333.22},{"d":"2026-11-26","zjxc":155.34,"zgpa":332.12},{"d":"2026-11-27","zjxc":151.33,"zgpa":332.17},{"d":"2026-11-30","zjxc":160.08,"zgpa":334.79},{"d":"2026-12-01","zjxc":166.42,"zgpa":336.69},{"d":"2026-12-02","zjxc":169.63,"zgpa":335.68},{"d":"2026-12-03","zjxc":170.26,"zgpa":334.33},{"d":"2026-12-04","zjxc":165.56,"zgpa":333.9},{"d":"2026-12-07","zjxc":166.18,"zgpa":332.24},{"d":"2026-12-08","zjxc":170.82,"zgpa":333.66},{"d":"2026-12-09","zjxc":175.21,"zgpa":335.34},{"d":"2026-12-10","zjxc":171.44,"zgpa":334.48},{"d":"2026-12-11","zjxc":172.37,"zgpa":334.76},{"d":"2026-12-14","zjxc":171.71,"zgpa":335.36},{"d":"2026-12-15","zjxc":174.94,"zgpa":339.9}],"monthly":[{"ym":"2026-01","n":20,"endTot":27152.51,"endFin":26986.42,"endSec":166.09,"endRqyl":27.85,"avgBuy":3186.5,"avgRepay":3098.6,"netFlow":1679.1,"avgRatio":10.47,"intensity":11.93},{"ym":"2026-02","n":14,"endTot":26691.8,"endFin":26518.4,"endSec":173.4,"endRqyl":28.75,"avgBuy":2181.8,"avgRepay":2215.2,"netFlow":-467.3,"avgRatio":9.44,"intensity":8.25},{"ym":"2026-03","n":22,"endTot":26086.31,"endFin":25904.45,"endSec":181.87,"endRqyl":32.92,"avgBuy":2125.6,"avgRepay":2153.7,"netFlow":-617.9,"avgRatio":9.16,"intensity":8.1},{"ym":"2026-04","n":21,"endTot":27151.82,"endFin":26955.47,"endSec":196.35,"endRqyl":32.01,"avgBuy":2320.6,"avgRepay":2284.9,"netFlow":749.9,"avgRatio":9.83,"intensity":8.77},{"ym":"2026-05","n":18,"endTot":29123.91,"endFin":28909.36,"endSec":214.55,"endRqyl":33.91,"avgBuy":3239.7,"avgRepay":3128.9,"netFlow":1979,"avgRatio":10.14,"intensity":11.34},{"ym":"2026-06","n":21,"endTot":30203.65,"endFin":29970.51,"endSec":233.14,"endRqyl":35.03,"avgBuy":3099.8,"avgRepay":3048.2,"netFlow":1078.8,"avgRatio":9.89,"intensity":10.62},{"ym":"2026-07","n":23,"endTot":26113.04,"endFin":25890.82,"endSec":222.22,"endRqyl":36.15,"avgBuy":2409.1,"avgRepay":2592.8,"netFlow":-4225,"avgRatio":8.9,"intensity":8.59},{"ym":"2026-08","n":21,"endTot":26647.32,"endFin":26354.61,"endSec":292.71,"endRqyl":42.73,"avgBuy":2065.8,"avgRepay":2043.9,"netFlow":460.6,"avgRatio":9.19,"intensity":7.85},{"ym":"2026-09","n":21,"endTot":25698.41,"endFin":25404.34,"endSec":294.07,"endRqyl":44.08,"avgBuy":1572.6,"avgRepay":1616.2,"netFlow":-949.7,"avgRatio":8.62,"intensity":6.03},{"ym":"2026-10","n":17,"endTot":23431.27,"endFin":23152.77,"endSec":278.5,"endRqyl":43.91,"avgBuy":1272.3,"avgRepay":1406.1,"netFlow":-2280.2,"avgRatio":7.97,"intensity":5.2},{"ym":"2026-11","n":21,"endTot":22020.88,"endFin":21720.64,"endSec":300.24,"endRqyl":46.39,"avgBuy":1388.6,"avgRepay":1455.1,"netFlow":-1423.6,"avgRatio":8.25,"intensity":6.27},{"ym":"2026-12","n":11,"endTot":22310.65,"endFin":22012.51,"endSec":298.14,"endRqyl":46.19,"avgBuy":1633.8,"avgRepay":1599.3,"netFlow":291.1,"avgRatio":9.85,"intensity":7.43}],"backtest":{"5":[{"label":"双门禁过热 (无未来函数)：WF120≥88 & 占比≥10.2% & 周转≥11%","tag":"实盘逃顶门禁","cls":"badge-red","sse":{"n":10,"avg":-1.62,"win":10},"cyb":{"n":10,"avg":-2.06,"win":20},"kc":{"n":10,"avg":0.79,"win":60}},{"label":"规模极度过热：两融余额 ≥ 29,500 亿","tag":"顶部强警报","cls":"badge-red","sse":{"n":16,"avg":-1.32,"win":25},"cyb":{"n":16,"avg":-3.44,"win":25},"kc":{"n":16,"avg":1.09,"win":50}},{"label":"常态震荡区间：20 < 综合拥挤度 < 80","tag":"中性常态区","cls":"badge-slate","sse":{"n":157,"avg":-0.07,"win":51},"cyb":{"n":157,"avg":-0.35,"win":42.7},"kc":{"n":157,"avg":-0.25,"win":48.4}},{"label":"综合深度出清：综合拥挤度 ≤ 12 分","tag":"左侧底部区","cls":"badge-teal","sse":{"n":18,"avg":0.36,"win":44.4},"cyb":{"n":18,"avg":0.8,"win":38.9},"kc":{"n":18,"avg":2.84,"win":61.1}},{"label":"双门禁冰点 (无未来函数)：WF120≤8 & 占比≤7.65% & 周转≤5%","tag":"实盘抄底门禁","cls":"badge-green","sse":{"n":3,"avg":4.31,"win":100},"cyb":{"n":3,"avg":12.27,"win":100},"kc":{"n":3,"avg":15.14,"win":100}}],"10":[{"label":"双门禁过热 (无未来函数)：WF120≥88 & 占比≥10.2% & 周转≥11%","tag":"实盘逃顶门禁","cls":"badge-red","sse":{"n":10,"avg":-2.41,"win":10},"cyb":{"n":10,"avg":-2.82,"win":40},"kc":{"n":10,"avg":2.07,"win":80}},{"label":"规模极度过热：两融余额 ≥ 29,500 亿","tag":"顶部强警报","cls":"badge-red","sse":{"n":16,"avg":-3.26,"win":0},"cyb":{"n":16,"avg":-9.03,"win":0},"kc":{"n":16,"avg":-3.99,"win":43.8}},{"label":"常态震荡区间：20 < 综合拥挤度 < 80","tag":"中性常态区","cls":"badge-slate","sse":{"n":152,"avg":-0.24,"win":48.7},"cyb":{"n":152,"avg":-0.59,"win":43.4},"kc":{"n":152,"avg":-0.3,"win":40.8}},{"label":"综合深度出清：综合拥挤度 ≤ 12 分","tag":"左侧底部区","cls":"badge-teal","sse":{"n":18,"avg":0.78,"win":66.7},"cyb":{"n":18,"avg":0.33,"win":50},"kc":{"n":18,"avg":6.1,"win":72.2}},{"label":"双门禁冰点 (无未来函数)：WF120≤8 & 占比≤7.65% & 周转≤5%","tag":"实盘抄底门禁","cls":"badge-green","sse":{"n":3,"avg":4.01,"win":100},"cyb":{"n":3,"avg":6.26,"win":100},"kc":{"n":3,"avg":15.18,"win":100}}],"20":[{"label":"双门禁过热 (无未来函数)：WF120≥88 & 占比≥10.2% & 周转≥11%","tag":"实盘逃顶门禁","cls":"badge-red","sse":{"n":10,"avg":-5.22,"win":0},"cyb":{"n":10,"avg":-7.03,"win":30},"kc":{"n":10,"avg":-6.6,"win":30}},{"label":"规模极度过热：两融余额 ≥ 29,500 亿","tag":"顶部强警报","cls":"badge-red","sse":{"n":16,"avg":-5.68,"win":0},"cyb":{"n":16,"avg":-16.12,"win":0},"kc":{"n":16,"avg":-14.47,"win":6.3}},{"label":"常态震荡区间：20 < 综合拥挤度 < 80","tag":"中性常态区","cls":"badge-slate","sse":{"n":148,"avg":-0.57,"win":45.3},"cyb":{"n":148,"avg":-1.2,"win":43.2},"kc":{"n":148,"avg":0.09,"win":39.9}},{"label":"综合深度出清：综合拥挤度 ≤ 12 分","tag":"左侧底部区","cls":"badge-teal","sse":{"n":13,"avg":-0.96,"win":46.2},"cyb":{"n":13,"avg":-4.4,"win":46.2},"kc":{"n":13,"avg":5.99,"win":61.5}},{"label":"双门禁冰点 (无未来函数)：WF120≤8 & 占比≤7.65% & 周转≤5%","tag":"实盘抄底门禁","cls":"badge-green","sse":{"n":0,"avg":null,"win":null},"cyb":{"n":0,"avg":null,"win":null},"kc":{"n":0,"avg":null,"win":null}}]},"signals6":[{"id":"S1","type":"top","sigDate":"2026-01-14","metric":"买入4,508亿 / 周转16.82% / 战术拥挤96.2","turnDate":"01-28(科) / 01-29(沪)","lead":"提前 10~11 交易日","wave":"科创50 -19.20% / 沪指 -8.29% (至Q1末)"},{"id":"S2","type":"bot","sigDate":"2026-04-03","metric":"买入缩至1,503亿 / 周转5.87% (H1极低值)","turnDate":"04-03 起涨点 (03-31初报)","lead":"同步锁定 (初报提前3日)","wave":"科创50 +75.76% / 创业板 +38.81% (Q2主升)"},{"id":"S3","type":"top","sigDate":"2026-05-06","metric":"综合拥挤88.6→89.7 / 战术拥挤94.5→95.0","turnDate":"05-13 沪指全年最高4,242.57","lead":"提前 5 交易日","wave":"沪指阶段回撤 -6.68% (至06-08)"},{"id":"S4","type":"top","sigDate":"2026-06-17","metric":"两融首破29,500亿 / 拥挤度88.9→96.8","turnDate":"06-25(创4,372) / 06-30(科2,208)","lead":"提前 5~8 交易日","wave":"创业板 -25.79% / 科创50 -28.06% (7月急跌)"},{"id":"S5","type":"bot","sigDate":"2026-07-17","metric":"单日-811亿出清 / 占比7.77% / 战术拥挤19.2","turnDate":"07-30 创/科阶段底 (沪指当日底)","lead":"提前 9 交易日 (创/科)","wave":"创业板 +14.21% / 科创50 +12.75% (8月反弹)"},{"id":"S6","type":"bot","sigDate":"2026-11-20","metric":"拥挤度2.6分 / 买入999亿 / 占比7.05% (11/03初报)","turnDate":"11-25~26 沪/创大底 (11/03科创底)","lead":"提前 3~4 交易日 (初报提前16日)","wave":"科创50 +21.54% / 创业板 +16.42% (至11-30)"}]};
+const DATA = RAW.dataset;
+const H2 = RAW.h2Dates;
+const MONTHLY = RAW.monthly;
+const BACKTEST = RAW.backtest;
+const SIGNALS6 = RAW.signals6;
+const SIG_MAP = {};
+SIGNALS6.forEach(s => { SIG_MAP[s.sigDate] = s; });
+
+const EVENTS = {
+  '2026-01-14': '【监管+买盘极值】交易所宣布融资保证金80%→100%(1/19实施)；当日买入4,508亿创年内最高',
+  '2026-01-28': '【早春高点】两融27,426亿阶段见顶，随后2~3月进入政策消化期',
+  '2026-04-03': '【Q1低点】两融25,808亿，二季度硬科技主升起点',
+  '2026-05-13': '【沪指见顶】上证收4,242.57点创全年收盘最高，但创/科继续上攻',
+  '2026-06-17': '【过热预警触发】两融首破29,500亿(29,529亿)，比创指见顶早6日',
+  '2026-06-23': '【历史首破3万亿】两融30,009亿(占流通市值2.83%)',
+  '2026-06-25': '【双顶共振】两融30,330亿 & 创业板指4,372点同日见顶',
+  '2026-06-30': '【科创见顶】科创50收盘2,208点见顶；信用担保比例296.44%',
+  '2026-07-17': '【年内最大单日去杠杆】两融日减811亿(净偿还-799亿)，创指急跌',
+  '2026-08-18': '【反弹次高点】两融26,979亿 & 沪指3,990点同日阶段见顶，融券加速攀升',
+  '2026-09-30': '【交易占比破8%】占比7.92%，节前避险情绪升温',
+  '2026-11-03': '【科创50见底】科创50收1,151点全年最低；两融首破2.3万亿',
+  '2026-11-20': '【冰点极值预警】买入999亿+占比7.05%双创年内最低，提前大底4日',
+  '2026-11-26': '【两融年内谷底】两融21,346亿 & 融券余量峰值48.84亿股；沪创盘中见底',
+  '2026-11-27': '【政策预期抢跑】保证金降回80%(11/22宣布)前夕，科创50单日暴涨+15.07%',
+  '2026-11-30': '【80%保证金施行】单日净买入+574亿、占比11.85%双创年内最高',
+  '2026-12-08': '【融券余额峰值】融券余额摸高306.52亿后温和回落',
+  '2026-12-15': '【最新两融】两融22,310.65亿，12月稳居2.23万亿箱体',
+  '2026-12-16': '【最新指数】创指三连阳放量+1.29%至2,359点，沪指3,622点'
+};
+
+const state = {
+  mode: 'norm',
+  range: 'all',
+  flow: 'monthly',
+  fwd: 10,
+  series: { tot: true, sse: true, cyb: true, kc: true }
+};
+
+const SERIES_META = {
+  tot: { name: '两融余额', color: '#2563eb', unit: '亿' },
+  sse: { name: '上证指数', color: '#0f172a', unit: '点' },
+  cyb: { name: '创业板指', color: '#d97706', unit: '点' },
+  kc:  { name: '科创50',   color: '#7c3aed', unit: '点' }
+};
+
+const tt = document.getElementById('tooltip');
+function showTT(evt, html) {
+  tt.innerHTML = html;
+  tt.style.display = 'block';
+  const w = tt.offsetWidth, h = tt.offsetHeight;
+  let x = evt.clientX + 16, y = evt.clientY + 14;
+  if (x + w > window.innerWidth - 12) x = evt.clientX - w - 16;
+  if (y + h > window.innerHeight - 12) y = evt.clientY - h - 16;
+  tt.style.left = x + 'px';
+  tt.style.top = y + 'px';
+}
+function hideTT() { tt.style.display = 'none'; }
+
+function svgEl(tag, attrs = {}, text = '') {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== '') el.textContent = text;
+  return el;
+}
+
+function getFilteredData() {
+  if (state.range === 'h1') return DATA.filter(r => r.d >= '2025-12-31' && r.d <= '2026-07-05');
+  if (state.range === 'jul') return DATA.filter(r => r.d >= '2026-06-15' && r.d <= '2026-08-18');
+  if (state.range === 'h2') return DATA.filter(r => r.d >= '2026-09-01');
+  return DATA;
+}
+
+function renderMainChart() {
+  const svg = document.getElementById('mainChart');
+  svg.innerHTML = '';
+  const rows = getFilteredData();
+  const W = 1200, H = 395;
+  const pad = { l: 64, r: 64, t: 28, b: 36 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const n = rows.length;
+  const xAt = i => pad.l + (i / Math.max(1, n - 1)) * pw;
+
+  const base = {};
+  for (const k of ['tot', 'sse', 'cyb', 'kc']) {
+    const firstValid = rows.find(r => r[k] != null);
+    base[k] = firstValid ? firstValid[k] : 1;
+  }
+
+  const activeKeys = Object.keys(state.series).filter(k => state.series[k]);
+
+  for (let i = 0; i < n; i++) {
+    const r = rows[i];
+    const x0 = xAt(Math.max(0, i - 0.5)), x1 = xAt(Math.min(n - 1, i + 0.5));
+    if (r.tot != null && r.tot >= 29500) {
+      svg.appendChild(svgEl('rect', { x: x0, y: pad.t, width: Math.max(2, x1 - x0), height: ph, fill: 'rgba(220,38,38,0.11)' }));
+    } else if (r.ratio != null && r.ratio < 8.0) {
+      svg.appendChild(svgEl('rect', { x: x0, y: pad.t, width: Math.max(2, x1 - x0), height: ph, fill: 'rgba(5,150,105,0.11)' }));
+    }
+  }
+
+  let yLeftMin, yLeftMax, yRightMin, yRightMax;
+  if (state.mode === 'norm') {
+    let mn = Infinity, mx = -Infinity;
+    for (const r of rows) {
+      for (const k of activeKeys) {
+        if (r[k] != null) {
+          const v = r[k] / base[k] * 100;
+          if (v < mn) mn = v;
+          if (v > mx) mx = v;
+        }
+      }
+    }
+    if (!Number.isFinite(mn)) { mn = 80; mx = 120; }
+    const span = Math.max(10, mx - mn);
+    yLeftMin = mn - span * 0.08;
+    yLeftMax = mx + span * 0.08;
+  } else {
+    const totVals = rows.filter(r => r.tot != null).map(r => r.tot);
+    const tMin = Math.min(...totVals), tMax = Math.max(...totVals);
+    yLeftMin = tMin - (tMax - tMin) * 0.1;
+    yLeftMax = tMax + (tMax - tMin) * 0.1;
+    const idxKeys = activeKeys.filter(k => k !== 'tot');
+    let iVals = [];
+    for (const k of idxKeys) iVals = iVals.concat(rows.filter(r => r[k] != null).map(r => r[k]));
+    if (!iVals.length) iVals = [3000, 4000];
+    const iMin = Math.min(...iVals), iMax = Math.max(...iVals);
+    yRightMin = iMin - (iMax - iMin) * 0.1;
+    yRightMax = iMax + (iMax - iMin) * 0.1;
+  }
+
+  const yLeft = v => pad.t + ph - ((v - yLeftMin) / (yLeftMax - yLeftMin)) * ph;
+  const yRight = v => pad.t + ph - ((v - yRightMin) / (yRightMax - yRightMin)) * ph;
+
+  const ticks = 6;
+  for (let t = 0; t <= ticks; t++) {
+    const val = yLeftMin + (yLeftMax - yLeftMin) * (t / ticks);
+    const y = yLeft(val);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: '#e2e8f0', 'stroke-dasharray': t === 0 ? '' : '3,3' }));
+    svg.appendChild(svgEl('text', { x: pad.l - 8, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11 },
+      state.mode === 'norm' ? val.toFixed(0) : Math.round(val).toLocaleString()));
+    if (state.mode === 'raw') {
+      const rVal = yRightMin + (yRightMax - yRightMin) * (t / ticks);
+      svg.appendChild(svgEl('text', { x: W - pad.r + 8, y: y + 4, 'text-anchor': 'start', fill: '#64748b', 'font-size': 11 }, Math.round(rVal).toLocaleString()));
+    }
+  }
+  svg.appendChild(svgEl('text', { x: pad.l, y: 16, fill: '#475569', 'font-size': 11, 'font-weight': 700 },
+    state.mode === 'norm' ? '指数与两融基准 (=100)' : '两融余额 (亿元)'));
+  if (state.mode === 'raw') {
+    svg.appendChild(svgEl('text', { x: W - pad.r, y: 16, 'text-anchor': 'end', fill: '#475569', 'font-size': 11, 'font-weight': 700 }, '行情指数点位'));
+  }
+
+  if (state.mode === 'norm' && yLeftMin < 100 && yLeftMax > 100) {
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: yLeft(100), y2: yLeft(100), stroke: '#94a3b8', 'stroke-width': 1, 'stroke-dasharray': '5,4' }));
+  }
+
+  let lastLabelX = -100;
+  for (let i = 0; i < n; i++) {
+    const d = rows[i].d;
+    const prev = i > 0 ? rows[i - 1].d : '';
+    const isMonthStart = i === 0 || d.slice(0, 7) !== prev.slice(0, 7);
+    const x = xAt(i);
+    if ((isMonthStart || i === n - 1) && x - lastLabelX > 52) {
+      svg.appendChild(svgEl('line', { x1: x, x2: x, y1: pad.t + ph, y2: pad.t + ph + 5, stroke: '#94a3b8' }));
+      svg.appendChild(svgEl('text', { x, y: pad.t + ph + 20, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11 }, d.slice(2, 10)));
+      lastLabelX = x;
+    }
+  }
+
+  for (const k of ['sse', 'cyb', 'kc', 'tot']) {
+    if (!state.series[k]) continue;
+    let pathD = '';
+    for (let i = 0; i < n; i++) {
+      const rawV = rows[i][k];
+      if (rawV == null) continue;
+      const x = xAt(i);
+      const y = state.mode === 'norm'
+        ? yLeft(rawV / base[k] * 100)
+        : (k === 'tot' ? yLeft(rawV) : yRight(rawV));
+      pathD += (pathD === '' ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+    }
+    svg.appendChild(svgEl('path', {
+      d: pathD, fill: 'none',
+      stroke: SERIES_META[k].color,
+      'stroke-width': k === 'tot' ? 2.8 : 2.0,
+      'stroke-linejoin': 'round'
+    }));
+  }
+
+  rows.forEach((r, i) => {
+    if (EVENTS[r.d]) {
+      const x = xAt(i);
+      svg.appendChild(svgEl('line', { x1: x, x2: x, y1: pad.t, y2: pad.t + ph, stroke: 'rgba(100,116,139,0.28)', 'stroke-dasharray': '2,3' }));
+      svg.appendChild(svgEl('circle', { cx: x, cy: pad.t + 6, r: 4, fill: '#f59e0b', stroke: '#fff', 'stroke-width': 1.2 }));
+    }
+  });
+
+  const chLine = svgEl('line', { x1: 0, x2: 0, y1: pad.t, y2: pad.t + ph, stroke: '#334155', 'stroke-width': 1, 'stroke-dasharray': '3,3', visibility: 'hidden' });
+  svg.appendChild(chLine);
+  const hitRect = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+  hitRect.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) / rect.width * W;
+    const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+    const r = rows[idx];
+    const cx = xAt(idx);
+    chLine.setAttribute('x1', cx); chLine.setAttribute('x2', cx); chLine.setAttribute('visibility', 'visible');
+
+    let h = `<div class="tt-date"><span>${r.d}</span><span>${r.ratio != null ? '占比 ' + r.ratio.toFixed(2) + '%' : ''}</span></div>`;
+    if (r.tot != null) {
+      h += `<div class="tt-row"><span style="color:#93c5fd">两融余额</span><strong>${r.tot.toLocaleString()} 亿</strong></div>`;
+      if (r.crowd != null) h += `<div class="tt-row"><span style="color:#fda4af">反向拥挤度(综合/战术)</span><strong>${r.crowd} / ${r.tac} 分</strong></div>`;
+      h += `<div class="tt-row"><span style="color:#cbd5e1">融资 / 融券</span><span>${r.fin.toLocaleString()} / ${r.sec.toFixed(2)} 亿</span></div>`;
+      h += `<div class="tt-row"><span style="color:#cbd5e1">当日融资净买入</span><span style="color:${r.net>=0?'#fca5a5':'#6ee7b7'}">${r.net>=0?'+':''}${r.net.toFixed(2)} 亿</span></div>`;
+    }
+    if (r.sse != null) h += `<div class="tt-row"><span style="color:#e2e8f0">上证指数</span><span>${r.sse.toFixed(2)} (${((r.sse/base.sse-1)*100)>=0?'+':''}${((r.sse/base.sse-1)*100).toFixed(2)}%)</span></div>`;
+    if (r.cyb != null) h += `<div class="tt-row"><span style="color:#fcd34d">创业板指</span><span>${r.cyb.toFixed(2)} (${((r.cyb/base.cyb-1)*100)>=0?'+':''}${((r.cyb/base.cyb-1)*100).toFixed(2)}%)</span></div>`;
+    if (r.kc != null)  h += `<div class="tt-row"><span style="color:#c4b5fd">科创50</span><span>${r.kc.toFixed(2)} (${((r.kc/base.kc-1)*100)>=0?'+':''}${((r.kc/base.kc-1)*100).toFixed(2)}%)</span></div>`;
+    if (EVENTS[r.d]) h += `<div class="tt-evt">${EVENTS[r.d]}</div>`;
+    showTT(e, h);
+    if (r.tot != null) renderMcciInspector(r.d, false);
+  });
+  hitRect.addEventListener('mouseleave', () => { chLine.setAttribute('visibility', 'hidden'); hideTT(); });
+  svg.appendChild(hitRect);
+  renderCrowdChart(rows);
+}
+
+function renderCrowdChart(rows) {
+  const svg = document.getElementById('crowdChart');
+  svg.innerHTML = '';
+  const W = 1200, H = 155;
+  const pad = { l: 64, r: 64, t: 20, b: 24 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const n = rows.length;
+  const xAt = i => pad.l + (i / Math.max(1, n - 1)) * pw;
+  const yAt = v => pad.t + ph - (v / 100) * ph;
+
+  // Overheating band (>=88) & Extreme washout band (<=12)
+  svg.appendChild(svgEl('rect', { x: pad.l, y: yAt(100), width: pw, height: yAt(88) - yAt(100), fill: 'rgba(220,38,38,0.09)' }));
+  svg.appendChild(svgEl('rect', { x: pad.l, y: yAt(12), width: pw, height: yAt(0) - yAt(12), fill: 'rgba(5,150,105,0.10)' }));
+
+  for (const [v, col, dash] of [[88, '#dc2626', '4,3'], [50, '#cbd5e1', '2,3'], [12, '#059669', '4,3']]) {
+    const y = yAt(v);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: col, 'stroke-width': 1.1, 'stroke-dasharray': dash }));
+    svg.appendChild(svgEl('text', { x: pad.l - 8, y: y + 4, 'text-anchor': 'end', fill: col === '#cbd5e1' ? '#64748b' : col, 'font-size': 10.5, 'font-weight': 600 }, v));
+  }
+  svg.appendChild(svgEl('text', { x: pad.l, y: 13, fill: '#0f172a', 'font-size': 11, 'font-weight': 700 }, '两融反向拥挤度综合指数 (实线 0~100) · 战术流量拥挤度 (虚线) · ≥88 极度过热逃顶 / ≤12 深度出清抄底'));
+
+  let pCrowd = '', pTac = '';
+  rows.forEach((r, i) => {
+    if (r.crowd == null) return;
+    const x = xAt(i).toFixed(1);
+    pCrowd += (pCrowd === '' ? 'M' : 'L') + x + ',' + yAt(r.crowd).toFixed(1);
+    pTac   += (pTac === '' ? 'M' : 'L') + x + ',' + yAt(r.tac).toFixed(1);
+  });
+  svg.appendChild(svgEl('path', { d: pTac, fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.3, 'stroke-dasharray': '3,3' }));
+  svg.appendChild(svgEl('path', { d: pCrowd, fill: 'none', stroke: '#e11d48', 'stroke-width': 2.2 }));
+
+  // Plot S1~S6 callout badges
+  rows.forEach((r, i) => {
+    const sig = SIG_MAP[r.d];
+    if (!sig || r.crowd == null) return;
+    const x = xAt(i);
+    const yVal = sig.id === 'S1' || sig.id === 'S5' ? r.tac : r.crowd;
+    const y = yAt(yVal);
+    const col = sig.type === 'top' ? '#dc2626' : '#059669';
+    svg.appendChild(svgEl('circle', { cx: x, cy: y, r: 5, fill: col, stroke: '#fff', 'stroke-width': 1.5 }));
+    const ly = sig.type === 'top' ? Math.max(pad.t + 12, y - 9) : Math.min(pad.t + ph - 4, y + 15);
+    svg.appendChild(svgEl('text', { x, y: ly, 'text-anchor': 'middle', fill: col, 'font-size': 10.5, 'font-weight': 800 }, sig.id + (sig.type === 'top' ? '▼顶预警' : '▲底预警')));
+  });
+
+  const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+  hit.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) / rect.width * W;
+    const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+    const r = rows[idx];
+    const sig = SIG_MAP[r.d];
+    let h = `<div class="tt-date"><span>${r.d}</span><span>拥挤度 ${r.crowd ?? '-'} 分</span></div>`;
+    if (r.crowd != null) {
+      h += `<div class="tt-row"><span>综合拥挤度 / 战术拥挤度</span><strong>${r.crowd} / ${r.tac} 分</strong></div>`;
+      h += `<div class="tt-row"><span>两融余额 / 占比</span><span>${r.tot.toLocaleString()}亿 / ${r.ratio ?? '-'}%</span></div>`;
+      h += `<div class="tt-row"><span>融资买入 / 周转率</span><span>${r.buy}亿 / ${r.turn}%</span></div>`;
+    }
+    if (sig) h += `<div class="tt-evt">${sig.id} ${sig.lead}：${sig.wave}</div>`;
+    showTT(e, h);
+  });
+  hit.addEventListener('mouseleave', hideTT);
+  svg.appendChild(hit);
+}
+
+function renderFlowChart() {
+  const svg = document.getElementById('flowChart');
+  const cap = document.getElementById('flowCaption');
+  svg.innerHTML = '';
+  const W = 700, H = 320, pad = { l: 56, r: 52, t: 24, b: 38 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  if (state.flow === 'monthly') {
+    cap.innerHTML = '<strong>7月 vs 10月本质不同：</strong> 7月日均买入仍有 2,409亿，但偿还冲至 2,593亿，单月净流出 <strong>-4,225亿</strong>；10月偿还其实已缩至全年最低（1,406亿），但买入骤降至 <strong>1,272亿</strong>（周转率仅 5.20%），形成“买盘断崖式失血”。';
+    const n = MONTHLY.length;
+    const minV = -4600, maxV = 2400;
+    const yAt = v => pad.t + ph - ((v - minV) / (maxV - minV)) * ph;
+    const y0 = yAt(0);
+    for (const v of [-4000, -2000, 0, 1000, 2000]) {
+      const y = yAt(v);
+      svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: v === 0 ? '#64748b' : '#e2e8f0', 'stroke-dasharray': v === 0 ? '' : '3,3' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 6, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 10.5 }, v));
+    }
+    svg.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#475569', 'font-size': 11, 'font-weight': 700 }, '月度融资净买入/净偿还 (亿元)'));
+    const slot = pw / n, bw = slot * 0.62;
+    MONTHLY.forEach((m, i) => {
+      const x = pad.l + i * slot + (slot - bw) / 2;
+      const y = m.netFlow >= 0 ? yAt(m.netFlow) : y0;
+      const h = Math.max(2, Math.abs(yAt(m.netFlow) - y0));
+      const rect = svgEl('rect', { x, y, width: bw, height: h, rx: 3, fill: m.netFlow >= 0 ? '#ef4444' : '#10b981', style: 'cursor:pointer' });
+      rect.addEventListener('mousemove', e => showTT(e,
+        `<div class="tt-date"><span>${m.ym} (${m.n}交易日)</span><span>净流 ${m.netFlow>=0?'+':''}${m.netFlow}亿</span></div>` +
+        `<div class="tt-row"><span>日均融资买入</span><span>${m.avgBuy} 亿</span></div>` +
+        `<div class="tt-row"><span>日均融资偿还</span><span>${m.avgRepay} 亿</span></div>` +
+        `<div class="tt-row"><span>日均周转强度</span><span>${m.intensity}%</span></div>` +
+        `<div class="tt-row"><span>月末两融余额</span><span>${m.endTot.toLocaleString()} 亿</span></div>`
+      ));
+      rect.addEventListener('mouseleave', hideTT);
+      svg.appendChild(rect);
+      svg.appendChild(svgEl('text', { x: x + bw / 2, y: pad.t + ph + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, m.ym.slice(5) + '月'));
+      svg.appendChild(svgEl('text', {
+        x: x + bw / 2,
+        y: m.netFlow >= 0 ? y - 4 : y + h + 11,
+        'text-anchor': 'middle', fill: m.netFlow >= 0 ? '#b91c1c' : '#047857', 'font-size': 9.5, 'font-weight': 700
+      }, (m.netFlow >= 0 ? '+' : '') + Math.round(m.netFlow)));
+    });
+  } else if (state.flow === 'ratio') {
+    cap.innerHTML = '<strong>交易拥挤度阈值线：</strong> 红色虚线（10.5%）以上常见短线过热；绿色虚线（8.0%）以下为情绪冷却区。<strong>11-20</strong> 跌至年内冰点 <strong>7.05%</strong>（买入999亿），随后 <strong>11-30</strong> 放量跃至年内最高 <strong>11.85%</strong>。';
+    const rows = DATA.filter(r => r.d >= '2026-01-01' && r.ratio != null);
+    const n = rows.length, xAt = i => pad.l + (i / (n - 1)) * pw;
+    const minV = 6.5, maxV = 12.5, yAt = v => pad.t + ph - ((v - minV) / (maxV - minV)) * ph;
+    for (const v of [7, 8, 9, 10, 10.5, 11, 12]) {
+      const y = yAt(v);
+      const isHi = v === 10.5, isLo = v === 8;
+      svg.appendChild(svgEl('line', {
+        x1: pad.l, x2: W - pad.r, y1: y, y2: y,
+        stroke: isHi ? '#dc2626' : (isLo ? '#059669' : '#e2e8f0'),
+        'stroke-width': (isHi || isLo) ? 1.4 : 1,
+        'stroke-dasharray': (isHi || isLo) ? '5,4' : '2,3'
+      }));
+      svg.appendChild(svgEl('text', { x: pad.l - 6, y: y + 4, 'text-anchor': 'end', fill: isHi ? '#dc2626' : (isLo ? '#059669' : '#64748b'), 'font-size': 10.5 }, v + '%'));
+    }
+    svg.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#475569', 'font-size': 11, 'font-weight': 700 }, '两融交易额占A股成交额比重 (%)'));
+    let dPath = '';
+    rows.forEach((r, i) => { dPath += (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yAt(r.ratio).toFixed(1); });
+    svg.appendChild(svgEl('path', { d: dPath, fill: 'none', stroke: '#0891b2', 'stroke-width': 1.8 }));
+    let lx = -100;
+    rows.forEach((r, i) => {
+      const x = xAt(i);
+      if ((i === 0 || r.d.slice(0,7) !== rows[i-1].d.slice(0,7)) && x - lx > 45) {
+        svg.appendChild(svgEl('text', { x, y: pad.t + ph + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, r.d.slice(5,7) + '月'));
+        lx = x;
+      }
+    });
+    const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+    hit.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) / rect.width * W;
+      const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+      const r = rows[idx];
+      showTT(e, `<div class="tt-date"><span>${r.d}</span><span>${r.ratio}%</span></div><div class="tt-row"><span>当日融资买入</span><span>${r.buy} 亿</span></div><div class="tt-row"><span>两融余额</span><span>${r.tot.toLocaleString()} 亿</span></div>`);
+    });
+    hit.addEventListener('mouseleave', hideTT);
+    svg.appendChild(hit);
+  } else {
+    cap.innerHTML = '<strong>融券“量价齐升”实证：</strong> 融券余额（蓝线）年内大增 <strong>+80.35%</strong>，同期融券余量股数（紫虚线）由 30.34亿股 升至 11-26 峰值 <strong>48.84亿股</strong>（最新 46.19亿股，实增 +52.25%），12月以来空头压力温和趋缓。';
+    const rows = DATA.filter(r => r.sec != null && r.rqyl != null);
+    const n = rows.length, xAt = i => pad.l + (i / (n - 1)) * pw;
+    const yL = v => pad.t + ph - ((v - 140) / (320 - 140)) * ph;
+    const yR = v => pad.t + ph - ((v - 25) / (52 - 25)) * ph;
+    for (const v of [160, 200, 240, 280, 310]) {
+      const y = yL(v);
+      svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: '#e2e8f0', 'stroke-dasharray': '3,3' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 6, y: y + 4, 'text-anchor': 'end', fill: '#2563eb', 'font-size': 10.5 }, v));
+    }
+    for (const v of [28, 35, 42, 49]) {
+      const y = yR(v);
+      svg.appendChild(svgEl('text', { x: W - pad.r + 6, y: y + 4, 'text-anchor': 'start', fill: '#7c3aed', 'font-size': 10.5 }, v + '亿股'));
+    }
+    svg.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#2563eb', 'font-size': 11, 'font-weight': 700 }, '融券余额 (亿元, 左)'));
+    svg.appendChild(svgEl('text', { x: W - pad.r, y: 14, 'text-anchor': 'end', fill: '#7c3aed', 'font-size': 11, 'font-weight': 700 }, '融券余量 (亿股, 右)'));
+    let p1 = '', p2 = '';
+    rows.forEach((r, i) => {
+      p1 += (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yL(r.sec).toFixed(1);
+      p2 += (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yR(r.rqyl).toFixed(1);
+    });
+    svg.appendChild(svgEl('path', { d: p1, fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2 }));
+    svg.appendChild(svgEl('path', { d: p2, fill: 'none', stroke: '#7c3aed', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }));
+    let lx = -100;
+    rows.forEach((r, i) => {
+      const x = xAt(i);
+      if ((i === 0 || r.d.slice(0,7) !== rows[i-1].d.slice(0,7)) && x - lx > 45) {
+        svg.appendChild(svgEl('text', { x, y: pad.t + ph + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, r.d.slice(5,7) + '月'));
+        lx = x;
+      }
+    });
+    const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+    hit.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) / rect.width * W;
+      const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+      const r = rows[idx];
+      showTT(e, `<div class="tt-date"><span>${r.d}</span><span></span></div><div class="tt-row"><span style="color:#93c5fd">融券余额</span><strong>${r.sec.toFixed(2)} 亿</strong></div><div class="tt-row"><span style="color:#c4b5fd">融券余量</span><strong>${r.rqyl.toFixed(2)} 亿股</strong></div>`);
+    });
+    hit.addEventListener('mouseleave', hideTT);
+    svg.appendChild(hit);
+  }
+}
+
+function renderStockChart() {
+  const svg = document.getElementById('stockChart');
+  svg.innerHTML = '';
+  const W = 520, H = 320, pad = { l: 50, r: 20, t: 26, b: 38 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const n = H2.length, xAt = i => pad.l + (i / (n - 1)) * pw;
+  const minV = 120, maxV = 490, yAt = v => pad.t + ph - ((v - minV) / (maxV - minV)) * ph;
+
+  for (const v of [150, 200, 250, 300, 350, 400, 450]) {
+    const y = yAt(v);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: '#e2e8f0', 'stroke-dasharray': '3,3' }));
+    svg.appendChild(svgEl('text', { x: pad.l - 6, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 10.5 }, v));
+  }
+  svg.appendChild(svgEl('text', { x: pad.l, y: 15, fill: '#dc2626', 'font-size': 11, 'font-weight': 700 }, '— 中际旭创 (300308.SZ)'));
+  svg.appendChild(svgEl('text', { x: pad.l + 150, y: 15, fill: '#2563eb', 'font-size': 11, 'font-weight': 700 }, '— 中国平安 (601318.SH)'));
+
+  let p1 = '', p2 = '';
+  H2.forEach((r, i) => {
+    p1 += (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yAt(r.zjxc).toFixed(1);
+    p2 += (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yAt(r.zgpa).toFixed(1);
+  });
+  svg.appendChild(svgEl('path', { d: p1, fill: 'none', stroke: '#dc2626', 'stroke-width': 2.3 }));
+  svg.appendChild(svgEl('path', { d: p2, fill: 'none', stroke: '#2563eb', 'stroke-width': 2.3 }));
+
+  let lx = -100;
+  H2.forEach((r, i) => {
+    const x = xAt(i);
+    if ((i === 0 || r.d.slice(0,7) !== H2[i-1].d.slice(0,7)) && x - lx > 45) {
+      svg.appendChild(svgEl('text', { x, y: pad.t + ph + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, r.d.slice(5,7) + '月'));
+      lx = x;
+    }
+  });
+
+  const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+  hit.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) / rect.width * W;
+    const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+    const r = H2[idx];
+    showTT(e,
+      `<div class="tt-date"><span>${r.d}</span><span>个股两融余额</span></div>` +
+      `<div class="tt-row"><span style="color:#fca5a5">中际旭创 (300308.SZ)</span><strong>${r.zjxc.toFixed(2)} 亿</strong></div>` +
+      `<div class="tt-row"><span style="color:#93c5fd">中国平安 (601318.SH)</span><strong>${r.zgpa.toFixed(2)} 亿</strong></div>`
+    );
+  });
+  hit.addEventListener('mouseleave', hideTT);
+  svg.appendChild(hit);
+}
+
+function renderBacktestTable() {
+  const stbl = document.getElementById('signalsTable');
+  let shtml = `<thead><tr>
+    <th>预警编号</th><th>方向</th><th>极端信号触发日</th><th>触发时两融极端水位读数</th><th>实际指数高点 / 低谷日</th><th>提前预警前置量</th><th>拐点后指数波段幅度</th>
+  </tr></thead><tbody>`;
+  for (const s of SIGNALS6) {
+    const isTop = s.type === 'top';
+    shtml += `<tr>
+      <td><strong>${s.id}</strong></td>
+      <td><span class="badge ${isTop ? 'badge-red' : 'badge-green'}">${isTop ? '▼ 高点逃顶预警' : '▲ 低谷抄底预警'}</span></td>
+      <td><strong>${s.sigDate}</strong></td>
+      <td style="text-align:left">${s.metric}</td>
+      <td>${s.turnDate}</td>
+      <td><strong>${s.lead}</strong></td>
+      <td class="${isTop ? 'dn' : 'up'}"><strong>${s.wave}</strong></td>
+    </tr>`;
+  }
+  shtml += '</tbody>';
+  stbl.innerHTML = shtml;
+
+  const tbl = document.getElementById('backtestTable');
+  const rows = BACKTEST[state.fwd];
+  const cell = s => {
+    if (!s || s.n === 0 || s.avg == null) return `<td style="color:#94a3b8">样本未满${state.fwd}日</td>`;
+    const cls = s.avg > 0 ? 'up' : (s.avg < 0 ? 'dn' : '');
+    return `<td class="${cls}"><strong>${s.avg>=0?'+':''}${s.avg.toFixed(2)}%</strong> <span style="color:#64748b;font-weight:400">(胜率 ${s.win.toFixed(1)}%)</span></td>`;
+  };
+  let html = `<thead><tr>
+    <th>两融极端 / 常态区间定义（2026年实盘）</th>
+    <th>信号角色</th>
+    <th>有效样本数</th>
+    <th>上证指数 未来${state.fwd}日均收益 (胜率)</th>
+    <th>创业板指 未来${state.fwd}日均收益 (胜率)</th>
+    <th>科创50 未来${state.fwd}日均收益 (胜率)</th>
+  </tr></thead><tbody>`;
+  for (const r of rows) {
+    html += `<tr>
+      <td><strong>${r.label}</strong></td>
+      <td><span class="badge ${r.cls}">${r.tag}</span></td>
+      <td>${r.sse.n} 日</td>
+      ${cell(r.sse)}
+      ${cell(r.cyb)}
+      ${cell(r.kc)}
+    </tr>`;
+  }
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
+function renderMonthlyTable() {
+  const tbl = document.getElementById('monthlyTable');
+  let html = `<thead><tr>
+    <th>月份</th><th>交易日</th><th>月末两融(亿)</th><th>月末融资(亿)</th><th>月末融券(亿)</th>
+    <th>融券余量(亿股)</th><th>日均买入(亿)</th><th>日均偿还(亿)</th><th>全月净流入(亿)</th><th>日均周转</th><th>日均占比</th>
+  </tr></thead><tbody>`;
+  for (const m of MONTHLY) {
+    html += `<tr>
+      <td><strong>${m.ym}</strong></td>
+      <td>${m.n}</td>
+      <td><strong>${m.endTot.toLocaleString()}</strong></td>
+      <td>${m.endFin.toLocaleString()}</td>
+      <td>${m.endSec.toFixed(2)}</td>
+      <td>${m.endRqyl.toFixed(2)}</td>
+      <td>${m.avgBuy.toLocaleString()}</td>
+      <td>${m.avgRepay.toLocaleString()}</td>
+      <td class="${m.netFlow>=0?'up':'dn'}"><strong>${m.netFlow>=0?'+':''}${m.netFlow.toLocaleString()}</strong></td>
+      <td>${m.intensity.toFixed(2)}%</td>
+      <td>${m.avgRatio.toFixed(2)}%</td>
+    </tr>`;
+  }
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
+document.querySelectorAll('#modeBtns .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#modeBtns .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.mode = b.dataset.mode; renderMainChart();
+}));
+document.querySelectorAll('#rangeBtns .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rangeBtns .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.range = b.dataset.range; renderMainChart();
+}));
+document.querySelectorAll('#mainLegend .toggle-chip').forEach(c => c.addEventListener('click', () => {
+  const k = c.dataset.series;
+  state.series[k] = !state.series[k];
+  c.classList.toggle('off', !state.series[k]);
+  renderMainChart();
+}));
+document.querySelectorAll('#flowTabs .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#flowTabs .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.flow = b.dataset.flow; renderFlowChart();
+}));
+document.querySelectorAll('#fwdBtns .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#fwdBtns .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.fwd = +b.dataset.fwd; renderBacktestTable();
+}));
+
+function renderMcciInspector(dateStr, syncBtn = true) {
+  const r = DATA.find(x => x.d === dateStr && x.tot != null);
+  if (!r) return;
+  if (syncBtn) {
+    document.querySelectorAll('#mcciPresetBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.d === dateStr));
+  }
+  const head = document.getElementById('mcciHead');
+  const bars = document.getElementById('mcciBars');
+  let gateBadge = '<span class="badge badge-slate">常态观察</span>';
+  if (r.dualGate === -1) gateBadge = '<span class="badge badge-red">▼ 触发无未来函数逃顶双门禁</span>';
+  else if (r.dualGate === 1) gateBadge = '<span class="badge badge-green">▲ 触发无未来函数抄底双门禁</span>';
+  else if (r.crowd >= 85) gateBadge = '<span class="badge badge-amber">▼ 过热预警区</span>';
+  else if (r.crowd <= 12) gateBadge = '<span class="badge badge-teal">▲ 深度出清区</span>';
+
+  head.innerHTML = `<div><strong style="font-size:15px">${r.d}</strong> &nbsp;${gateBadge}</div>
+    <div style="font-size:13px">综合 <strong>${r.crowd ?? '-'}</strong> 分 · 120日滚动 <strong>${r.wf ?? '预热期'}</strong> 分 · 战术 <strong>${r.tac ?? '-'}</strong> 分</div>`;
+
+  const items = [
+    { name: 'F1 存量水位 (35%)', pct: r.pTot ?? 50, raw: r.tot.toLocaleString() + ' 亿' },
+    { name: 'F2 交易占比 (25%)', pct: r.pRatio ?? 50, raw: (r.ratio ?? '-') + '%' },
+    { name: 'F3 内生周转 (25%)', pct: r.pTurn ?? 50, raw: r.turn.toFixed(2) + '%' },
+    { name: 'F4 20日乖离 (15%)', pct: r.pBias ?? 50, raw: (r.bias20 >= 0 ? '+' : '') + r.bias20.toFixed(2) + '%' },
+  ];
+  bars.innerHTML = items.map(it => {
+    const col = it.pct >= 85 ? '#dc2626' : (it.pct <= 15 ? '#059669' : '#2563eb');
+    return `<div class="fbar-row">
+      <div style="font-weight:600;color:#334155">${it.name}</div>
+      <div class="fbar-track"><div class="fbar-fill" style="width:${Math.max(2, it.pct)}%;background:${col}"></div></div>
+      <div style="text-align:right"><strong>${it.raw}</strong> <span style="color:#64748b;font-size:11px">(${it.pct.toFixed(0)}分位)</span></div>
+    </div>`;
+  }).join('');
+}
+
+document.querySelectorAll('#mcciPresetBtns .btn').forEach(b => b.addEventListener('click', () => {
+  renderMcciInspector(b.dataset.d, true);
+}));
+
+renderMainChart();
+renderFlowChart();
+renderStockChart();
+renderBacktestTable();
+renderMonthlyTable();
+renderMcciInspector('2026-12-15', true);
+</script>
+</body>
+</html>
