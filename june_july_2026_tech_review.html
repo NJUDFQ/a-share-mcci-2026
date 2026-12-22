@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 年 6–7 月 A 股科技行情深度复盘：宏观 · 海外映射 · 微观盘口 · 资金踩踏</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
+    --primary: #2563eb; --red: #dc2626; --green: #059669; --amber: #d97706; --violet: #7c3aed; --cyan: #0891b2;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 14px rgba(15,23,42,0.04); --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 60px; }
+  .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .nav-brand { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-link { text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 8px; border: 1px solid transparent; transition: all .15s; }
+  .nav-link:hover { background: #f1f5f9; color: var(--ink); }
+  .nav-link.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; font-weight: 700; }
+  header.hero { background: linear-gradient(135deg, #0f172a 0%, #312e81 48%, #be123c 100%); color: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(15,23,42,0.16); }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .hero p.sub { margin: 0; color: #e2e8f0; font-size: 14px; max-width: 1000px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .pill { display: inline-flex; align-items: center; background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.2); color: #f8fafc; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .kpi .val { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi .det { font-size: 11.5px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .up { color: var(--red); } .dn { color: var(--green); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .card-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
+  .card-desc { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-group { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; gap: 2px; flex-wrap: wrap; }
+  .btn { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all .15s; }
+  .btn:hover { color: var(--ink); }
+  .btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .toggle-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; user-select: none; }
+  .toggle-chip.off { opacity: 0.42; background: #f8fafc; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .chart-box { position: relative; width: 100%; overflow: hidden; }
+  svg.chart { width: 100%; height: auto; display: block; user-select: none; }
+  .tooltip { position: fixed; pointer-events: none; z-index: 9999; display: none; background: rgba(15, 23, 42, 0.96); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 12px; font-size: 12px; min-width: 265px; max-width: 390px; box-shadow: 0 12px 30px rgba(0,0,0,0.28); font-variant-numeric: tabular-nums; }
+  .tt-date { font-weight: 700; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 5px; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 10px; }
+  .tt-row { display: flex; justify-content: space-between; gap: 12px; margin: 2px 0; }
+  .tt-evt { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.2); color: #fde68a; font-size: 11.5px; line-height: 1.45; }
+  .dossier-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .dossier { border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; background: #fcfcfd; border-left: 5px solid var(--primary); }
+  .dossier.p2 { border-left-color: #7c3aed; }
+  .dossier.p3 { border-left-color: #dc2626; }
+  .dossier.p4 { border-left-color: #d97706; }
+  .dossier.p5 { border-left-color: #0891b2; }
+  .dossier-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .dossier-title { font-size: 16px; font-weight: 800; color: var(--ink); margin: 0; }
+  .dossier-body { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; }
+  @media (max-width: 960px) { .dossier-body { grid-template-columns: 1fr; } }
+  .dossier-text p { margin: 0 0 8px; font-size: 13.5px; color: #1e293b; }
+  .dossier-text ul { margin: 4px 0 0 18px; padding: 0; font-size: 13px; color: #334155; }
+  .dossier-text li { margin-bottom: 5px; }
+  .fact-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 12.5px; align-self: start; }
+  .fact-box .f-ttl { font-weight: 700; color: var(--ink); margin-bottom: 8px; font-size: 12.5px; }
+  .fact-item { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+  .fact-item:last-child { border-bottom: 0; }
+  .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
+  @media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 11.5px; }
+  th.sortable { cursor: pointer; } th.sortable:hover { color: var(--primary); }
+  tr:hover td { background: #f8fafc; }
+  .table-scroll { overflow-x: auto; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge-red { background: #fee2e2; color: #b91c1c; } .badge-amber { background: #fef3c7; color: #b45309; } .badge-green { background: #d1fae5; color: #047857; }
+  .badge-teal { background: #ccfbf1; color: #0f766e; } .badge-slate { background: #e2e8f0; color: #334155; } .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-violet { background: #ede9fe; color: #6d28d9; }
+  .callout { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; margin-top: 14px; }
+  .callout strong { color: var(--primary); }
+  .day-card { background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 14px 18px; margin-top: 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; font-size: 12.5px; }
+  @media (max-width: 960px) { .day-card { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .dc-lbl { color: #94a3b8; font-size: 11px; }
+  .dc-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <div class="nav-brand">📊 2026 A股两融反向拥挤度（MCCI）研究矩阵</div>
+    <div class="nav-links">
+      <a class="nav-link" href="a_share_margin_2026_review.html">大势 v1</a>
+      <a class="nav-link" href="a_share_mcci_v2_2026_review.html">MCCI v2.0 升级</a>
+      <a class="nav-link active" href="june_july_2026_tech_review.html">专题：6–7月科技极致复盘</a>
+      <a class="nav-link" href="regime_playbook_2026.html">三大窗口对照</a>
+      <a class="nav-link" href="dec_2026_outlook.html">12月下旬诊断</a>
+      <a class="nav-link" href="zjxc_300308_mcci_2026.html">中际旭创 (300308)</a>
+      <a class="nav-link" href="sw_electronics_mcci_2026.html">申万电子 (801080)</a>
+      <a class="nav-link" href="sw_telecom_mcci_2026.html">申万通信 (801770)</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>2026 年 6–7 月 A 股科技行情深度复盘：宏观定价锚 × 海外映射 × 微观盘口 × 资金踩踏</h1>
+    <p class="sub">
+      聚焦 <strong>2026-05-15 至 2026-08-07（60 个交易日）</strong>，系统复盘创业板指与科创 50 如何从 6 月中下旬的“千元股同框、两融首破 3 万亿、半年考极致冲刺”急转为 7 月的“-23% ~ -26% 流动性负螺旋与左尾出清”。全篇整合<strong>海外存储万亿超级周期、10Y 美债 4.5% 与沃什 FOMC 转鹰、北美 CSP 自由现金流转负下的 ROI 重估、中金微观流动性（CS 价差 / Amihud 深度）及全A/行业两融公开实证</strong>。
+    </p>
+    <div class="hero-meta">
+      <span class="pill">复盘焦点：2026-05-15 至 2026-08-07 (完整覆盖加速—见顶—退潮—筑底)</span>
+      <span class="pill">复权口径：22 只科技龙头个股涨跌幅全部采用 pct_chg 连乘复权（修正除权缺口）</span>
+      <span class="pill">五大视角：盘面结构 · 海外存储 · 美债与沃什 · 北美CapEx/FCF · 微观盘口×MCCI</span>
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- Section 1: Granular 60-Day Interactive Timeline Chart -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">一、6–7 月日度高频叠加全景图（5月15日 – 8月7日）：从“表面高深度加速”到“7月左尾雪崩”</h2>
+        <p class="card-desc">默认按区间起点 =100 归一化对比。悬停鼠标或点击下方典型交易日按钮，联动底部逐日微宏观诊断栏。</p>
+      </div>
+      <div class="controls">
+        <div class="btn-group" id="modeBtns">
+          <button class="btn active" data-mode="norm">归一化 (=100)</button>
+          <button class="btn" data-mode="raw">双轴原值 (左:两融亿 / 右:科创与创指)</button>
+        </div>
+        <div class="btn-group" id="rangeBtns">
+          <button class="btn active" data-range="all">全窗 (05/15–08/07)</button>
+          <button class="btn" data-range="jun">6月加速期 (05/29–06/30)</button>
+          <button class="btn" data-range="jul">7月踩踏期 (06/25–08/03)</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend-row" id="mainLegend">
+      <span class="toggle-chip" data-series="kc"><i class="swatch" style="background:#7c3aed"></i>科创50 (000688)</span>
+      <span class="toggle-chip" data-series="cyb"><i class="swatch" style="background:#d97706"></i>创业板指 (399006)</span>
+      <span class="toggle-chip" data-series="tot"><i class="swatch" style="background:#2563eb"></i>全A两融余额</span>
+      <span class="toggle-chip" data-series="elecIdx"><i class="swatch" style="background:#0891b2"></i>申万电子12龙头</span>
+      <span class="toggle-chip" data-series="commIdx"><i class="swatch" style="background:#db2777"></i>申万通信10龙头</span>
+      <span class="toggle-chip off" data-series="sse"><i class="swatch" style="background:#0f172a"></i>上证指数</span>
+      <span class="toggle-chip" data-series="us10"><i class="swatch" style="background:#dc2626"></i>10Y美债收益率%</span>
+      <span class="badge badge-red">红区：-2级微观裂解逃顶</span>
+      <span class="badge badge-green">绿区：+1级衰竭底</span>
+    </div>
+    <div class="chart-box">
+      <svg id="mainChart" class="chart" viewBox="0 0 1200 375"></svg>
+      <svg id="subChart" class="chart" viewBox="0 0 1200 165" style="margin-top:4px;border-top:1px dashed #e2e8f0"></svg>
+    </div>
+    <div class="controls" style="margin-top:10px;justify-content:space-between">
+      <div style="font-size:12px;font-weight:700;color:#475569">点击定位核心分水岭日期：</div>
+      <div class="btn-group" id="dayBtns">
+        <button class="btn" data-d="2026-05-19">05-19 美债4.67%</button>
+        <button class="btn" data-d="2026-05-25">05-25 5月科创高</button>
+        <button class="btn" data-d="2026-06-08">06-08 美债4.56%回踩</button>
+        <button class="btn" data-d="2026-06-17">06-17 沃什首秀/预警</button>
+        <button class="btn" data-d="2026-06-22">06-22 中际/中金日</button>
+        <button class="btn active" data-d="2026-06-25">06-25 美光/创指/3万亿顶</button>
+        <button class="btn" data-d="2026-06-30">06-30 科创半年顶</button>
+        <button class="btn" data-d="2026-07-02">07-02 破位暴跌</button>
+        <button class="btn" data-d="2026-07-17">07-17 净还-799亿</button>
+        <button class="btn" data-d="2026-07-28">07-28 Amihud 100分位</button>
+        <button class="btn" data-d="2026-07-30">07-30 中际H股/谷底</button>
+      </div>
+    </div>
+    <div id="daySpotlight" class="day-card"></div>
+  </section>
+
+  <!-- Section 2: 5 Comprehensive Perspectives (Public Market Info + Data) -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">二、五大核心研究视角深度展开（基于市场公开信息与量化核验）</h2>
+        <p class="card-desc">从行业撕裂、海外存储万亿锚、美债利率与沃什 FOMC、北美云厂商 CapEx/FCF 真相到中金微观盘口检验，逐一拆解 6 月冲顶与 7 月出清逻辑。</p>
+      </div>
+      <div class="btn-group" id="pFilterBtns">
+        <button class="btn active" data-p="all">全部五大视角</button>
+        <button class="btn" data-p="p1">1. A股盘面与抱团</button>
+        <button class="btn" data-p="p2">2. 海外存储超级周期</button>
+        <button class="btn" data-p="p3">3. 美债与沃什转向</button>
+        <button class="btn" data-p="p4">4. 北美CSP CapEx/FCF</button>
+        <button class="btn" data-p="p5">5. 微观盘口×两融极值</button>
+      </div>
+    </div>
+
+    <div class="dossier-grid" id="dossierGrid">
+      <!-- Perspective 1 -->
+      <article class="dossier" data-p="p1">
+        <div class="dossier-head">
+          <h3 class="dossier-title">视角一 · 国内盘面时序与结构：从“上证见顶”到“科创 50 半年考抢跑”及“千元股梯队换防”</h3>
+          <span class="badge badge-blue">公募半年考 · 陆家嘴论坛 · 工信部 AI+政策</span>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-text">
+            <p><strong>1. 宽基“三段接力”与估值极化：</strong>上证指数早在 <code>05-13</code> 见到全年高点 <code>4,242.57</code> 点后，6 月全月几乎零涨幅（<code>+0.63%</code>）；而成长端借 6 月美伊签署谅解备忘录阶段缓和油价焦虑、陆家嘴论坛将 AI 大模型纳入科创板重点支持、以及工信部等印发《“人工智能+信息通信”创新发展实施意见（2026—2028年）》（将高端光电芯片、OCS 全光交换、CPO 定位于 AI 底座）催化，率先由创业板在 <code>06-25</code> 冲至 <strong>4,371.99 点（PE_TTM 飙至 55.15x、PB 7.40x）</strong>，最后 4 天科创 50 独自借公募“半年考”冲刺再拉 <code>+175.58</code> 点至 <code>06-30</code> 峰值 <strong>2,207.86 点（6 月单月 +26.07%，H1 累计 +64.25%）</strong>。</p>
+            <p><strong>2. “一两千、四一千”同框与内部真实分化：</strong>6 月中下旬 A 股形成罕见的“四科技一消费”千元股同框——科创板 4 月新上市光通信/半导体测试设备商<strong>联讯仪器</strong>盘中破 2,000 元，与<strong>寒武纪</strong>（<code>06-30</code> 收 <code>1,595.55</code> 元、盘中冲 <code>1,620</code> 元）、<strong>中际旭创</strong>（<code>06-22</code> 收 <code>1,382.33</code> 元一度逼近茅台争夺股王）、<strong>源杰科技</strong>及<strong>贵州茅台</strong>同台。但按复权实测 22 只两融龙头可见：6 月真正暴涨的是<strong>存储/设备/光通信二线扩散</strong>（<code>兆易创新 +74.51%</code>、<code>京东方A +71.40%</code>、<code>中微公司 +57.38%</code>、<code>中天科技 +43.83%</code>、<code>烽火通信 +41.84%</code>、<code>北方华创 +40.44%</code>）；而消费电子与高倍 PCB 早在 6 月已经滞涨或回落（<code>胜宏科技 -5.99%</code> 且已于 <code>05-26</code> 见顶、<code>立讯精密 -3.94%</code>、<code>工业富联 -1.70%</code>）。</p>
+            <p><strong>3. “半年榜即大顶”后的 7 月切换：</strong><code>07-01</code> 半年考排名锁定且中报预告窗口开启，市场从“纯买想象力”强制切向“业绩与估值匹配校验”。7 月创指跌 <code>-23.00%</code>、科创 50 跌 <code>-25.90%</code>，资金大规模流出科技并涌入银行及三大运营商（<code>中国电信 +21.39%</code>、<code>中国移动 +13.10%</code>、<code>中国联通 +11.50%</code>）。</p>
+          </div>
+          <div class="fact-box">
+            <div class="f-ttl">实测 6 月 → 7 月关键对照读数</div>
+            <div class="fact-item"><span>科创50 6月 / 7月</span><span class="up"><strong>+26.07%</strong></span> / <span class="dn"><strong>-25.90%</strong></span></div>
+            <div class="fact-item"><span>创业板 6月 / 7月</span><span class="up">+7.55%</span> / <span class="dn"><strong>-23.00%</strong></span></div>
+            <div class="fact-item"><span>上证指数 6月 / 7月</span><span>+0.63% / -6.40%</span></div>
+            <div class="fact-item"><span>创指 PE_TTM (06-25→07-31)</span><span>55.15x → 42.16x</span></div>
+            <div class="fact-item"><span>创指流通市值蒸发 (06-25→07-31)</span><span class="dn">10.72 → 8.31 万亿</span></div>
+            <div class="fact-item"><span>7月 电子12 / 通信10 净偿还</span><span class="dn">-386.85 / -317.60 亿</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Perspective 2 -->
+      <article class="dossier p2" data-p="p2">
+        <div class="dossier-head">
+          <h3 class="dossier-title">视角二 · 海外存储超级周期：三星 / 美光 / 海力士入“万亿俱乐部”与 06-25 共振大顶</h3>
+          <span class="badge badge-violet">HBM 挤出效应 · 美光 1,255 美元顶 · 费半 -28%~30% 回撤</span>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-text">
+            <p><strong>1. HBM 产能挤占与价格狂飙塑造“周期股成长化”：</strong>2026 年上半年 AI 服务器推理与训练爆发，海外三大原厂将高达 <strong>70% 的新增晶圆资源倾泻至 HBM（HBM3E/HBM4）</strong> 与高阶 DDR5，挤压常规 DRAM/NAND 产出。据 TrendForce 与行业公开数据，Q1–Q2 常规 DRAM 合约价环比飙升逾 <code>50%~60%</code>，NAND 单季涨幅逼近 <code>70%~75%</code>，巨头更广泛推行 LTA（长期供货协议）与预付订金，存储从强周期品被重估为“高可见度 AI 核心基建资产”。</p>
+            <p><strong>2. 五月“万亿加冕”与六月下旬美光财报燃尽高潮：</strong>2026 年 5 月，<strong>三星电子（5/6）、美光科技（5/26 单日大涨逾 19%）、SK 海力士（5 月底）</strong>短短一个月集体突破 1 万亿美元市值。6 月下旬美光发布 2026 财年 Q3 财报，营收同比暴涨超 <code>300%</code>、净利激增近 14 倍，将美银全球基金经理调查中“做多全球半导体股”（拥挤度 <strong>80%</strong>）的共识推到顶点——<strong>美光股价恰在 <code>2026-06-25</code> 触及 1,255 美元 52 周历史峰值，费城半导体指数（SOX）逼近 14,655 点，与 A 股创业板指和 3 万亿两融同一天见顶！</strong></p>
+            <p><strong>3. 涨价反噬下游与 7 月费半杠杆踩踏：</strong>存储“天价涨价函”在 6 月已开始挤压传统 PC、手机与端侧硬件利润率，直接映射为 A 股<code>工业富联、立讯精密、豪威集团</code> 6 月集体失速；同时美光在 6 月财报彻底兑现后，上半年积累巨大获利盘的海外对冲基金、CTA 与期权杠杆在 7 月遇微幅松动即引发连环 Margin Call，推动费城半导体在 7 月自高点回撤近 <strong>28%~30%</strong>（进入技术性熊市），美光后续最大回撤达约 <code>56%</code>（至 548 美元），抽掉了 A 股存储与芯片的海外估值锚（<code>兆易创新</code> 7 月随之暴跌 <code>-53.55%</code>）。</p>
+          </div>
+          <div class="fact-box">
+            <div class="f-ttl">海外存储与 A 股联动时间锚</div>
+            <div class="fact-item"><span>05-06 三星电子</span><span>破 1 万亿美元市值</span></div>
+            <div class="fact-item"><span>05-26 美光科技</span><span>涨超 19% 破万亿美元</span></div>
+            <div class="fact-item"><span>06-25 共振日</span><span class="up">美光 1,255 美元 / 创指 4,372 同步峰</span></div>
+            <div class="fact-item"><span>6 月 A 股存储映射</span><span class="up">兆易 +74.5% / 澜起 +22.5%</span></div>
+            <div class="fact-item"><span>6 月成本反噬消费电子</span><span class="dn">工业富联 -1.7% / 立讯 -3.9%</span></div>
+            <div class="fact-item"><span>7 月费半指数回撤</span><span class="dn">自 ~14,655 高位回撤 ~28%–30%</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Perspective 3 -->
+      <article class="dossier p3" data-p="p3">
+        <div class="dossier-head">
+          <h3 class="dossier-title">视角三 · 美国国债利率与美联储“沃什首秀”：4.5% 生死线下的先脱敏后清算</h3>
+          <span class="badge badge-red">us_tycr 实测 · 5月CPI 4.2% · 06-17 点阵图9官看加息</span>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-text">
+            <p><strong>1. 通胀反弹与 <code>06-17</code> 沃什鹰派首秀打破降息幻觉：</strong>受中东地缘紧张推升能源价格影响，<code>06-10</code> 公布的美国 5 月未季调 CPI 同比升至 <strong>4.2%（三年新高）</strong>，<code>06-08</code> 10Y 美债随之一度飙至 <code>4.56%</code>（对应 A 股 <code>06-08~11</code> 急跌洗盘）。<strong><code>2026-06-17</code></strong>，新任美联储主席凯文·沃什（Kevin Warsh）执掌首次 FOMC 会议：尽管将联邦基金利率维持于 <code>3.5%–3.75%</code>，但声明被精简至 130 余字<strong>彻底删除前瞻宽松指引</strong>，且<strong>点阵图中有 9 位官员预计 2026 下半年至少加息 1 次</strong>（中值上调至 <code>3.8%</code>，沃什本人则罕见拒绝提交点阵图预测并设立五大工作组）。当日 2Y 美债跳升 <code>15bp</code> 至 <code>4.20%</code>（<code>06-22</code> 达 <code>4.24%</code>），美股尾盘即曾跳水超 <code>1%</code>。</p>
+            <p><strong>2. 为什么 6 月下旬 A 股竟对转鹰“脱敏冲顶”？</strong>实测 Tushare <code>us_tycr</code> 曲线揭示了关键窗口：在 <code>06-25 ~ 06-30</code>，10Y 美债收益率反而从 <code>4.51%</code> 温和回落至 <strong>4.40% ~ 4.44%</strong>（恰好停在华尔街紧盯的 <code>4.5%</code> 警戒线下方）。国内外成长股资金借这最后 6 个交易日的“利率喘息窗”叠加公募半年考抢跑，把创业板 <code>PE_TTM</code> 推升至 <code>55.15x</code>。</p>
+            <p><strong>3. 七月美债冲向 <code>4.75%</code> 引爆中金所测“低韧性”回撤：</strong>进入 7 月，随着市场被迫放弃降息转向计价下半年加息，10Y 美债自 <code>07-01</code>（<code>4.48%</code>）一路攀升至 <code>07-15</code>（<code>4.55%</code>）及 <strong><code>07-31</code> 收报 4.75%</strong>（30Y 同步破 <strong>5.27%</strong>，为 9 月加息及年底 <code>12-17</code> 触及 <code>4.99%</code> 埋下伏笔）。正如中金报告专门在“韧性”检验中所证：高久期港股、创业板 50 与科创 50 在美债急升期的韧性远弱于美股大盘，贴现率跃升迅速瓦解了高估值成长股的安全垫。</p>
+          </div>
+          <div class="fact-box">
+            <div class="f-ttl">Tushare <code>us_tycr</code> 2026 关键节点实测</div>
+            <div class="fact-item"><span>05-19 (5月利率高点)</span><span>2Y 4.13% / <strong>10Y 4.67%</strong> / 30Y 5.18%</span></div>
+            <div class="fact-item"><span>06-08 (CPI前避险飙升)</span><span>2Y 4.15% / <strong>10Y 4.56%</strong> / 30Y 5.03%</span></div>
+            <div class="fact-item"><span>06-17 (沃什 FOMC 日)</span><span>2Y <strong>4.20%</strong> / 10Y 4.49% / 30Y 4.93%</span></div>
+            <div class="fact-item"><span>06-25 (创指/美光顶部)</span><span class="dn">2Y 4.09% / <strong>10Y 4.40%</strong> (喘息窗口)</span></div>
+            <div class="fact-item"><span>07-31 (7月末收官)</span><span class="up">2Y <strong>4.28%</strong> / <strong>10Y 4.75%</strong> / 30Y 5.27%</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Perspective 4 -->
+      <article class="dossier p4" data-p="p4">
+        <div class="dossier-head">
+          <h3 class="dossier-title">视角四 · 北美云厂商（CSP）资本开支真相：指引升至 ~7,500 亿为何仍砸崩硬件？</h3>
+          <span class="badge badge-amber">谷歌/亚马逊 FCF 转负 · ROI 严审 · 增速斜率拐点</span>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-text">
+            <p><strong>1. 纠偏误区：6–7 月四大 CSP 并没有砍单或降 CapEx 总量！</strong>根据 2026 年 7 月底披露的北美四大巨头二季报：全行业全年合计资本开支预期反而继续上修逼近 <strong>7,500 亿美元</strong>——其中<strong>谷歌</strong> Q2 单季开支 <code>449</code> 亿美元（同比翻倍），全年指引从 <code>1,800~1,900</code> 亿二度上调至 <strong>1,950~2,050 亿美元</strong>并明示 2027 年续增；<strong>亚马逊</strong> Q2 CapEx 高达 <code>531</code> 亿美元、全年指引拉至 <code>2,200</code> 亿美元；<strong>微软</strong>财季资本开支同比仍增约 <code>69%</code>；<strong>Meta</strong> 全年维持 <code>1,150~1,350</code> 亿美元高位。</p>
+            <p><strong>2. 真正的市场惊雷在于“自由现金流（FCF）全面转负”：</strong>前置天量烧钱终于撞上了财务安全垫的硬约束——<strong>谷歌 Q2 自由现金流暴跌至 <code>-58.55</code> 亿美元（上市以来史上首次单季转负）</strong>，导致其财报营收超预期却依然<strong>盘后大跌逾 5%</strong>；<strong>亚马逊 Q2 FCF 从去年同期净流入 <code>182</code> 亿恶化至流出 <code>-76</code> 亿美元</strong>；Meta 亦被大幅吞噬超 <code>90%</code> 甚至高频发债补血。仅 Azure 变现强、运营现金流丰厚的微软相对抗跌。</p>
+            <p><strong>3. 离岸算力链（光模块/PCB）为何先于业绩暴跌？</strong>因为 A 股光模块龙头（如中际旭创、新易盛）此前享受的是“算力扩产斜率不断加速”的远期溢价。一旦 7 月华尔街从“唯 CapEx 论”急转为“严审单品 ROI、质疑在 7,500 亿基数上 2027 年增速见顶”，叠加上游局部数据中心电力与交付节奏错配的传闻，即使 1.6T 订单在手，高位筹码也立刻向下重估——这也解释了为何<code>胜宏科技（05-26顶，7月 -45.0%）</code>、<code>天孚通信（06-03顶，7月 -43.5%）</code>、<code>新易盛（7月 -34.8%）</code>与<code>中际旭创（7月 -29.0% 且 07-30 港股上市日单日净还 -40.5 亿）</code>遭遇深度杀估值。</p>
+          </div>
+          <div class="fact-box">
+            <div class="f-ttl">北美四大 CSP 2026 Q2 财报关键矛盾</div>
+            <div class="fact-item"><span>四大厂 2026 CapEx 合力</span><span class="up">上修直指 ~7,500 亿美元</span></div>
+            <div class="fact-item"><span>谷歌 (Alphabet) Q2</span><span class="dn">CapEx 449亿 · <strong>FCF 史上首负 (-58.6亿)</strong></span></div>
+            <div class="fact-item"><span>亚马逊 (Amazon) Q2</span><span class="dn">CapEx 531亿 · <strong>FCF -76亿</strong> (去年+182亿)</span></div>
+            <div class="fact-item"><span>Meta 现金流动态</span><span class="dn">FCF 同比降超90% · 动用债务工具</span></div>
+            <div class="fact-item"><span>A股光通信 7月重估</span><span class="dn">天孚 -43.5% / 新易盛 -34.8% / 中际 -29.0%</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Perspective 5 -->
+      <article class="dossier p5" data-p="p5">
+        <div class="dossier-head">
+          <h3 class="dossier-title">视角五 · A 股两融 3 万亿 × 中金 06-22 微观盘口框架：深度幻觉与 7 月左尾负螺旋</h3>
+          <span class="badge badge-teal">全A 10.26% 虹吸 · CS 价差裂缝 · 07-28 Amihud p100</span>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-text">
+            <p><strong>1. 总量安全表象下的“极度局部拥挤”：</strong>据每经/证券时报公开数据，<code>06-23</code> 沪深北两融首破 <strong>30,010 亿</strong>（<code>06-25</code> 峰值 <strong>30,329.64 亿</strong>），此时全市场维持担保比例达 <code>296.44%</code>（远高于 <code>140%</code> 警戒线）、占流通市值仅 <code>2.83%</code>（远低于 2015 年 <code>4.7%</code>）。但结构极度畸形：H1 申万电子融资净买 <code>2,697</code> 亿、通信净买 <code>710</code> 亿、公募前十大重仓通信占比超 <code>14.6%</code>（超白酒巅峰）；6 月仅 <strong>电子12 + 通信10 共 22 只样本股就吞噬了全 A 10.26% 的成交额（峰值 12.1%）</strong>，科创 50 成交占比冲至 <strong>6.68%（07-17 下杀时达 7.21%）</strong>，两融 MCCI 早在 <strong>06-17</strong>（两融破 29,500 亿）已发出过热警报！</p>
+            <p><strong>2. 中金 <code>06-22</code> 微观框架如何解释“6月飙涨 → 7月雪崩”？</strong>中金指出“高拥挤平时有超额、真正改变的是左尾风险”，并用 <strong>CS 买卖价差紧度</strong> 与 <strong>Amihud 深度</strong> 度量冲击吸收力。6 月前半（<code>06-12</code>）创指 Amihud 仅 <code>0.06</code>、<code>06-22</code> 万亿成交轻松吸收获利盘（“表面高深度”）；但 <code>06-15~25</code> <strong>科创 50 的 CS 价差已跃升 3 倍至 1.48%（06-25 达 96 分位）</strong>，提示盘口紧度率先恶化！7 月一旦半年考买盘停止，7 月全A两融狂还 <strong>-4,225 亿</strong>（<code>07-17</code> 单日净还 <code>-799.28</code> 亿），创指成交较 <code>06-22</code> 腰斩至 <code>07-28</code> 仅 <code>5,201</code> 亿却暴跌 <code>-7.35%</code>，将创指 Amihud 推上 <strong><code>1.41</code>（全年 100 分位）</strong>，完美演绎“低深度同质化负向螺旋”。</p>
+            <p><strong>3. 实战融合修正：</strong>单靠中金滞后的牛市 Amihud 与卖方信用扩张判断（<code>06-22</code> 判断创50处好拥挤）恰好站在了全年顶部；而把 <strong>MCCI <code>WF120≥88</code> + 科创 <code>CS5分位 ≥ 75</code></strong> 结合后，<code>-2 级逃顶</code> 精准锁死 <code>06-18, 06-22, 06-25, 07-01</code>（创指后20日均跌 <code>-13.27%</code>），再用 <strong><code>07-28</code> Amihud 100 分位后的次日衰减（<code>07-29 / 08-03</code>）</strong> 准确抓出 7 月底波段反转底！</p>
+          </div>
+          <div class="fact-box">
+            <div class="f-ttl">微观盘口与两融阈值关键里程碑</div>
+            <div class="fact-item"><span>06-12 创/科 Amihud</span><span>0.06 (p12) / 0.03 (p1) 深度极好</span></div>
+            <div class="fact-item"><span>06-15~25 科创 CS5 均值</span><span class="up"><strong>1.48%</strong> (峰值 4.20%, 96分位)</span></div>
+            <div class="fact-item"><span>06-22 创指单日成交峰</span><span>10,206 亿（全A 27.23%）</span></div>
+            <div class="fact-item"><span>07-17 两融单日最大净偿还</span><span class="dn"><strong>-799.28 亿</strong> (创/科均跌超 -7%)</span></div>
+            <div class="fact-item"><span>07-28 创指 Amihud 极值</span><span class="dn"><strong>1.41 (p100)</strong> · 缩量至5,201亿暴跌</span></div>
+            <div class="fact-item"><span>07-29 / 08-03 衰竭底</span><span class="up">Amihud 回落 + WF120≤11 → 企稳反抽</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 3: Stock Scatter (June vs July Pendulum) + Sortable 22-Stock Matrix -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">三、22 只电子/通信两融龙头“6月狂飙 vs 7月退潮”钟摆散点图与完整明细表（复权口径）</h2>
+        <p class="card-desc">横轴为 6 月复权涨跌幅（<code>05-29→06-30</code>），纵轴为 7 月复权涨跌幅（<code>06-30→07-31</code>），气泡大小代表 6/30 两融余额，直观展现“涨幅越极端、7月踩踏越深”及高股息红利的逆势防御。</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="chart-box">
+        <svg id="scatterChart" class="chart" viewBox="0 0 650 385"></svg>
+        <div class="callout">
+          <strong>结构分化法则：</strong> ① <strong>高弹性主线钟摆（右下象限）</strong>：6月狂涨的 <code>兆易(+74.5%)</code>、<code>中天(+43.8%)</code>、<code>烽火(+41.8%)</code>、<code>光迅(+26.0%)</code> 在 7 月回撤均达 <code>-37% ~ -55%</code>；② <strong>低杠杆设备抗跌韧性</strong>：<code>北方华创(F1=0.50%, +40.4%/-22.3%)</code>、<code>中微公司(F1=1.11%, +57.4%/-26.6%)</code> 回撤显著可控；③ <strong>红利防空洞（左上象限）</strong>：6月失血的三大运营商 7 月逆势大涨 <code>+11.5% ~ +21.4%</code>！
+        </div>
+      </div>
+      <div class="table-scroll" style="max-height:460px;overflow-y:auto">
+        <table id="stockTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Chronological Integrated Matrix (May 19 - Aug 3) -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">四、2026 年 5 月下旬 – 8 月初关键分水岭交易日五维对照表</h2>
+        <p class="card-desc">把宏观利率、海外锚、A股两融/MCCI、微观盘口与公开政策/财报节点放在同一张时间轴对照验证</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table id="milestoneTable"></table>
+    </div>
+  </section>
+
+  <footer>
+    数据来源于 Tushare 中转服务（<code>daily</code>、<code>margin_detail</code>、<code>margin</code>、<code>index_daily</code>、<code>index_dailybasic</code>、<code>us_tycr</code>）、前期获取的万得 Wind 金融数据服务及公开市场新闻/研报/财报披露（证券时报、每经、21世纪经济报道、第一财经、中金点睛等）。<br />
+    生成时间：2026-12-18 · 仅作历史行情复盘与量化研究参考，不构成任何投资建议。
+  </footer>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+const RAW = {"winRows":[{"d":"2026-05-15","tot":28764.47,"fin":28561.6,"buy":3308.77,"net":-58.3,"ratio":9.85,"turn":11.58,"sse":4135.39,"cyb":3929.06,"kc":1696.26,"us2":4.09,"us10":4.59,"us30":5.12,"kcCS":0,"cybCS":0,"kcAmi":0.874,"cybAmi":0.064,"kcShare":5.69,"tech22Share":9.77,"bias20":4.351980400548472,"wf120":84.1,"kcCS5":0.628,"cybCS5":0.329,"kcAmi5":1.37,"cybAmi5":0.202,"kcCS5P":72.9,"cybAmi5P":47.1,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1204.44,"elecM":1410.77,"elecNet":19.09,"elecWf":87.2,"elecAmt":2003.43,"commIdx":1421.38,"commM":943.55,"commNet":-5.02,"commWf":57.2,"commAmt":1277.92,"cybPe":47.35,"cybPb":6.16,"cybTr":3.96,"cybMv":92257,"ssePe":17.54},{"d":"2026-05-18","tot":28923.59,"fin":28718.79,"buy":2849.72,"net":156.45,"ratio":9.81,"turn":9.92,"sse":4131.53,"cyb":3914.88,"kc":1709.96,"us2":4.07,"us10":4.61,"us30":5.14,"kcCS":2.582,"cybCS":1.306,"kcAmi":0.53,"cybAmi":0.048,"kcShare":5.25,"tech22Share":9.28,"bias20":4.4844246045812275,"wf120":80.3,"kcCS5":1.144,"cybCS5":0.59,"kcAmi5":0.968,"cybAmi5":0.136,"kcCS5P":94.2,"cybAmi5P":22.1,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1216.28,"elecM":1445.37,"elecNet":34.58,"elecWf":87.5,"elecAmt":1571.64,"commIdx":1442.54,"commM":960.59,"commNet":16.67,"commWf":46,"commAmt":1125.12,"cybPe":47.16,"cybPb":6.14,"cybTr":3.24,"cybMv":91886,"ssePe":17.53},{"d":"2026-05-19","tot":28979.22,"fin":28770.65,"buy":2814.23,"net":52.86,"ratio":9.71,"turn":9.78,"sse":4169.54,"cyb":3908.44,"kc":1775.13,"us2":4.13,"us10":4.67,"us30":5.18,"kcCS":2.459,"cybCS":0,"kcAmi":2.251,"cybAmi":0.022,"kcShare":5.84,"tech22Share":9.26,"bias20":4.253783996174532,"wf120":76.3,"kcCS5":1.491,"cybCS5":0.59,"kcAmi5":1.368,"cybAmi5":0.136,"kcCS5P":100,"cybAmi5P":23,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1242.35,"elecM":1458.89,"elecNet":13.58,"elecWf":79.7,"elecAmt":1499.76,"commIdx":1436.57,"commM":966.25,"commNet":5.77,"commWf":51.7,"commAmt":1183.76,"cybPe":47.09,"cybPb":6.13,"cybTr":3.36,"cybMv":91720,"ssePe":17.68},{"d":"2026-05-20","tot":29049.21,"fin":28835.94,"buy":2931.3,"net":68.19,"ratio":9.89,"turn":10.17,"sse":4162.18,"cyb":3921.79,"kc":1832.02,"us2":4.04,"us10":4.57,"us30":5.11,"kcCS":0,"cybCS":0,"kcAmi":1.683,"cybAmi":0.045,"kcShare":6.42,"tech22Share":9.72,"bias20":4.067716429792734,"wf120":81.7,"kcCS5":1.008,"cybCS5":0.458,"kcAmi5":1.365,"cybAmi5":0.084,"kcCS5P":89.8,"cybAmi5P":1.1,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1266.73,"elecM":1467.22,"elecNet":7.98,"elecWf":82.6,"elecAmt":1794.35,"commIdx":1428.77,"commM":976.09,"commNet":9.93,"commWf":58.7,"commAmt":1086.28,"cybPe":47.18,"cybPb":6.14,"cybTr":3.15,"cybMv":91883,"ssePe":17.67},{"d":"2026-05-21","tot":28961.91,"fin":28752.54,"buy":3470.94,"net":-80.6,"ratio":9.93,"turn":12.07,"sse":4077.28,"cyb":3829.78,"kc":1764.17,"us2":4.08,"us10":4.57,"us30":5.1,"kcCS":2.42,"cybCS":0.571,"kcAmi":1.712,"cybAmi":0.262,"kcShare":6.19,"tech22Share":9.05,"bias20":3.3920752701787737,"wf120":85.2,"kcCS5":1.492,"cybCS5":0.375,"kcAmi5":1.41,"cybAmi5":0.088,"kcCS5P":100,"cybAmi5P":4.5,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1235.03,"elecM":1451.45,"elecNet":-15.78,"elecWf":85.8,"elecAmt":2067.27,"commIdx":1359.26,"commM":971.9,"commNet":-3.9,"commWf":59.4,"commAmt":1095.38,"cybPe":46.17,"cybPb":6.01,"cybTr":4.09,"cybMv":89884,"ssePe":17.34},{"d":"2026-05-22","tot":28991.3,"fin":28781.93,"buy":2916.05,"net":29.67,"ratio":10,"turn":10.13,"sse":4112.9,"cyb":3938.5,"kc":1790.77,"us2":4.13,"us10":4.56,"us30":5.07,"kcCS":0,"cybCS":1.331,"kcAmi":0.93,"cybAmi":0.361,"kcShare":5.56,"tech22Share":10.64,"bias20":3.1426299525965096,"wf120":81.2,"kcCS5":1.492,"cybCS5":0.642,"kcAmi5":1.421,"cybAmi5":0.148,"kcCS5P":100,"cybAmi5P":26.7,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1274.58,"elecM":1480.04,"elecNet":28.27,"elecWf":84.9,"elecAmt":2068.4,"commIdx":1404.81,"commM":970.44,"commNet":-1.33,"commWf":51.4,"commAmt":1034.23,"cybPe":47.37,"cybPb":6.17,"cybTr":3.26,"cybMv":92419,"ssePe":17.46},{"d":"2026-05-25","tot":29251.89,"fin":29035.1,"buy":3506.12,"net":254.76,"ratio":10.91,"turn":12.08,"sse":4152.57,"cyb":4021.16,"kc":1896.04,"us2":4.13,"us10":4.56,"us30":5.07,"kcCS":0,"cybCS":0,"kcAmi":2.648,"cybAmi":0.239,"kcShare":6.91,"tech22Share":11.44,"bias20":3.6924902774631674,"wf120":92.9,"kcCS5":0.976,"cybCS5":0.38,"kcAmi5":1.845,"cybAmi5":0.186,"kcCS5P":86.7,"cybAmi5P":40,"amiFalling":false,"v1Top":true,"v1Bot":false,"v2Top":true,"v2Pure":true,"v2Bot":false,"v2":-2,"elecIdx":1350,"elecM":1554.06,"elecNet":73.48,"elecWf":88.9,"elecAmt":2524.22,"commIdx":1461.93,"commM":970.4,"commNet":-0.24,"commWf":57,"commAmt":1153.66,"cybPe":48.18,"cybPb":6.28,"cybTr":3.43,"cybMv":94118,"ssePe":17.64},{"d":"2026-05-26","tot":29326.07,"fin":29108.22,"buy":3319.83,"net":74.48,"ratio":10.21,"turn":11.41,"sse":4145.37,"cyb":4043.07,"kc":1867.71,"us2":4.01,"us10":4.5,"us30":5.03,"kcCS":1.556,"cybCS":0,"kcAmi":0.774,"cybAmi":0.065,"kcShare":5.94,"tech22Share":10.52,"bias20":3.5729619906925913,"wf120":86.9,"kcCS5":0.795,"cybCS5":0.38,"kcAmi5":1.549,"cybAmi5":0.194,"kcCS5P":83.3,"cybAmi5P":46.7,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1344.67,"elecM":1586.06,"elecNet":32.05,"elecWf":93.8,"elecAmt":2286.9,"commIdx":1472.09,"commM":977.45,"commNet":6.91,"commWf":59.7,"commAmt":1134.52,"cybPe":48.3,"cybPb":6.3,"cybTr":3.46,"cybMv":94404,"ssePe":17.63},{"d":"2026-05-27","tot":29366.41,"fin":29149.03,"buy":3280.81,"net":42.18,"ratio":10.1,"turn":11.26,"sse":4093.73,"cyb":4045.77,"kc":1815.45,"us2":4,"us10":4.48,"us30":5.01,"kcCS":2.067,"cybCS":0,"kcAmi":1.451,"cybAmi":0.008,"kcShare":5.94,"tech22Share":9.99,"bias20":3.307018483962332,"wf120":84.7,"kcCS5":1.209,"cybCS5":0.38,"kcAmi5":1.503,"cybAmi5":0.187,"kcCS5P":92.2,"cybAmi5P":40,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1309.16,"elecM":1568.06,"elecNet":-18.05,"elecWf":94.3,"elecAmt":2177.71,"commIdx":1471.02,"commM":973.79,"commNet":-3.71,"commWf":47.7,"commAmt":1067.52,"cybPe":48.44,"cybPb":6.33,"cybTr":3.44,"cybMv":94682,"ssePe":17.42},{"d":"2026-05-28","tot":29424.36,"fin":29206.31,"buy":2991.56,"net":57.56,"ratio":10.05,"turn":10.24,"sse":4098.64,"cyb":4125.07,"kc":1844.25,"us2":3.99,"us10":4.45,"us30":4.98,"kcCS":0.446,"cybCS":2.014,"kcAmi":0.896,"cybAmi":0.255,"kcShare":5.95,"tech22Share":10.4,"bias20":3.1228413387720977,"wf120":80.7,"kcCS5":0.814,"cybCS5":0.669,"kcAmi5":1.34,"cybAmi5":0.186,"kcCS5P":82.2,"cybAmi5P":38.9,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1334.95,"elecM":1573.71,"elecNet":6.21,"elecWf":85.8,"elecAmt":1943.92,"commIdx":1541.44,"commM":985.26,"commNet":11.06,"commWf":51.9,"commAmt":1152.5,"cybPe":49.16,"cybPb":6.43,"cybTr":3.12,"cybMv":96308,"ssePe":17.44},{"d":"2026-05-29","tot":29123.91,"fin":28909.36,"buy":3117.97,"net":-295.78,"ratio":9.37,"turn":10.79,"sse":4068.57,"cyb":4037.95,"kc":1751.32,"us2":3.98,"us10":4.45,"us30":4.99,"kcCS":1.659,"cybCS":2.016,"kcAmi":2.766,"cybAmi":0.248,"kcShare":5.47,"tech22Share":10.24,"bias20":1.7418525175605382,"wf120":67.5,"kcCS5":1.146,"cybCS5":0.806,"kcAmi5":1.707,"cybAmi5":0.163,"kcCS5P":90,"cybAmi5P":28.9,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1282.12,"elecM":1527.82,"elecNet":-46.55,"elecWf":81.1,"elecAmt":2083.95,"commIdx":1521.26,"commM":971.08,"commNet":-14.14,"commWf":47.6,"commAmt":1324.87,"cybPe":48.25,"cybPb":6.32,"cybTr":3.56,"cybMv":94523,"ssePe":17.33},{"d":"2026-06-01","tot":29042.97,"fin":28833.83,"buy":2630.78,"net":-74.93,"ratio":9.12,"turn":9.12,"sse":4057.74,"cyb":3950.94,"kc":1663.69,"us2":4.05,"us10":4.47,"us30":4.99,"kcCS":0,"cybCS":0,"kcAmi":3.338,"cybAmi":0.296,"kcShare":5.2,"tech22Share":9.81,"bias20":1.1551474902993242,"wf120":56.8,"kcCS5":1.146,"cybCS5":0.806,"kcAmi5":1.845,"cybAmi5":0.174,"kcCS5P":90,"cybAmi5P":32.2,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1235.79,"elecM":1516.12,"elecNet":-11.44,"elecWf":80.4,"elecAmt":1798.69,"commIdx":1478.15,"commM":988.76,"commNet":17.86,"commWf":56.4,"commAmt":1029.92,"cybPe":47.3,"cybPb":6.2,"cybTr":3.23,"cybMv":92543,"ssePe":17.29},{"d":"2026-06-02","tot":29055.95,"fin":28847.04,"buy":2636.53,"net":14.03,"ratio":9.41,"turn":9.14,"sse":4075.1,"cyb":4055.87,"kc":1690.56,"us2":4.05,"us10":4.46,"us30":4.97,"kcCS":0.324,"cybCS":3.266,"kcAmi":1.208,"cybAmi":0.372,"kcShare":4.77,"tech22Share":10.6,"bias20":0.8658856154380778,"wf120":59.2,"kcCS5":0.899,"cybCS5":1.459,"kcAmi5":1.932,"cybAmi5":0.236,"kcCS5P":82.2,"cybAmi5P":73.3,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1290.55,"elecM":1516.03,"elecNet":-0.28,"elecWf":72.2,"elecAmt":1686.22,"commIdx":1560.45,"commM":1011.61,"commNet":22.54,"commWf":57.2,"commAmt":1283.94,"cybPe":48.32,"cybPb":6.33,"cybTr":3,"cybMv":94774,"ssePe":17.37},{"d":"2026-06-03","tot":29143.76,"fin":28932.07,"buy":3185.92,"net":85.81,"ratio":10.14,"turn":11.01,"sse":4083.97,"cyb":4122.99,"kc":1726.18,"us2":4.08,"us10":4.49,"us30":4.99,"kcCS":0,"cybCS":0,"kcAmi":1.267,"cybAmi":0.206,"kcShare":5.29,"tech22Share":12.1,"bias20":0.8945987571832292,"wf120":78.9,"kcCS5":0.486,"cybCS5":1.459,"kcAmi5":1.895,"cybAmi5":0.275,"kcCS5P":43.3,"cybAmi5P":78.9,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1323.01,"elecM":1527.02,"elecNet":10.82,"elecWf":77.1,"elecAmt":2155.5,"commIdx":1633.86,"commM":1016.67,"commNet":4.68,"commWf":45.1,"commAmt":1647.15,"cybPe":48.98,"cybPb":6.42,"cybTr":3.13,"cybMv":96225,"ssePe":17.41},{"d":"2026-06-04","tot":29206.85,"fin":28996.92,"buy":2778.53,"net":65.65,"ratio":10.03,"turn":9.58,"sse":4057.78,"cyb":4088.88,"kc":1738.06,"us2":4.05,"us10":4.47,"us30":4.97,"kcCS":3.055,"cybCS":0.022,"kcAmi":0.519,"cybAmi":0.119,"kcShare":4.79,"tech22Share":9.9,"bias20":0.8785880392893741,"wf120":70.2,"kcCS5":1.008,"cybCS5":1.061,"kcAmi5":1.82,"cybAmi5":0.248,"kcCS5P":84.4,"cybAmi5P":76.7,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1325.5,"elecM":1535.03,"elecNet":8.03,"elecWf":73.6,"elecAmt":1656.42,"commIdx":1626.53,"commM":1021.36,"commNet":4.78,"commWf":33.4,"commAmt":1087.02,"cybPe":48.52,"cybPb":6.36,"cybTr":2.72,"cybMv":95300,"ssePe":17.3},{"d":"2026-06-05","tot":29066.85,"fin":28857.02,"buy":2980.11,"net":-139.33,"ratio":9.65,"turn":10.33,"sse":4027.74,"cyb":3957.94,"kc":1668.33,"us2":4.17,"us10":4.55,"us30":5.01,"kcCS":0,"cybCS":0.122,"kcAmi":2.932,"cybAmi":0.392,"kcShare":4.43,"tech22Share":12.02,"bias20":0.21472305545775505,"wf120":66.6,"kcCS5":0.676,"cybCS5":0.682,"kcAmi5":1.853,"cybAmi5":0.277,"kcCS5P":66.7,"cybAmi5P":80,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1256.21,"elecM":1509.16,"elecNet":-25.6,"elecWf":82.4,"elecAmt":1878.31,"commIdx":1569.82,"commM":1067.98,"commNet":46.19,"commWf":75.2,"commAmt":1835.24,"cybPe":47.08,"cybPb":6.17,"cybTr":3.05,"cybMv":92441,"ssePe":17.17},{"d":"2026-06-08","tot":28828.01,"fin":28623.38,"buy":2502.06,"net":-232.03,"ratio":8.9,"turn":8.74,"sse":3959.34,"cyb":3811.79,"kc":1596.57,"us2":4.15,"us10":4.56,"us30":5.03,"kcCS":0,"cybCS":0,"kcAmi":3.602,"cybAmi":0.511,"kcShare":4.25,"tech22Share":10.46,"bias20":-0.6925305327819209,"wf120":43.2,"kcCS5":0.676,"cybCS5":0.682,"kcAmi5":1.906,"cybAmi5":0.32,"kcCS5P":66.7,"cybAmi5P":88.9,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1201.53,"elecM":1470.26,"elecNet":-38.67,"elecWf":69.7,"elecAmt":1525.54,"commIdx":1533.55,"commM":1057.46,"commNet":-10.22,"commWf":49.2,"commAmt":1416.26,"cybPe":45.31,"cybPb":5.94,"cybTr":3.1,"cybMv":88962,"ssePe":16.93},{"d":"2026-06-09","tot":28872.7,"fin":28661.68,"buy":2539.22,"net":38.56,"ratio":9.57,"turn":8.86,"sse":4010.03,"cyb":3961.75,"kc":1663.11,"us2":4.13,"us10":4.53,"us30":5.01,"kcCS":0,"cybCS":0.146,"kcAmi":3.709,"cybAmi":0.546,"kcShare":4.23,"tech22Share":11.12,"bias20":-0.6011279219420795,"wf120":52.9,"kcCS5":0.611,"cybCS5":0.058,"kcAmi5":2.406,"cybAmi5":0.355,"kcCS5P":55.6,"cybAmi5P":93.3,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1259.05,"elecM":1489.41,"elecNet":19.08,"elecWf":77.9,"elecAmt":1467.09,"commIdx":1589.82,"commM":1064.63,"commNet":7.65,"commWf":56.6,"commAmt":1484.28,"cybPe":46.97,"cybPb":6.16,"cybTr":2.8,"cybMv":92297,"ssePe":17.1},{"d":"2026-06-10","tot":28791.07,"fin":28579.67,"buy":2400.83,"net":-81.18,"ratio":9.13,"turn":8.4,"sse":3993.23,"cyb":3854.79,"kc":1652.22,"us2":4.13,"us10":4.55,"us30":5.03,"kcCS":0,"cybCS":2.05,"kcAmi":0.471,"cybAmi":0.416,"kcShare":5.29,"tech22Share":9.71,"bias20":-0.8909738991501048,"wf120":45.4,"kcCS5":0.611,"cybCS5":0.468,"kcAmi5":2.247,"cybAmi5":0.397,"kcCS5P":56.7,"cybAmi5P":97.8,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1228.74,"elecM":1495.02,"elecNet":5.76,"elecWf":74,"elecAmt":1374.98,"commIdx":1553.22,"commM":1065.34,"commNet":0.66,"commWf":46.4,"commAmt":1178.27,"cybPe":45.7,"cybPb":6,"cybTr":2.64,"cybMv":89706,"ssePe":17.05},{"d":"2026-06-11","tot":28736.17,"fin":28526.93,"buy":2369.39,"net":-51.55,"ratio":9.24,"turn":8.31,"sse":3987.01,"cyb":3811.25,"kc":1662.44,"us2":4.05,"us10":4.45,"us30":4.95,"kcCS":1.485,"cybCS":1.059,"kcAmi":0.528,"cybAmi":0.174,"kcShare":4.57,"tech22Share":9.94,"bias20":-1.064417111960514,"wf120":44,"kcCS5":0.297,"cybCS5":0.675,"kcAmi5":2.248,"cybAmi5":0.408,"kcCS5P":14.4,"cybAmi5P":97.8,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1223.85,"elecM":1486.16,"elecNet":-8.8,"elecWf":66.7,"elecAmt":1215.71,"commIdx":1527.99,"commM":1056.27,"commNet":-9.07,"commWf":55.5,"commAmt":1334.18,"cybPe":45.26,"cybPb":5.94,"cybTr":2.64,"cybMv":88722,"ssePe":17.03},{"d":"2026-06-12","tot":28734.72,"fin":28523.04,"buy":2914.04,"net":-2.87,"ratio":9.04,"turn":10.22,"sse":4031.51,"cyb":3830.35,"kc":1663.22,"us2":4.09,"us10":4.48,"us30":4.97,"kcCS":0,"cybCS":1.101,"kcAmi":0.027,"cybAmi":0.062,"kcShare":5.45,"tech22Share":9.06,"bias20":-1.0643425116632188,"wf120":51.1,"kcCS5":0.297,"cybCS5":0.871,"kcAmi5":1.667,"cybAmi5":0.342,"kcCS5P":15.6,"cybAmi5P":85.6,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1224.06,"elecM":1472.3,"elecNet":-13.9,"elecWf":63.1,"elecAmt":1518.01,"commIdx":1514,"commM":1070.87,"commNet":14.67,"commWf":57.1,"commAmt":1403.88,"cybPe":45.66,"cybPb":6,"cybTr":3.52,"cybMv":89360,"ssePe":17.21},{"d":"2026-06-15","tot":28979.27,"fin":28763.53,"buy":2996.4,"net":239.82,"ratio":9.86,"turn":10.42,"sse":4096.47,"cyb":4033.53,"kc":1748.33,"us2":4.07,"us10":4.47,"us30":4.97,"kcCS":3.579,"cybCS":0.178,"kcAmi":3.229,"cybAmi":0.671,"kcShare":5.21,"tech22Share":9.38,"bias20":-0.23190297807351712,"wf120":68.5,"kcCS5":1.013,"cybCS5":0.907,"kcAmi5":1.593,"cybAmi5":0.374,"kcCS5P":84.4,"cybAmi5P":95.6,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1293.72,"elecM":1494.04,"elecNet":21.37,"elecWf":58.3,"elecAmt":1481.53,"commIdx":1606.09,"commM":1108.8,"commNet":37.76,"commWf":69.2,"commAmt":1369.51,"cybPe":50.9,"cybPb":6.82,"cybTr":3.66,"cybMv":99181,"ssePe":17.24},{"d":"2026-06-16","tot":29248.48,"fin":29028.71,"buy":3197.79,"net":265.95,"ratio":10.4,"turn":11.02,"sse":4091.89,"cyb":4102.94,"kc":1758.42,"us2":4.05,"us10":4.43,"us30":4.93,"kcCS":0,"cybCS":0,"kcAmi":0.405,"cybAmi":0.207,"kcShare":4.64,"tech22Share":8.4,"bias20":0.6482670237841326,"wf120":81.7,"kcCS5":1.013,"cybCS5":0.878,"kcAmi5":0.932,"cybAmi5":0.306,"kcCS5P":84.4,"cybAmi5P":81.1,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1288.16,"elecM":1506.45,"elecNet":12.39,"elecWf":66.2,"elecAmt":1365.89,"commIdx":1628.21,"commM":1122.79,"commNet":13.97,"commWf":63.9,"commAmt":1217.23,"cybPe":51.81,"cybPb":6.95,"cybTr":3.68,"cybMv":101014,"ssePe":17.18},{"d":"2026-06-17","tot":29528.68,"fin":29309.39,"buy":3314.9,"net":281.46,"ratio":10.68,"turn":11.31,"sse":4108.08,"cyb":4167.05,"kc":1840.82,"us2":4.2,"us10":4.49,"us30":4.93,"kcCS":0.819,"cybCS":1.568,"kcAmi":2.649,"cybAmi":0.189,"kcShare":5.7,"tech22Share":8.9,"bias20":1.5287184823346234,"wf120":86.3,"kcCS5":1.177,"cybCS5":0.781,"kcAmi5":1.368,"cybAmi5":0.261,"kcCS5P":90,"cybAmi5P":68.9,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1329.35,"elecM":1542.36,"elecNet":35.76,"elecWf":72.8,"elecAmt":1634.98,"commIdx":1648.93,"commM":1132.71,"commNet":10.03,"commWf":57.3,"commAmt":1127.14,"cybPe":52.6,"cybPb":7.06,"cybTr":3.32,"cybMv":102529,"ssePe":17.25},{"d":"2026-06-18","tot":29654.63,"fin":29437.72,"buy":3574.52,"net":129.8,"ratio":10.76,"turn":12.14,"sse":4090.48,"cyb":4252.39,"kc":1911.51,"us2":4.19,"us10":4.46,"us30":4.9,"kcCS":0,"cybCS":0,"kcAmi":1.833,"cybAmi":0.238,"kcShare":6.31,"tech22Share":10.91,"bias20":1.8404923777080917,"wf120":89.6,"kcCS5":0.88,"cybCS5":0.569,"kcAmi5":1.629,"cybAmi5":0.273,"kcCS5P":76.7,"cybAmi5P":68.9,"amiFalling":false,"v1Top":true,"v1Bot":false,"v2Top":true,"v2Pure":true,"v2Bot":false,"v2":-2,"elecIdx":1410.64,"elecM":1581.12,"elecNet":38.52,"elecWf":67.1,"elecAmt":2365.06,"commIdx":1715.1,"commM":1134.96,"commNet":2.06,"commWf":61.5,"commAmt":1257.92,"cybPe":53.54,"cybPb":7.19,"cybTr":3.59,"cybMv":104583,"ssePe":17.14},{"d":"2026-06-22","tot":29950.12,"fin":29728.25,"buy":3995.92,"net":291.64,"ratio":10.66,"turn":13.44,"sse":4163.1,"cyb":4359.39,"kc":1948.93,"us2":4.24,"us10":4.51,"us30":4.95,"kcCS":0.512,"cybCS":0,"kcAmi":0.974,"cybAmi":0.247,"kcShare":5.36,"tech22Share":9.52,"bias20":2.686207276473218,"wf120":92.3,"kcCS5":0.982,"cybCS5":0.349,"kcAmi5":1.818,"cybAmi5":0.31,"kcCS5P":78.9,"cybAmi5P":82.2,"amiFalling":false,"v1Top":true,"v1Bot":false,"v2Top":true,"v2Pure":true,"v2Bot":false,"v2":-2,"elecIdx":1427.15,"elecM":1583.62,"elecNet":2.41,"elecWf":60.3,"elecAmt":2096.02,"commIdx":1731.68,"commM":1160.86,"commNet":25.69,"commWf":68.1,"commAmt":1472.52,"cybPe":54.9,"cybPb":7.37,"cybTr":4.84,"cybMv":107018,"ssePe":17.44},{"d":"2026-06-23","tot":30009.43,"fin":29789.6,"buy":3537.87,"net":62.24,"ratio":10.25,"turn":11.88,"sse":4106.25,"cyb":4192.19,"kc":1916.21,"us2":4.16,"us10":4.5,"us30":4.94,"kcCS":2.717,"cybCS":1.723,"kcAmi":0.899,"cybAmi":0.425,"kcShare":5.41,"tech22Share":9.63,"bias20":2.756112705223135,"wf120":87.7,"kcCS5":0.81,"cybCS5":0.658,"kcAmi5":1.352,"cybAmi5":0.261,"kcCS5P":71.1,"cybAmi5P":66.7,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1374.17,"elecM":1581.98,"elecNet":-1.5,"elecWf":65.1,"elecAmt":2001.41,"commIdx":1666.46,"commM":1180.91,"commNet":20.4,"commWf":77.9,"commAmt":1324.06,"cybPe":52.87,"cybPb":7.09,"cybTr":4.32,"cybMv":102978,"ssePe":17.23},{"d":"2026-06-24","tot":30151.25,"fin":29926.43,"buy":3378.4,"net":138.22,"ratio":10.26,"turn":11.29,"sse":4110.81,"cyb":4251.42,"kc":1989.43,"us2":4.11,"us10":4.41,"us30":4.86,"kcCS":4.199,"cybCS":1.312,"kcAmi":1.964,"cybAmi":0.167,"kcShare":5.91,"tech22Share":10.33,"bias20":3.0960723751609853,"wf120":86.7,"kcCS5":1.649,"cybCS5":0.921,"kcAmi5":1.664,"cybAmi5":0.253,"kcCS5P":100,"cybAmi5P":63.3,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1437.77,"elecM":1595.63,"elecNet":13.25,"elecWf":58,"elecAmt":2206.01,"commIdx":1667.02,"commM":1189.51,"commNet":8.65,"commWf":69.1,"commAmt":1194.37,"cybPe":53.71,"cybPb":7.21,"cybTr":3.74,"cybMv":104482,"ssePe":17.23},{"d":"2026-06-25","tot":30329.64,"fin":30101.61,"buy":3889.15,"net":176.52,"ratio":10.78,"turn":12.92,"sse":4120.28,"cyb":4371.99,"kc":2066.33,"us2":4.09,"us10":4.4,"us30":4.86,"kcCS":0,"cybCS":0,"kcAmi":1.753,"cybAmi":0.29,"kcShare":6.11,"tech22Share":11.14,"bias20":3.535539994430925,"wf120":94.5,"kcCS5":1.486,"cybCS5":0.607,"kcAmi5":1.485,"cybAmi5":0.273,"kcCS5P":95.6,"cybAmi5P":67.8,"amiFalling":false,"v1Top":true,"v1Bot":false,"v2Top":true,"v2Pure":true,"v2Bot":false,"v2":-2,"elecIdx":1485.81,"elecM":1610.73,"elecNet":14.8,"elecWf":55.5,"elecAmt":2304.53,"commIdx":1719.33,"commM":1191.6,"commNet":1.8,"commWf":80.7,"commAmt":1716.03,"cybPe":55.15,"cybPb":7.4,"cybTr":4.22,"cybMv":107235,"ssePe":17.26},{"d":"2026-06-26","tot":30119.31,"fin":29895.02,"buy":3550.42,"net":-206.27,"ratio":9.97,"turn":11.88,"sse":4027.26,"cyb":4194.21,"kc":2032.28,"us2":4.07,"us10":4.38,"us30":4.87,"kcCS":2.986,"cybCS":0.051,"kcAmi":0.817,"cybAmi":0.436,"kcShare":5.66,"tech22Share":10.69,"bias20":2.695727427429939,"wf120":81.3,"kcCS5":2.083,"cybCS5":0.617,"kcAmi5":1.281,"cybAmi5":0.313,"kcCS5P":100,"cybAmi5P":82.2,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1422.57,"elecM":1590.12,"elecNet":-20.33,"elecWf":54.5,"elecAmt":2267.72,"commIdx":1620.64,"commM":1172.06,"commNet":-19.14,"commWf":76.7,"commAmt":1537.77,"cybPe":52.99,"cybPb":7.11,"cybTr":4.03,"cybMv":102758,"ssePe":16.88},{"d":"2026-06-29","tot":30036.49,"fin":29808.64,"buy":3368.12,"net":-85.54,"ratio":9.56,"turn":11.3,"sse":4073.9,"cyb":4216.7,"kc":2126.01,"us2":4.1,"us10":4.38,"us30":4.86,"kcCS":0.085,"cybCS":0,"kcAmi":2.005,"cybAmi":0.059,"kcShare":6.53,"tech22Share":10.37,"bias20":2.2542566308136225,"wf120":72.4,"kcCS5":1.997,"cybCS5":0.617,"kcAmi5":1.488,"cybAmi5":0.275,"kcCS5P":98.9,"cybAmi5P":67.8,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1461.91,"elecM":1577.21,"elecNet":-13.37,"elecWf":35.8,"elecAmt":2313.95,"commIdx":1578.9,"commM":1183.26,"commNet":11.48,"commWf":63.7,"commAmt":1338.43,"cybPe":53.2,"cybPb":7.12,"cybTr":4.14,"cybMv":103119,"ssePe":17.09},{"d":"2026-06-30","tot":30203.65,"fin":29970.51,"buy":3355.29,"net":162.75,"ratio":10.22,"turn":11.2,"sse":4094.4,"cyb":4342.71,"kc":2207.86,"us2":4.14,"us10":4.44,"us30":4.91,"kcCS":0,"cybCS":0,"kcAmi":1.755,"cybAmi":0.348,"kcShare":6.68,"tech22Share":11.27,"bias20":2.6205806219730787,"wf120":82.6,"kcCS5":1.454,"cybCS5":0.273,"kcAmi5":1.659,"cybAmi5":0.26,"kcCS5P":92.2,"cybAmi5P":61.1,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1528.87,"elecM":1635.83,"elecNet":58.36,"elecWf":48.9,"elecAmt":2457.87,"commIdx":1642.53,"commM":1176.52,"commNet":-7.05,"commWf":58.6,"commAmt":1240.61,"cybPe":54.63,"cybPb":7.32,"cybTr":3.59,"cybMv":106131,"ssePe":17.13},{"d":"2026-07-01","tot":30304.74,"fin":30069.8,"buy":3928.49,"net":99.87,"ratio":10.7,"turn":13.06,"sse":4112.45,"cyb":4260.72,"kc":2153.04,"us2":4.17,"us10":4.48,"us30":4.97,"kcCS":3.029,"cybCS":2.639,"kcAmi":1.069,"cybAmi":0.192,"kcShare":6.33,"tech22Share":9.98,"bias20":2.7460747221433213,"wf120":91.5,"kcCS5":1.22,"cybCS5":0.538,"kcAmi5":1.48,"cybAmi5":0.265,"kcCS5P":86.7,"cybAmi5P":63.3,"amiFalling":false,"v1Top":true,"v1Bot":false,"v2Top":true,"v2Pure":true,"v2Bot":false,"v2":-2,"elecIdx":1483.98,"elecM":1624.86,"elecNet":-10.68,"elecWf":53.2,"elecAmt":2380.71,"commIdx":1584.6,"commM":1169.96,"commNet":-6.5,"commWf":68.2,"commAmt":1284.15,"cybPe":53.91,"cybPb":7.22,"cybTr":4.6,"cybMv":104512,"ssePe":17.2},{"d":"2026-07-02","tot":30228.98,"fin":30004.49,"buy":3243.88,"net":-65.28,"ratio":9.37,"turn":10.81,"sse":4028.9,"cyb":4017.27,"kc":1987.29,"us2":4.14,"us10":4.49,"us30":4.98,"kcCS":0,"cybCS":0,"kcAmi":3.581,"cybAmi":0.642,"kcShare":6.21,"tech22Share":10.17,"bias20":2.3010145976933627,"wf120":68.4,"kcCS5":1.22,"cybCS5":0.538,"kcAmi5":1.845,"cybAmi5":0.335,"kcCS5P":86.7,"cybAmi5P":83.3,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1363.54,"elecM":1613.05,"elecNet":-11.02,"elecWf":60.8,"elecAmt":2282.31,"commIdx":1477.88,"commM":1175.35,"commNet":5.77,"commWf":60.3,"commAmt":1238.46,"cybPe":51.07,"cybPb":6.84,"cybTr":4.25,"cybMv":98955,"ssePe":16.88},{"d":"2026-07-03","tot":30033.36,"fin":29807.13,"buy":2968.97,"net":-196.78,"ratio":9.3,"turn":9.96,"sse":4043.64,"cyb":4019.93,"kc":1975.6,"us2":4.14,"us10":4.49,"us30":4.98,"kcCS":0,"cybCS":1.8,"kcAmi":0.336,"cybAmi":0.008,"kcShare":5.48,"tech22Share":9.55,"bias20":1.4970491674193953,"wf120":61.5,"kcCS5":0.623,"cybCS5":0.888,"kcAmi5":1.749,"cybAmi5":0.25,"kcCS5P":50,"cybAmi5P":55.6,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1358.44,"elecM":1576.64,"elecNet":-36.44,"elecWf":50.9,"elecAmt":1959.64,"commIdx":1472.48,"commM":1164.88,"commNet":-10.36,"commWf":73.6,"commAmt":1089.33,"cybPe":51.19,"cybPb":6.84,"cybTr":3.71,"cybMv":99011,"ssePe":16.94},{"d":"2026-07-06","tot":29926.07,"fin":29701.41,"buy":2816.76,"net":-105.17,"ratio":9.09,"turn":9.48,"sse":4041.24,"cyb":3948.86,"kc":1996.1,"us2":4.13,"us10":4.48,"us30":4.99,"kcCS":2.015,"cybCS":0,"kcAmi":0.598,"cybAmi":0.231,"kcShare":5.6,"tech22Share":9.06,"bias20":0.9878451595995763,"wf120":55.6,"kcCS5":1.009,"cybCS5":0.888,"kcAmi5":1.468,"cybAmi5":0.284,"kcCS5P":73.3,"cybAmi5P":70,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1348.93,"elecM":1557.85,"elecNet":-18.69,"elecWf":46.8,"elecAmt":1799.35,"commIdx":1444.48,"commM":1172.07,"commNet":7.41,"commWf":63.4,"commAmt":1007.96,"cybPe":50.3,"cybPb":6.73,"cybTr":3.42,"cybMv":97331,"ssePe":16.98},{"d":"2026-07-07","tot":29790.08,"fin":29570.23,"buy":2289.77,"net":-130.55,"ratio":8.86,"turn":7.74,"sse":3990.24,"cyb":3911.91,"kc":2001.59,"us2":4.19,"us10":4.55,"us30":5.05,"kcCS":1.783,"cybCS":0,"kcAmi":0.172,"cybAmi":0.15,"kcShare":6.17,"tech22Share":9.58,"bias20":0.3660132145870909,"wf120":42.8,"kcCS5":1.365,"cybCS5":0.888,"kcAmi5":1.151,"cybAmi5":0.245,"kcCS5P":90,"cybAmi5P":50,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1344.58,"elecM":1535.44,"elecNet":-22.42,"elecWf":37.2,"elecAmt":1539.92,"commIdx":1460.17,"commM":1175.83,"commNet":3.75,"commWf":50.9,"commAmt":936.07,"cybPe":49.76,"cybPb":6.66,"cybTr":2.93,"cybMv":96367,"ssePe":16.8},{"d":"2026-07-08","tot":29596.52,"fin":29381,"buy":2277.29,"net":-188.58,"ratio":8.86,"turn":7.75,"sse":3970.88,"cyb":3845.35,"kc":2016.23,"us2":4.21,"us10":4.56,"us30":5.06,"kcCS":2.323,"cybCS":1.925,"kcAmi":0.432,"cybAmi":0.261,"kcShare":6.59,"tech22Share":10.56,"bias20":-0.407545917267349,"wf120":41.2,"kcCS5":1.224,"cybCS5":0.745,"kcAmi5":1.024,"cybAmi5":0.258,"kcCS5P":85.6,"cybAmi5P":56.7,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1355.63,"elecM":1537.64,"elecNet":2.13,"elecWf":42.3,"elecAmt":1696.57,"commIdx":1462.45,"commM":1188.8,"commNet":12.58,"commWf":67.4,"commAmt":1018.47,"cybPe":48.77,"cybPb":6.53,"cybTr":3.48,"cybMv":94550,"ssePe":16.8},{"d":"2026-07-09","tot":29561.88,"fin":29341.49,"buy":2792.23,"net":-38.81,"ratio":9.57,"turn":9.52,"sse":4036.59,"cyb":4018.17,"kc":2185.83,"us2":4.16,"us10":4.54,"us30":5.05,"kcCS":0,"cybCS":2.65,"kcAmi":3.747,"cybAmi":0.622,"kcShare":7.69,"tech22Share":12.29,"bias20":-0.6529518992083982,"wf120":57.1,"kcCS5":1.224,"cybCS5":1.275,"kcAmi5":1.057,"cybAmi5":0.254,"kcCS5P":85.6,"cybAmi5P":54.4,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1462.23,"elecM":1538.34,"elecNet":-0.16,"elecWf":27.1,"elecAmt":2215.61,"commIdx":1544.17,"commM":1200.49,"commNet":11.06,"commWf":67.9,"commAmt":1369.26,"cybPe":50.82,"cybPb":6.79,"cybTr":3.8,"cybMv":98606,"ssePe":17.05},{"d":"2026-07-10","tot":29447.66,"fin":29227.87,"buy":3212.01,"net":-113.27,"ratio":9.46,"turn":10.99,"sse":3996.16,"cyb":3842.73,"kc":2064.98,"us2":4.21,"us10":4.56,"us30":5.06,"kcCS":2.974,"cybCS":3.488,"kcAmi":2.352,"cybAmi":0.511,"kcShare":6.92,"tech22Share":11.91,"bias20":-1.1549775461312306,"wf120":59.4,"kcCS5":1.819,"cybCS5":1.613,"kcAmi5":1.46,"cybAmi5":0.355,"kcCS5P":97.8,"cybAmi5P":90,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1372.13,"elecM":1519.79,"elecNet":-18.15,"elecWf":42.7,"elecAmt":2487.64,"commIdx":1483.7,"commM":1192.94,"commNet":-7.35,"commWf":74.6,"commAmt":1556.38,"cybPe":48.82,"cybPb":6.5,"cybTr":4.41,"cybMv":94390,"ssePe":16.9},{"d":"2026-07-13","tot":29101.86,"fin":28891.14,"buy":2327.42,"net":-494.23,"ratio":8.26,"turn":8.06,"sse":3913.79,"cyb":3723.52,"kc":1994.32,"us2":4.26,"us10":4.62,"us30":5.1,"kcCS":0,"cybCS":0,"kcAmi":1.593,"cybAmi":0.448,"kcShare":7.63,"tech22Share":10.58,"bias20":-2.3758554355980954,"wf120":33.5,"kcCS5":1.416,"cybCS5":1.613,"kcAmi5":1.659,"cybAmi5":0.398,"kcCS5P":88.9,"cybAmi5P":96.7,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1316.97,"elecM":1498.62,"elecNet":-20.86,"elecWf":41.6,"elecAmt":1870.64,"commIdx":1465.19,"commM":1177.65,"commNet":-15.42,"commWf":53.8,"commAmt":1110.15,"cybPe":47.23,"cybPb":6.29,"cybTr":3.58,"cybMv":91525,"ssePe":16.63},{"d":"2026-07-14","tot":28994.2,"fin":28780.98,"buy":2412.84,"net":-109.38,"ratio":8.92,"turn":8.38,"sse":3967.13,"cyb":3851.14,"kc":2009.73,"us2":4.18,"us10":4.58,"us30":5.08,"kcCS":0,"cybCS":4.015,"kcAmi":0.382,"cybAmi":0.525,"kcShare":7.47,"tech22Share":11.88,"bias20":-2.7394437223639767,"wf120":35.5,"kcCS5":1.059,"cybCS5":2.416,"kcAmi5":1.701,"cybAmi5":0.473,"kcCS5P":73.3,"cybAmi5P":100,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1348.33,"elecM":1518.1,"elecNet":19.33,"elecWf":46.6,"elecAmt":1859.55,"commIdx":1548.86,"commM":1176.21,"commNet":-1.95,"commWf":62.2,"commAmt":1353.59,"cybPe":48.72,"cybPb":6.49,"cybTr":3.36,"cybMv":94401,"ssePe":16.84},{"d":"2026-07-15","tot":28874.83,"fin":28663.33,"buy":2336.54,"net":-116.76,"ratio":9.08,"turn":8.15,"sse":3955.58,"cyb":3804.7,"kc":1924.27,"us2":4.13,"us10":4.55,"us30":5.08,"kcCS":5.489,"cybCS":0,"kcAmi":2.506,"cybAmi":0.203,"kcShare":6.59,"tech22Share":9.63,"bias20":-3.079127941305626,"wf120":36.2,"kcCS5":1.693,"cybCS5":2.031,"kcAmi5":2.116,"cybAmi5":0.462,"kcCS5P":96.7,"cybAmi5P":98.9,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1295.96,"elecM":1496.63,"elecNet":-21.24,"elecWf":44.2,"elecAmt":1477.73,"commIdx":1522.22,"commM":1176.1,"commNet":-0.1,"commWf":47.6,"commAmt":1000.98,"cybPe":48.2,"cybPb":6.42,"cybTr":3.3,"cybMv":93436,"ssePe":16.8},{"d":"2026-07-16","tot":28580.87,"fin":28376.23,"buy":2080.12,"net":-287.2,"ratio":8.65,"turn":7.33,"sse":3882.41,"cyb":3692.46,"kc":1846.88,"us2":4.16,"us10":4.57,"us30":5.09,"kcCS":0,"cybCS":0,"kcAmi":2.301,"cybAmi":0.511,"kcShare":7.27,"tech22Share":10.88,"bias20":-3.9129842570520323,"wf120":26.3,"kcCS5":1.693,"cybCS5":1.501,"kcAmi5":1.827,"cybAmi5":0.44,"kcCS5P":96.7,"cybAmi5P":97.8,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1246.7,"elecM":1458.67,"elecNet":-37.78,"elecWf":45.9,"elecAmt":1578.12,"commIdx":1473.3,"commM":1153.55,"commNet":-22.24,"commWf":61.8,"commAmt":1037.48,"cybPe":46.89,"cybPb":6.24,"cybTr":3.46,"cybMv":90809,"ssePe":16.53},{"d":"2026-07-17","tot":27769.77,"fin":27575.44,"buy":2063.4,"net":-799.28,"ratio":7.77,"turn":7.48,"sse":3764.15,"cyb":3428.63,"kc":1715.4,"us2":4.18,"us10":4.55,"us30":5.06,"kcCS":0,"cybCS":0,"kcAmi":3.718,"cybAmi":1.047,"kcShare":7.21,"tech22Share":11.87,"bias20":-6.343108035940858,"wf120":24.5,"kcCS5":1.098,"cybCS5":0.803,"kcAmi5":2.1,"cybAmi5":0.547,"kcCS5P":71.1,"cybAmi5P":100,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1162.64,"elecM":1393.67,"elecNet":-64.61,"elecWf":53.9,"elecAmt":1739.46,"commIdx":1341.63,"commM":1085.2,"commNet":-68.23,"commWf":55,"commAmt":1411.85,"cybPe":43.74,"cybPb":5.83,"cybTr":3.97,"cybMv":84584,"ssePe":16.09},{"d":"2026-07-20","tot":27175.55,"fin":26977.54,"buy":2147.69,"net":-596.53,"ratio":7.96,"turn":7.96,"sse":3796.28,"cyb":3443.1,"kc":1718.69,"us2":4.21,"us10":4.6,"us30":5.11,"kcCS":0,"cybCS":1.954,"kcAmi":0.104,"cybAmi":0.063,"kcShare":6.81,"tech22Share":10.83,"bias20":-7.916346837047317,"wf120":22,"kcCS5":1.098,"cybCS5":1.194,"kcAmi5":1.802,"cybAmi5":0.47,"kcCS5P":71.1,"cybAmi5P":97.8,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1157.22,"elecM":1349.49,"elecNet":-44.45,"elecWf":40.6,"elecAmt":1631,"commIdx":1365.82,"commM":1061.91,"commNet":-23.3,"commWf":48.2,"commAmt":1290.56,"cybPe":43.78,"cybPb":5.83,"cybTr":3.9,"cybMv":84852,"ssePe":16.32},{"d":"2026-07-21","tot":27182.67,"fin":26978.53,"buy":2675.87,"net":2.17,"ratio":9.04,"turn":9.92,"sse":3864.37,"cyb":3685.97,"kc":1903.16,"us2":4.26,"us10":4.63,"us30":5.13,"kcCS":2.233,"cybCS":2.148,"kcAmi":5.038,"cybAmi":0.951,"kcShare":7.2,"tech22Share":11.28,"bias20":-7.448975363655263,"wf120":37.2,"kcCS5":1.544,"cybCS5":0.82,"kcAmi5":2.733,"cybAmi5":0.555,"kcCS5P":93.3,"cybAmi5P":100,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1269.19,"elecM":1359.16,"elecNet":8.91,"elecWf":28.9,"elecAmt":1856.02,"commIdx":1468.96,"commM":1089.77,"commNet":27.18,"commWf":77.4,"commAmt":1481.48,"cybPe":46.66,"cybPb":6.22,"cybTr":4.3,"cybMv":90610,"ssePe":16.57},{"d":"2026-07-22","tot":27197.59,"fin":26985.97,"buy":2468.61,"net":8.03,"ratio":9.32,"turn":9.15,"sse":3867.03,"cyb":3566.73,"kc":1860.08,"us2":4.31,"us10":4.67,"us30":5.15,"kcCS":0,"cybCS":1.47,"kcAmi":1.173,"cybAmi":0.506,"kcShare":7.28,"tech22Share":11.6,"bias20":-6.930194814416401,"wf120":36.5,"kcCS5":0.447,"cybCS5":1.114,"kcAmi5":2.467,"cybAmi5":0.616,"kcCS5P":24.4,"cybAmi5P":100,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1249.42,"elecM":1358.13,"elecNet":-1.06,"elecWf":30.9,"elecAmt":1747.02,"commIdx":1402.35,"commM":1082.48,"commNet":-7.09,"commWf":67.1,"commAmt":1325.14,"cybPe":45.37,"cybPb":6.05,"cybTr":3.55,"cybMv":87943,"ssePe":16.59},{"d":"2026-07-23","tot":27102.95,"fin":26888.32,"buy":1908.5,"net":-97.17,"ratio":8.69,"turn":7.1,"sse":3876.78,"cyb":3575.52,"kc":1789.69,"us2":4.37,"us10":4.71,"us30":5.17,"kcCS":0,"cybCS":0.519,"kcAmi":2.719,"cybAmi":0.048,"kcShare":6.34,"tech22Share":9.58,"bias20":-6.739173024444433,"wf120":19.1,"kcCS5":0.447,"cybCS5":1.218,"kcAmi5":2.55,"cybAmi5":0.523,"kcCS5P":25.6,"cybAmi5P":96.7,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1227.64,"elecM":1342.5,"elecNet":-15.35,"elecWf":19.3,"elecAmt":1222.12,"commIdx":1397.01,"commM":1075.62,"commNet":-6.79,"commWf":41.3,"commAmt":882.89,"cybPe":45.5,"cybPb":6.06,"cybTr":2.92,"cybMv":88253,"ssePe":16.62},{"d":"2026-07-24","tot":26879.19,"fin":26665.73,"buy":1635.89,"net":-222.2,"ratio":8.47,"turn":6.13,"sse":3814.2,"cyb":3480.87,"kc":1787.2,"us2":4.33,"us10":4.69,"us30":5.16,"kcCS":0.88,"cybCS":0,"kcAmi":0.116,"cybAmi":0.592,"kcShare":6.24,"tech22Share":9.13,"bias20":-6.990637588530879,"wf120":15.3,"kcCS5":0.623,"cybCS5":1.218,"kcAmi5":1.83,"cybAmi5":0.432,"kcCS5P":42.2,"cybAmi5P":91.1,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1216.78,"elecM":1335.53,"elecNet":-7.3,"elecWf":20.9,"elecAmt":1101.17,"commIdx":1366.59,"commM":1037.14,"commNet":-38.63,"commWf":34.2,"commAmt":663.04,"cybPe":44.42,"cybPb":5.92,"cybTr":2.72,"cybMv":86157,"ssePe":16.36},{"d":"2026-07-27","tot":26985.51,"fin":26766.48,"buy":1844.98,"net":101.13,"ratio":8.89,"turn":6.89,"sse":3858.25,"cyb":3590.79,"kc":1807.95,"us2":4.31,"us10":4.65,"us30":5.12,"kcCS":2.258,"cybCS":1.447,"kcAmi":0.943,"cybAmi":0.657,"kcShare":5.93,"tech22Share":8.79,"bias20":-6.127223159550477,"wf120":19.5,"kcCS5":1.074,"cybCS5":1.117,"kcAmi5":1.998,"cybAmi5":0.551,"kcCS5P":67.8,"cybAmi5P":97.8,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1230.37,"elecM":1324.25,"elecNet":-11.32,"elecWf":14.6,"elecAmt":1127.2,"commIdx":1395.56,"commM":1027.01,"commNet":-10.19,"commWf":37.4,"commAmt":697.21,"cybPe":44.63,"cybPb":6.04,"cybTr":2.77,"cybMv":88845,"ssePe":16.51},{"d":"2026-07-28","tot":26690.91,"fin":26468.71,"buy":1695.26,"net":-297.08,"ratio":8.4,"turn":6.4,"sse":3813.31,"cyb":3327.03,"kc":1693.48,"us2":4.26,"us10":4.61,"us30":5.09,"kcCS":1.626,"cybCS":0,"kcAmi":4.723,"cybAmi":1.412,"kcShare":6.64,"tech22Share":11.58,"bias20":-6.581262194619053,"wf120":15.1,"kcCS5":0.953,"cybCS5":0.687,"kcAmi5":1.935,"cybAmi5":0.643,"kcCS5P":57.8,"cybAmi5P":100,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1149.36,"elecM":1283.29,"elecNet":-40.82,"elecWf":22.9,"elecAmt":1168.85,"commIdx":1247.58,"commM":959.89,"commNet":-66.83,"commWf":40.8,"commAmt":1168.54,"cybPe":41.6949,"cybPb":5.654,"cybTr":2.6617,"cybMv":82702,"ssePe":16.4005},{"d":"2026-07-29","tot":26434.47,"fin":26212.79,"buy":1907.71,"net":-255.69,"ratio":8.3,"turn":7.28,"sse":3828.47,"cyb":3378.7,"kc":1678.74,"us2":4.22,"us10":4.67,"us30":5.2,"kcCS":0,"cybCS":0,"kcAmi":0.592,"cybAmi":0.274,"kcShare":6.4,"tech22Share":10.41,"bias20":-6.8478870732016635,"wf120":11,"kcCS5":0.953,"cybCS5":0.393,"kcAmi5":1.819,"cybAmi5":0.597,"kcCS5P":57.8,"cybAmi5P":97.8,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":true,"v2":1,"elecIdx":1133.8,"elecM":1256.67,"elecNet":-26.64,"elecWf":25.1,"elecAmt":1389.63,"commIdx":1272.7,"commM":938.26,"commNet":-21.57,"commWf":36.3,"commAmt":1004.01,"cybPe":42.2097,"cybPb":5.7238,"cybTr":3.4001,"cybMv":83772,"ssePe":16.4493},{"d":"2026-07-30","tot":26064.97,"fin":25844.8,"buy":1934.82,"net":-368.68,"ratio":8.26,"turn":7.49,"sse":3804.69,"cyb":3244.62,"kc":1588.41,"us2":4.23,"us10":4.68,"us30":5.21,"kcCS":0.15,"cybCS":0.045,"kcAmi":3.544,"cybAmi":0.663,"kcShare":6.48,"tech22Share":11.9,"bias20":-7.47110208079147,"wf120":7.8,"kcCS5":0.983,"cybCS5":0.298,"kcAmi5":1.984,"cybAmi5":0.72,"kcCS5P":60,"cybAmi5P":100,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1067.44,"elecM":1228.81,"elecNet":-27.48,"elecWf":37.4,"elecAmt":1498.35,"commIdx":1191.23,"commM":863.76,"commNet":-74.44,"commWf":43.1,"commAmt":1288.2,"cybPe":40.9803,"cybPb":5.4133,"cybTr":3.6116,"cybMv":80712,"ssePe":16.3819},{"d":"2026-07-31","tot":26113.04,"fin":25890.82,"buy":2440.95,"net":46.42,"ratio":9.59,"turn":9.43,"sse":3832.26,"cyb":3343.96,"kc":1635.96,"us2":4.28,"us10":4.75,"us30":5.27,"kcCS":0,"cybCS":0,"kcAmi":1.837,"cybAmi":0.456,"kcShare":6.4,"tech22Share":10.64,"bias20":-6.6508929450608045,"wf120":32.3,"kcCS5":0.807,"cybCS5":0.298,"kcAmi5":2.328,"cybAmi5":0.692,"kcCS5P":47.8,"cybAmi5P":98.9,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1099.09,"elecM":1248.15,"elecNet":19.25,"elecWf":46.7,"elecAmt":1483.31,"commIdx":1227.25,"commM":859.39,"commNet":-4.36,"commWf":42.2,"commAmt":1224.26,"cybPe":42.1644,"cybPb":5.5697,"cybTr":4.2454,"cybMv":83142,"ssePe":16.4554},{"d":"2026-08-03","tot":26025.29,"fin":25803.46,"buy":1660.98,"net":-87.47,"ratio":8.31,"turn":6.44,"sse":3809.66,"cyb":3302.55,"kc":1552.89,"us2":4.25,"us10":4.7,"us30":5.23,"kcCS":0,"cybCS":0,"kcAmi":4.078,"cybAmi":0.255,"kcShare":6.23,"tech22Share":9.11,"bias20":-6.31135986312864,"wf120":5.8,"kcCS5":0.355,"cybCS5":0.009,"kcAmi5":2.955,"cybAmi5":0.612,"kcCS5P":16.7,"cybAmi5P":95.6,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":true,"v2":1,"elecIdx":1044.4,"elecM":1227.42,"elecNet":-20.31,"elecWf":43,"elecAmt":1094.42,"commIdx":1236.38,"commM":847.33,"commNet":-12.25,"commWf":21.5,"commAmt":726.97,"cybPe":41.5481,"cybPb":5.4888,"cybTr":3.2303,"cybMv":82112,"ssePe":16.3363},{"d":"2026-08-04","tot":26152.24,"fin":25923.04,"buy":2109.85,"net":119.03,"ratio":9.53,"turn":8.14,"sse":3822.28,"cyb":3488.97,"kc":1616.36,"us2":4.2,"us10":4.63,"us30":5.18,"kcCS":3.466,"cybCS":0,"kcAmi":3.231,"cybAmi":0.938,"kcShare":5.71,"tech22Share":10.87,"bias20":-5.233828002389496,"wf120":26,"kcCS5":0.723,"cybCS5":0.009,"kcAmi5":2.656,"cybAmi5":0.517,"kcCS5P":45.6,"cybAmi5P":88.9,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1100.74,"elecM":1238.51,"elecNet":10.73,"elecWf":33.3,"elecAmt":1206.84,"commIdx":1340.63,"commM":867.38,"commNet":19.44,"commWf":46.6,"commAmt":1198.69,"cybPe":43.6603,"cybPb":5.7678,"cybTr":3.645,"cybMv":86441,"ssePe":16.3355},{"d":"2026-08-05","tot":26284.69,"fin":26045.27,"buy":2604.65,"net":122.2,"ratio":9.77,"turn":10,"sse":3878.43,"cyb":3535.14,"kc":1693.67,"us2":4.18,"us10":4.63,"us30":5.17,"kcCS":0,"cybCS":2.044,"kcAmi":3.1,"cybAmi":0.184,"kcShare":5.79,"tech22Share":11.96,"bias20":-4.178909655048379,"wf120":40.6,"kcCS5":0.723,"cybCS5":0.418,"kcAmi5":3.158,"cybAmi5":0.499,"kcCS5P":45.6,"cybAmi5P":87.8,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1178.4,"elecM":1276.1,"elecNet":37.11,"elecWf":35.6,"elecAmt":1624.07,"commIdx":1295.36,"commM":851.88,"commNet":-15.85,"commWf":39,"commAmt":1563.78,"cybPe":44.5133,"cybPb":5.8805,"cybTr":4.1179,"cybMv":87905,"ssePe":16.5286},{"d":"2026-08-06","tot":26398.61,"fin":26155.57,"buy":2368.39,"net":110.58,"ratio":9.35,"turn":9.06,"sse":3900.35,"cyb":3515.56,"kc":1701.29,"us2":4.25,"us10":4.69,"us30":5.22,"kcCS":1.923,"cybCS":2.506,"kcAmi":0.364,"cybAmi":0.084,"kcShare":4.89,"tech22Share":9.48,"bias20":-3.2055091725217255,"wf120":31,"kcCS5":1.078,"cybCS5":0.91,"kcAmi5":2.522,"cybAmi5":0.383,"kcCS5P":67.8,"cybAmi5P":75.6,"amiFalling":true,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1197.28,"elecM":1287.24,"elecNet":10.98,"elecWf":27.1,"elecAmt":1350.31,"commIdx":1306.21,"commM":857.06,"commNet":5.22,"commWf":29.4,"commAmt":1050.82,"cybPe":44.3101,"cybPb":5.8533,"cybTr":3.5745,"cybMv":87410,"ssePe":16.6152},{"d":"2026-08-07","tot":26475.43,"fin":26225.33,"buy":2557.77,"net":67.79,"ratio":9.58,"turn":9.75,"sse":3940.04,"cyb":3563.12,"kc":1744.02,"us2":4.19,"us10":4.65,"us30":5.19,"kcCS":0.186,"cybCS":0,"kcAmi":1.843,"cybAmi":0.185,"kcShare":5.1,"tech22Share":10.28,"bias20":-2.3919644987551947,"wf120":41.1,"kcCS5":1.115,"cybCS5":0.91,"kcAmi5":2.523,"cybAmi5":0.329,"kcCS5P":70,"cybAmi5P":61.1,"amiFalling":false,"v1Top":false,"v1Bot":false,"v2Top":false,"v2Pure":false,"v2Bot":false,"v2":0,"elecIdx":1223.77,"elecM":1290.61,"elecNet":3.12,"elecWf":27.1,"elecAmt":1428.38,"commIdx":1294.56,"commM":839.71,"commNet":-17.63,"commWf":36.4,"commAmt":1317.04,"cybPe":45.0184,"cybPb":5.9365,"cybTr":4.0073,"cybMv":88688,"ssePe":16.7732}],"stockList":[{"grp":"申万电子","code":"688256.SH","name":"寒武纪","l2":"半导体","q2Pct":131.97,"junPct":21.8,"julPct":-30.68,"pkD":"2026-06-30","pkClose":1595.55,"m529":243.67,"m630":258.24,"m731":176.47,"mJunNet":14.56,"mJulNet":-81.77,"f1_630":2.58,"mv630":10025},{"grp":"申万电子","code":"688981.SH","name":"中芯国际","l2":"半导体","q2Pct":73.04,"junPct":13.52,"julPct":-21.93,"pkD":"2026-07-09","pkClose":173,"m529":138.1,"m630":144.86,"m731":110.3,"mJunNet":6.75,"mJulNet":-34.56,"f1_630":4.56,"mv630":3176},{"grp":"申万电子","code":"688041.SH","name":"海光信息","l2":"半导体","q2Pct":73.3,"junPct":26.05,"julPct":-25.2,"pkD":"2026-06-30","pkClose":370.3,"m529":115.79,"m630":102.6,"m731":86.96,"mJunNet":-13.2,"mJulNet":-15.63,"f1_630":1.19,"mv630":8607},{"grp":"申万电子","code":"002371.SZ","name":"北方华创","l2":"半导体","q2Pct":107.42,"junPct":40.44,"julPct":-22.26,"pkD":"2026-07-01","pkClose":935.36,"m529":29.92,"m630":32.03,"m731":33.38,"mJunNet":2.12,"mJulNet":1.34,"f1_630":0.5,"mv630":6414},{"grp":"申万电子","code":"688012.SH","name":"中微公司","l2":"半导体","q2Pct":138.03,"junPct":57.38,"julPct":-26.57,"pkD":"2026-07-09","pkClose":471.59,"m529":54.06,"m630":48.84,"m731":48.06,"mJunNet":-5.22,"mJulNet":-0.78,"f1_630":1.11,"mv630":4390},{"grp":"申万电子","code":"603986.SH","name":"兆易创新","l2":"半导体","q2Pct":227.65,"junPct":74.51,"julPct":-53.55,"pkD":"2026-06-29","pkClose":840,"m529":183.14,"m630":237.17,"m731":183.26,"mJunNet":54.03,"mJulNet":-53.91,"f1_630":4.35,"mv630":5448},{"grp":"申万电子","code":"688008.SH","name":"澜起科技","l2":"半导体","q2Pct":143.52,"junPct":22.49,"julPct":-33.76,"pkD":"2026-07-01","pkClose":315.89,"m529":172.9,"m630":189.77,"m731":151.94,"mJunNet":16.87,"mJulNet":-37.82,"f1_630":5.34,"mv630":3553},{"grp":"申万电子","code":"603501.SH","name":"豪威集团","l2":"半导体","q2Pct":5.32,"junPct":-0.06,"julPct":-6.48,"pkD":"2026-07-15","pkClose":111.12,"m529":57.55,"m630":56.57,"m731":45.09,"mJunNet":-0.98,"mJulNet":-11.49,"f1_630":4.93,"mv630":1148},{"grp":"申万电子","code":"601138.SH","name":"工业富联","l2":"消费电子","q2Pct":38.27,"junPct":-1.7,"julPct":-21.41,"pkD":"2026-06-03","pkClose":81.05,"m529":114.75,"m630":100.3,"m731":78.32,"mJunNet":-14.45,"mJulNet":-21.98,"f1_630":0.7,"mv630":14318},{"grp":"申万电子","code":"002475.SZ","name":"立讯精密","l2":"消费电子","q2Pct":44.26,"junPct":-3.94,"julPct":-18.15,"pkD":"2026-06-24","pkClose":75.05,"m529":69.33,"m630":77.19,"m731":61.36,"mJunNet":7.87,"mJulNet":-15.83,"f1_630":1.5,"mv630":5140},{"grp":"申万电子","code":"300476.SZ","name":"胜宏科技","l2":"元件","q2Pct":32.23,"junPct":-5.99,"julPct":-45.04,"pkD":"2026-05-26","pkClose":392.95,"m529":236.15,"m630":232.85,"m731":154.99,"mJunNet":-3.3,"mJulNet":-77.86,"f1_630":7.77,"mv630":2997},{"grp":"申万电子","code":"000725.SZ","name":"京东方A","l2":"光学光电子","q2Pct":122.86,"junPct":71.4,"julPct":-36.52,"pkD":"2026-07-02","pkClose":9.1,"m529":112.45,"m630":155.43,"m731":118.02,"mJunNet":42.97,"mJulNet":-37.41,"f1_630":5.06,"mv630":3070},{"grp":"申万通信","code":"300308.SZ","name":"中际旭创","l2":"通信设备","q2Pct":109.64,"junPct":9.37,"julPct":-28.98,"pkD":"2026-06-22","pkClose":1382.33,"m529":355.04,"m630":437.98,"m731":321.48,"mJunNet":82.94,"mJulNet":-116.5,"f1_630":3.11,"mv630":14096},{"grp":"申万通信","code":"300502.SZ","name":"新易盛","l2":"通信设备","q2Pct":86.89,"junPct":20.45,"julPct":-34.76,"pkD":"2026-06-25","pkClose":610.49,"m529":209.57,"m630":280.57,"m731":206.38,"mJunNet":71.01,"mJulNet":-74.19,"f1_630":3.69,"mv630":7613},{"grp":"申万通信","code":"300394.SZ","name":"天孚通信","l2":"通信设备","q2Pct":27.14,"junPct":-6.75,"julPct":-43.5,"pkD":"2026-06-03","pkClose":497.38,"m529":99.41,"m630":112.33,"m731":67.77,"mJunNet":12.92,"mJulNet":-44.56,"f1_630":3.41,"mv630":3294},{"grp":"申万通信","code":"002281.SZ","name":"光迅科技","l2":"通信设备","q2Pct":184.26,"junPct":25.98,"julPct":-37.09,"pkD":"2026-06-22","pkClose":276.08,"m529":63.22,"m630":68.29,"m731":37.11,"mJunNet":5.08,"mJulNet":-31.18,"f1_630":3.41,"mv630":2005},{"grp":"申万通信","code":"000063.SZ","name":"中兴通讯","l2":"通信设备","q2Pct":12.81,"junPct":-1.44,"julPct":-5.44,"pkD":"2026-07-10","pkClose":40.53,"m529":98.47,"m630":102.25,"m731":98.11,"mJunNet":3.79,"mJulNet":-4.14,"f1_630":7.02,"mv630":1458},{"grp":"申万通信","code":"600522.SH","name":"中天科技","l2":"通信设备","q2Pct":97.85,"junPct":43.83,"julPct":-52.71,"pkD":"2026-06-25","pkClose":68.1,"m529":56.58,"m630":78.36,"m731":52.44,"mJunNet":21.78,"mJulNet":-25.92,"f1_630":3.78,"mv630":2071},{"grp":"申万通信","code":"600498.SH","name":"烽火通信","l2":"通信设备","q2Pct":49.72,"junPct":41.84,"julPct":-54.96,"pkD":"2026-06-25","pkClose":84.69,"m529":24.84,"m630":34.1,"m731":21.53,"mJunNet":9.26,"mJulNet":-12.58,"f1_630":3.64,"mv630":936},{"grp":"申万通信","code":"600941.SH","name":"中国移动","l2":"通信服务","q2Pct":-5.33,"junPct":-11.14,"julPct":13.1,"pkD":"2026-05-19","pkClose":101,"m529":19.32,"m630":19.13,"m731":17.02,"mJunNet":-0.19,"mJulNet":-2.11,"f1_630":2.46,"mv630":778},{"grp":"申万通信","code":"600050.SH","name":"中国联通","l2":"通信服务","q2Pct":-9.21,"junPct":-6.92,"julPct":11.5,"pkD":"2026-05-19","pkClose":4.95,"m529":31.96,"m630":30.43,"m731":27.76,"mJunNet":-1.53,"mJulNet":-2.67,"f1_630":2.45,"mv630":1240},{"grp":"申万通信","code":"601728.SH","name":"中国电信","l2":"通信服务","q2Pct":-7.6,"junPct":-12.95,"julPct":21.39,"pkD":"2026-05-19","pkClose":7.12,"m529":12.68,"m630":13.06,"m731":9.79,"mJunNet":0.38,"mJulNet":-3.26,"f1_630":0.32,"mv630":4029}],"summaryKpis":[["创业板指 6月冲顶 / 7月回撤","4372 → 3245","6月 +7.55% (PE 55.1x) · 7月 -23%"],["科创50 6月加速 / 7月暴跌","1751 → 2208 → 1588","6月 <span class=\"up\">+26.07%</span> · 7月 <span class=\"dn\">-25.9%</span>"],["两融突破3万亿 → 7月净还","3.03 万亿 → -4,225亿","06-25 峰值 30330亿 · 07-17 单日 -799.28亿"],["10Y 美债关键波动区间","4.40% (06-25) → 4.75% (07-31)","05-19 峰 4.67% · 06-08 4.56% · 06-17 沃什转鹰"],["微观紧度 & 深度极值","CS 96分 / Amihud 100分","06-25 科创CS5 96分位 · 07-28 创指Amihud 1.41"],["22龙头 6月/7月极值跨度","兆易 +74.5% vs 三大运营商 +21.4%","6月电子12+通信10占全A 10.26% · 7月切回红利"]],"milestones":[{"d":"2026-05-19","tag":"海外宏观","cls":"badge-amber","title":"10Y美债首破4.67%","summary":"市场定价美国通胀韧性（债券义警回归），10Y美债摸高4.67%、30Y破5.18%，成长股首次承压测试。"},{"d":"2026-05-25","tag":"-2级高点","cls":"badge-red","title":"5月科创短顶+单日电子净买峰","summary":"三星已破万亿次日(5/26美光将涨超19%破万亿)，科创摸高1,896点、电子12股单日净买+73.48亿，CS5达87分触发v2-Top。"},{"d":"2026-06-08","tag":"通胀扰动","cls":"badge-amber","title":"10Y美债复探4.56%砸出黄金坑","summary":"6/10美5月CPI冲4.2%前夕美债飙至4.56%，科创回踩1,596.57低点；之后十余日地缘缓和与AI政策推动强反攻。"},{"d":"2026-06-17","tag":"联储转鹰","cls":"badge-red","title":"沃什首场FOMC转鹰+MCCI破2.95万亿","summary":"点阵图9位官员预测年内加息一次、删宽松前瞻指引（2Y飙至4.20%）；国内两融破29,500亿率先发出v1 S4顶警报。"},{"d":"2026-06-22","tag":"情绪交锋","cls":"badge-red","title":"中金发文日·中际见顶1,382元·创指万亿","summary":"中金《如何应对高拥挤资产》发布当日，中际旭创见到全年最高1,382.33元，创指成交破10,206亿，v2-Top触发-2级警报。"},{"d":"2026-06-23","tag":"历史里程碑","cls":"badge-blue","title":"两融历史首破3万亿(30,009亿)","summary":"证券时报/每经报道全A首破3万亿（占流通市值2.83%、担保比296.44%），但电子通信吸金占比早已极度过热。"},{"d":"2026-06-25","tag":"全球大共振","cls":"badge-red","title":"创指4,372 · 两融30,330亿 · 美光1,255美元同日顶","summary":"10Y美债暂回4.40%最后喘息日，创指PE_TTM达55.15x、科创CS5飙至96分位，与美光季报后峰值精确同日见顶！"},{"d":"2026-06-30","tag":"半年考终极峰","cls":"badge-red","title":"科创50半年考飙至2,207.86点峰值","summary":"“一两千四一千”同框巅峰，科创成交占全A达6.68%，电子12股两融同日见顶1,635.83亿；次日7/1触发-2级尾盘警报。"},{"d":"2026-07-02","tag":"趋势破位","cls":"badge-slate","title":"半年考结束即杀跌，科创单日-7.70%","summary":"增量冲刺买盘撤离，科创单日暴跌-7.70%（Amihud跳至3.58/84分位），创指单日-5.71%确认右尾反转开启。"},{"d":"2026-07-17","tag":"杠杆雪崩","cls":"badge-red","title":"全A单日净偿还-799.28亿创年内极值","summary":"电子12单日净还-64.61亿、通信10净还-68.23亿，创/科同日跌超-7%，创指Amihud冲96分位（1.05）处于踩踏中继。"},{"d":"2026-07-28","tag":"流动性枯竭","cls":"badge-amber","title":"创指Amihud飙至1.41(全年100分位)","summary":"月底谷歌/亚马逊FCF转负引爆ROI担忧+费半跌向熊市；创指成交腰斩至5,201亿却再跌-7.35%，主动卖盘砸穿流动性极值。"},{"d":"2026-07-30","tag":"+1级底部","cls":"badge-green","title":"中际港股上市(-40.5亿净还) · 创/科见7月大底","summary":"前一日07-29 Amihud回落已触发v2衰竭抄底(+1级)，07-30中际H股挂牌兑现后创指(3,244.6)与科创(1,588.4)双双见底。"}]};
+const ROWS = RAW.winRows;
+const STOCKS = RAW.stockList;
+const MILESTONES = RAW.milestones;
+
+const state = { mode: 'norm', range: 'all', sortKey: 'junPct', sortDir: -1, series: { kc: true, cyb: true, tot: true, elecIdx: true, commIdx: true, sse: false, us10: true } };
+const META = {
+  kc: { name: '科创50', color: '#7c3aed', w: 2.5 },
+  cyb: { name: '创业板指', color: '#d97706', w: 2.3 },
+  tot: { name: '全A两融(亿)', color: '#2563eb', w: 2.2 },
+  elecIdx: { name: '申万电子12股', color: '#0891b2', w: 1.7 },
+  commIdx: { name: '申万通信10股', color: '#db2777', w: 1.7 },
+  sse: { name: '上证指数', color: '#0f172a', w: 1.6 },
+  us10: { name: '10Y美债%', color: '#dc2626', w: 1.7, dash: '4,2' }
+};
+const EV_MAP = {};
+MILESTONES.forEach(m => { EV_MAP[m.d] = m; });
+
+const tt = document.getElementById('tooltip');
+const fmt = (v, k = 2) => v == null ? '-' : Number(v).toLocaleString(undefined, { minimumFractionDigits: k, maximumFractionDigits: k });
+const sg = (v, k = 2) => v == null ? '-' : (v >= 0 ? '+' : '') + fmt(v, k);
+const cls = v => v == null ? '' : (v >= 0 ? 'up' : 'dn');
+function showTT(e, h) { tt.innerHTML = h; tt.style.display = 'block'; const w = tt.offsetWidth, hh = tt.offsetHeight; let x = e.clientX + 16, y = e.clientY + 14; if (x + w > innerWidth - 12) x = e.clientX - w - 16; if (y + hh > innerHeight - 12) y = e.clientY - hh - 16; tt.style.left = x + 'px'; tt.style.top = y + 'px'; }
+function hideTT() { tt.style.display = 'none'; }
+function svgEl(tag, attrs = {}, text = '') { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); if (text !== '') el.textContent = text; return el; }
+
+function renderKpis() {
+  const S = RAW.summaryKpis;
+  document.getElementById('kpiGrid').innerHTML = S.map(([l, v, d]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="det">${d}</div></div>`).join('');
+}
+
+function getFiltered() {
+  if (state.range === 'jun') return ROWS.filter(r => r.d >= '2026-05-29' && r.d <= '2026-06-30');
+  if (state.range === 'jul') return ROWS.filter(r => r.d >= '2026-06-25' && r.d <= '2026-08-03');
+  return ROWS;
+}
+
+function renderMain() {
+  const svg = document.getElementById('mainChart'); svg.innerHTML = '';
+  const rows = getFiltered(), W = 1200, H = 375, pad = { l: 64, r: 64, t: 28, b: 34 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, n = rows.length;
+  const xAt = i => pad.l + i / Math.max(1, n - 1) * pw;
+  const base = {}; for (const k in META) { const f = rows.find(r => r[k] != null); base[k] = f ? f[k] : 1; }
+  rows.forEach((r, i) => {
+    const x0 = xAt(Math.max(0, i - .5)), x1 = xAt(Math.min(n - 1, i + .5));
+    const fill = r.v2 === -2 ? 'rgba(220,38,38,0.16)' : r.v2 === 1 ? 'rgba(5,150,105,0.16)' : '';
+    if (fill) svg.appendChild(svgEl('rect', { x: x0, y: pad.t, width: Math.max(3, x1 - x0), height: ph, fill }));
+    if (r.d === '2026-06-17') svg.appendChild(svgEl('line', { x1: xAt(i), x2: xAt(i), y1: pad.t, y2: pad.t + ph, stroke: '#b91c1c', 'stroke-width': 1.3, 'stroke-dasharray': '4,3' }));
+  });
+  const active = Object.keys(state.series).filter(k => state.series[k]);
+  let yl0, yl1, yr0, yr1;
+  if (state.mode === 'norm') {
+    let mn = Infinity, mx = -Infinity;
+    rows.forEach(r => active.forEach(k => { if (r[k] != null) { const v = r[k] / base[k] * 100; mn = Math.min(mn, v); mx = Math.max(mx, v); } }));
+    const sp = Math.max(10, mx - mn); yl0 = mn - sp * .08; yl1 = mx + sp * .08;
+  } else {
+    const tv = rows.map(r => r.tot), t0 = Math.min(...tv), t1 = Math.max(...tv); yl0 = t0 - (t1 - t0) * .1; yl1 = t1 + (t1 - t0) * .1;
+    const iv = rows.flatMap(r => [r.kc, r.cyb]); const i0 = Math.min(...iv), i1 = Math.max(...iv); yr0 = i0 - (i1 - i0) * .1; yr1 = i1 + (i1 - i0) * .1;
+  }
+  const yL = v => pad.t + ph - (v - yl0) / (yl1 - yl0) * ph, yR = v => pad.t + ph - (v - yr0) / (yr1 - yr0) * ph;
+  for (let t = 0; t <= 6; t++) {
+    const v = yl0 + (yl1 - yl0) * t / 6, y = yL(v);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: '#e2e8f0', 'stroke-dasharray': t ? '3,3' : '' }));
+    svg.appendChild(svgEl('text', { x: pad.l - 8, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11 }, state.mode === 'norm' ? v.toFixed(0) : Math.round(v).toLocaleString()));
+    if (state.mode === 'raw') svg.appendChild(svgEl('text', { x: W - pad.r + 8, y: y + 4, fill: '#7c3aed', 'font-size': 11 }, Math.round(yr0 + (yr1 - yr0) * t / 6)));
+  }
+  if (state.mode === 'norm' && yl0 < 100 && yl1 > 100) svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: yL(100), y2: yL(100), stroke: '#94a3b8', 'stroke-dasharray': '5,4' }));
+  let lx = -100;
+  rows.forEach((r, i) => { const x = xAt(i); if ((i === 0 || i === n - 1 || EV_MAP[r.d]) && x - lx > 44) { svg.appendChild(svgEl('text', { x, y: pad.t + ph + 18, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, r.d.slice(5))); lx = x; } });
+
+  const draw = state.mode === 'raw' ? ['tot', 'cyb', 'kc'] : ['sse', 'us10', 'commIdx', 'elecIdx', 'tot', 'cyb', 'kc'];
+  for (const k of draw) {
+    if (!state.series[k]) continue;
+    let p = ''; rows.forEach((r, i) => { if (r[k] == null) return; const y = state.mode === 'norm' ? yL(r[k] / base[k] * 100) : (k === 'tot' ? yL(r[k]) : yR(r[k])); p += (p ? 'L' : 'M') + xAt(i).toFixed(1) + ',' + y.toFixed(1); });
+    if (p) svg.appendChild(svgEl('path', { d: p, fill: 'none', stroke: META[k].color, 'stroke-width': META[k].w, 'stroke-dasharray': META[k].dash || '', 'stroke-linejoin': 'round' }));
+  }
+  rows.forEach((r, i) => { if (EV_MAP[r.d]) svg.appendChild(svgEl('circle', { cx: xAt(i), cy: pad.t + 6, r: 4, fill: EV_MAP[r.d].cls === 'badge-red' ? '#dc2626' : EV_MAP[r.d].cls === 'badge-green' ? '#059669' : '#f59e0b', stroke: '#fff', 'stroke-width': 1.2 })); });
+
+  const ch = svgEl('line', { y1: pad.t, y2: pad.t + ph, stroke: '#334155', 'stroke-dasharray': '3,3', visibility: 'hidden' }); svg.appendChild(ch);
+  const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+  hit.addEventListener('mousemove', e => {
+    const rc = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - rc.left) / rc.width * W - pad.l) / pw * (n - 1)))); const r = rows[i]; const x = xAt(i);
+    ch.setAttribute('x1', x); ch.setAttribute('x2', x); ch.setAttribute('visibility', 'visible');
+    let h = `<div class="tt-date"><span>${r.d}</span><span>WF120: ${r.wf120}</span></div>`;
+    h += `<div class="tt-row"><span style="color:#c4b5fd">科创50 / 创指</span><strong>${fmt(r.kc,1)} / ${fmt(r.cyb,1)}</strong></div>`;
+    h += `<div class="tt-row"><span style="color:#93c5fd">全A两融 / 单日净流</span><span>${fmt(r.tot,0)}亿 (${sg(r.net,1)})</span></div>`;
+    h += `<div class="tt-row"><span style="color:#67e8f9">电子12净流 / 通信10净流</span><span>${sg(r.elecNet,1)} / ${sg(r.commNet,1)} 亿</span></div>`;
+    h += `<div class="tt-row"><span style="color:#fca5a5">10Y / 2Y 美债</span><span>${fmt(r.us10)}% / ${fmt(r.us2)}%</span></div>`;
+    h += `<div class="tt-row"><span>科创CS5P / 创指Ami5P</span><span>${Math.round(r.kcCS5P)}分 / ${Math.round(r.cybAmi5P)}分(${fmt(r.cybAmi)})</span></div>`;
+    if (EV_MAP[r.d]) h += `<div class="tt-evt">${EV_MAP[r.d].title}：${EV_MAP[r.d].summary}</div>`;
+    showTT(e, h); showDay(r.d, false);
+  });
+  hit.addEventListener('mouseleave', () => { ch.setAttribute('visibility', 'hidden'); hideTT(); }); svg.appendChild(hit);
+  renderSub(rows);
+}
+
+function renderSub(rows) {
+  const svg = document.getElementById('subChart'); svg.innerHTML = '';
+  const W = 1200, H = 165, pad = { l: 64, r: 64, t: 22, b: 22 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, n = rows.length;
+  const xAt = i => pad.l + i / Math.max(1, n - 1) * pw, yAt = v => pad.t + ph - v / 100 * ph;
+  svg.appendChild(svgEl('rect', { x: pad.l, y: yAt(100), width: pw, height: yAt(88) - yAt(100), fill: 'rgba(220,38,38,0.08)' }));
+  for (const [v, c] of [[88, '#dc2626'], [75, '#7c3aed'], [18, '#059669']]) {
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: yAt(v), y2: yAt(v), stroke: c, 'stroke-dasharray': '4,3', 'stroke-opacity': 0.7 }));
+    svg.appendChild(svgEl('text', { x: pad.l - 8, y: yAt(v) + 4, 'text-anchor': 'end', fill: c, 'font-size': 10.5, 'font-weight': 600 }, v));
+  }
+  svg.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#0f172a', 'font-size': 11, 'font-weight': 700 }, '— 杠杆 WF120 (黑)   --- 科创 CS5紧度分位 (紫)   — 创指 Amihud5非流动性分位 (青)   --- 电子通信22股成交占比×8 (橙点线)'));
+  const draw = (fn, col, w, dash = '') => { let p = ''; rows.forEach((r, i) => { const v = fn(r); if (v != null) p += (p ? 'L' : 'M') + xAt(i).toFixed(1) + ',' + yAt(Math.min(100, Math.max(0, v))).toFixed(1); }); if (p) svg.appendChild(svgEl('path', { d: p, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-dasharray': dash })); };
+  draw(r => r.tech22Share * 8, '#d97706', 1.4, '2,2');
+  draw(r => r.cybAmi5P, '#0891b2', 1.8);
+  draw(r => r.kcCS5P, '#7c3aed', 1.8, '3,2');
+  draw(r => r.wf120, '#0f172a', 2.2);
+}
+
+function showDay(d, sync = true) {
+  const r = ROWS.find(x => x.d === d); if (!r) return;
+  if (sync) document.querySelectorAll('#dayBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.d === d));
+  const ev = EV_MAP[d];
+  const st = r.v2 === -2 ? '▼ -2级 微观裂解逃顶' : r.v2 === -1 ? '⚠ -1级 好拥挤控杠' : r.v2 === 1 ? '▲ +1级 衰竭抄底' : '常态过渡';
+  document.getElementById('daySpotlight').innerHTML = `
+    <div><div class="dc-lbl">日期与信号 (${st})</div><div class="dc-val">${r.d} · ${ev ? ev.title : '日常博弈'}</div></div>
+    <div><div class="dc-lbl">科创50 / 创业板 (PE_TTM)</div><div class="dc-val">${fmt(r.kc,1)} / ${fmt(r.cyb,1)} (${r.cybPe ? r.cybPe.toFixed(1)+'x' : '-'})</div></div>
+    <div><div class="dc-lbl">全A两融 / 电子12 / 通信10</div><div class="dc-val">${fmt(r.tot,0)}亿 (${sg(r.net,0)}) · 电子${sg(r.elecNet,0)} · 通信${sg(r.commNet,0)}</div></div>
+    <div><div class="dc-lbl">微观 CS5P / 创指 Amihud</div><div class="dc-val">CS ${Math.round(r.kcCS5P)}分 · Ami ${fmt(r.cybAmi)} (${Math.round(r.cybAmi5P)}分)</div></div>
+    <div><div class="dc-lbl">10Y 美债 / 22龙头成交占比</div><div class="dc-val">${fmt(r.us10)}% (2Y ${fmt(r.us2)}%) · ${fmt(r.tech22Share,1)}%</div></div>`;
+}
+
+function renderScatter() {
+  const svg = document.getElementById('scatterChart'); svg.innerHTML = '';
+  const W = 650, H = 385, pad = { l: 54, r: 22, t: 32, b: 44 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const xMin = -25, xMax = 85, yMin = -62, yMax = 28;
+  const xAt = v => pad.l + (v - xMin) / (xMax - xMin) * pw, yAt = v => pad.t + ph - (v - yMin) / (yMax - yMin) * ph;
+  const x0 = xAt(0), y0 = yAt(0);
+  svg.appendChild(svgEl('rect', { x: x0, y: y0, width: xAt(xMax) - x0, height: yAt(yMin) - y0, fill: 'rgba(220,38,38,0.04)' }));
+  svg.appendChild(svgEl('rect', { x: xAt(xMin), y: yAt(yMax), width: x0 - xAt(xMin), height: y0 - yAt(yMax), fill: 'rgba(5,150,105,0.05)' }));
+  [-20, 0, 20, 40, 60, 80].forEach(v => { svg.appendChild(svgEl('line', { x1: xAt(v), x2: xAt(v), y1: pad.t, y2: pad.t + ph, stroke: v === 0 ? '#475569' : '#e2e8f0', 'stroke-dasharray': v === 0 ? '' : '3,3' })); svg.appendChild(svgEl('text', { x: xAt(v), y: pad.t + ph + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10.5 }, v + '%')); });
+  [-50, -30, -10, 0, 10, 20].forEach(v => { svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: yAt(v), y2: yAt(v), stroke: v === 0 ? '#475569' : '#e2e8f0', 'stroke-dasharray': v === 0 ? '' : '3,3' })); svg.appendChild(svgEl('text', { x: pad.l - 6, y: yAt(v) + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 10.5 }, v + '%')); });
+  svg.appendChild(svgEl('text', { x: W / 2, y: H - 6, 'text-anchor': 'middle', fill: '#334155', 'font-size': 11, 'font-weight': 700 }, '6 月复权涨跌幅 (05-29 → 06-30)'));
+  svg.appendChild(svgEl('text', { x: pad.l, y: 18, fill: '#334155', 'font-size': 11, 'font-weight': 700 }, '纵轴：7 月复权涨跌幅 (06-30 → 07-31) · 气泡大小 = 6/30两融余额'));
+
+  const colMap = { '半导体': '#7c3aed', '通信设备': '#dc2626', '消费电子': '#d97706', '元件': '#ea580c', '光学光电子': '#0891b2', '通信服务': '#059669' };
+  STOCKS.forEach(s => {
+    const cx = xAt(s.junPct), cy = yAt(s.julPct), rad = Math.max(5, Math.min(18, Math.sqrt(s.m630) * 0.78)), col = colMap[s.l2] || '#2563eb';
+    const g = svgEl('g', { style: 'cursor:pointer' });
+    g.appendChild(svgEl('circle', { cx, cy, r: rad, fill: col, 'fill-opacity': 0.72, stroke: '#fff', 'stroke-width': 1.5 }));
+    g.appendChild(svgEl('text', { x: cx, y: cy - rad - 3, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 10, 'font-weight': 700 }, s.name));
+    g.addEventListener('mousemove', e => showTT(e,
+      `<div class="tt-date"><span>${s.name} (${s.code})</span><span>${s.l2}</span></div>` +
+      `<div class="tt-row"><span>6月 / 7月 复权涨跌</span><strong>${sg(s.junPct)}% / ${sg(s.julPct)}%</strong></div>` +
+      `<div class="tt-row"><span>5~7月最高点</span><span>${s.pkD} (${s.pkClose}元)</span></div>` +
+      `<div class="tt-row"><span>两融 5/29 → 6/30 → 7/31</span><span>${s.m529} → ${s.m630} → ${s.m731} 亿</span></div>` +
+      `<div class="tt-row"><span>6/30 F1 渗透率</span><span>${s.f1_630}%</span></div>`
+    ));
+    g.addEventListener('mouseleave', hideTT);
+    svg.appendChild(g);
+  });
+}
+
+function renderStockTable() {
+  const cols = [['name', '标的'], ['l2', '细分'], ['q2Pct', 'Q2涨跌%'], ['junPct', '6月%'], ['julPct', '7月%'], ['pkD', '峰值日'], ['m630', '6/30两融(亿)'], ['mJulNet', '7月两融变动'], ['f1_630', '6/30 F1%']];
+  const rows = STOCKS.slice().sort((a, b) => { const x = a[state.sortKey], y = b[state.sortKey]; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.sortDir; });
+  let h = '<thead><tr>' + cols.map(([k, l]) => `<th class="sortable" data-k="${k}">${l}${state.sortKey === k ? (state.sortDir < 0 ? ' ▼' : ' ▲') : ''}</th>`).join('') + '</tr></thead><tbody>';
+  rows.forEach(s => {
+    h += `<tr><td><strong>${s.name}</strong></td><td>${s.l2}</td><td class="${cls(s.q2Pct)}">${sg(s.q2Pct)}%</td><td class="${cls(s.junPct)}"><strong>${sg(s.junPct)}%</strong></td><td class="${cls(s.julPct)}"><strong>${sg(s.julPct)}%</strong></td><td>${s.pkD.slice(5)}</td><td>${fmt(s.m630,1)}</td><td class="${cls(s.mJulNet)}">${sg(s.mJulNet,1)}</td><td>${fmt(s.f1_630)}%</td></tr>`;
+  });
+  document.getElementById('stockTable').innerHTML = h + '</tbody>';
+  document.querySelectorAll('#stockTable th.sortable').forEach(th => th.addEventListener('click', () => { const k = th.dataset.k; if (state.sortKey === k) state.sortDir *= -1; else { state.sortKey = k; state.sortDir = -1; } renderStockTable(); }));
+}
+
+function renderMilestones() {
+  let h = '<thead><tr><th>日期</th><th>关键节点与维度</th><th>创业板 / 科创50</th><th>全A两融(日净流)</th><th>10Y美债</th><th>科创CS5P / 创指Ami</th><th style="text-align:left">公开信息与交易复盘机制解读</th></tr></thead><tbody>';
+  MILESTONES.forEach(m => {
+    const r = ROWS.find(x => x.d === m.d) || {};
+    h += `<tr><td><strong>${m.d}</strong></td><td><span class="badge ${m.cls}">${m.tag}</span></td><td>${fmt(r.cyb,1)} / ${fmt(r.kc,1)}</td><td>${fmt(r.tot,0)}亿 (${sg(r.net,0)})</td><td>${fmt(r.us10)}%</td><td>${r.kcCS5P != null ? Math.round(r.kcCS5P)+'分 / '+fmt(r.cybAmi) : '-'}</td><td style="text-align:left;white-space:normal;min-width:340px"><strong>${m.title}：</strong>${m.summary}</td></tr>`;
+  });
+  document.getElementById('milestoneTable').innerHTML = h + '</tbody>';
+}
+
+const bind = (sel, fn) => document.querySelectorAll(sel + ' .btn').forEach(b => b.addEventListener('click', () => { document.querySelectorAll(sel + ' .btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); fn(b); }));
+bind('#modeBtns', b => { state.mode = b.dataset.mode; renderMain(); });
+bind('#rangeBtns', b => { state.range = b.dataset.range; renderMain(); });
+document.querySelectorAll('#dayBtns .btn').forEach(b => b.addEventListener('click', () => showDay(b.dataset.d, true)));
+document.querySelectorAll('#mainLegend .toggle-chip').forEach(c => c.addEventListener('click', () => { const k = c.dataset.series; state.series[k] = !state.series[k]; c.classList.toggle('off', !state.series[k]); renderMain(); }));
+bind('#pFilterBtns', b => {
+  const p = b.dataset.p;
+  document.querySelectorAll('#dossierGrid .dossier').forEach(el => { el.style.display = (p === 'all' || el.dataset.p === p) ? 'block' : 'none'; });
+});
+
+renderKpis(); renderMain(); renderScatter(); renderStockTable(); renderMilestones(); showDay('2026-06-25', true);
+</script>
+</body>
+</html>

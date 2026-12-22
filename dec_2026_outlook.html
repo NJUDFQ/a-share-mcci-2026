@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 年 12 月下旬最新盘面诊断与后市推演（截至 12/18 两融 &amp; 12/21 盘中）</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
+    --primary: #2563eb; --red: #dc2626; --green: #059669; --amber: #d97706; --violet: #7c3aed; --cyan: #0891b2;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 14px rgba(15,23,42,0.04); --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 60px; }
+  .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .nav-brand { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .nav-links { display: flex; gap: 5px; flex-wrap: wrap; }
+  .nav-link { text-decoration: none; font-size: 12px; font-weight: 600; color: var(--muted); padding: 5px 10px; border-radius: 8px; border: 1px solid transparent; transition: all .15s; }
+  .nav-link:hover { background: #f1f5f9; color: var(--ink); }
+  .nav-link.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; font-weight: 700; }
+  header.hero { background: linear-gradient(135deg, #0f172a 0%, #334155 48%, #0284c7 100%); color: #fff; border-radius: 16px; padding: 26px 32px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(15,23,42,0.16); }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .hero p.sub { margin: 0; color: #e2e8f0; font-size: 14px; max-width: 1020px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .pill { display: inline-flex; align-items: center; background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22); color: #f8fafc; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .kpi .val { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi .det { font-size: 11.5px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .up { color: var(--red); } .dn { color: var(--green); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .card-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
+  .card-desc { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-group { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; gap: 2px; flex-wrap: wrap; }
+  .btn { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all .15s; }
+  .btn:hover { color: var(--ink); }
+  .btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .toggle-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; user-select: none; }
+  .toggle-chip.off { opacity: 0.42; background: #f8fafc; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .chart-box { position: relative; width: 100%; overflow: hidden; }
+  svg.chart { width: 100%; height: auto; display: block; user-select: none; }
+  .tooltip { position: fixed; pointer-events: none; z-index: 9999; display: none; background: rgba(15, 23, 42, 0.96); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 12px; font-size: 12px; min-width: 265px; max-width: 390px; box-shadow: 0 12px 30px rgba(0,0,0,0.28); font-variant-numeric: tabular-nums; }
+  .tt-date { font-weight: 700; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 5px; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 10px; }
+  .tt-row { display: flex; justify-content: space-between; gap: 12px; margin: 2px 0; }
+  .day-card { background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 14px 18px; margin-top: 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; font-size: 12.5px; }
+  @media (max-width: 960px) { .day-card { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .dc-lbl { color: #94a3b8; font-size: 11px; }
+  .dc-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+  .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 980px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+  .gauge-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fcfcfd; }
+  .gauge-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .gauge-track { height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; position: relative; }
+  .gauge-fill { height: 100%; border-radius: 999px; }
+  .gauge-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .scen-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; background: #fcfcfd; border-top: 4px solid var(--primary); }
+  .scen-box.sa { border-top-color: var(--green); }
+  .scen-box.sb { border-top-color: var(--amber); background: #fffbeb; }
+  .scen-box.sc { border-top-color: var(--red); }
+  .scen-box h3 { margin: 0 0 8px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .scen-p { font-size: 12.8px; color: #334155; margin: 6px 0; }
+  .topic-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fcfcfd; border-left: 4px solid var(--primary); }
+  .topic-card h4 { margin: 0 0 4px; font-size: 13.5px; }
+  .topic-card p { margin: 0; font-size: 12.3px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.3px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 11.5px; }
+  th.sortable { cursor: pointer; } th.sortable:hover { color: var(--primary); }
+  tr:hover td { background: #f8fafc; }
+  .table-scroll { overflow-x: auto; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge-red { background: #fee2e2; color: #b91c1c; } .badge-amber { background: #fef3c7; color: #b45309; } .badge-green { background: #d1fae5; color: #047857; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; } .badge-slate { background: #e2e8f0; color: #334155; }
+  .callout { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; margin-top: 12px; }
+  .callout strong { color: var(--primary); }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <div class="nav-brand">📊 2026 A股两融反向拥挤度（MCCI）研究矩阵</div>
+    <div class="nav-links">
+      <a class="nav-link" href="a_share_margin_2026_review.html">全市场大势 v1</a>
+      <a class="nav-link" href="a_share_mcci_v2_2026_review.html">MCCI v2.0 升级</a>
+      <a class="nav-link" href="june_july_2026_tech_review.html">6–7月科技复盘</a>
+      <a class="nav-link" href="regime_playbook_2026.html">三大窗口对照</a>
+      <a class="nav-link active" href="dec_2026_outlook.html">12月下旬诊断</a>
+      <a class="nav-link" href="zjxc_300308_mcci_2026.html">中际旭创 (300308)</a>
+      <a class="nav-link" href="sw_electronics_mcci_2026.html">申万电子 (801080)</a>
+      <a class="nav-link" href="sw_telecom_mcci_2026.html">申万通信 (801770)</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>12 月下旬最新盘面诊断与跨年推演：脉冲后的缩量整固与高低切蓄势</h1>
+    <p class="sub">
+      集成 <strong>截至 2026-12-18（上周五）官方全市场/行业/个股两融与美债收盘</strong>，以及 <strong>今日（2026-12-21 14:32 盘中）Wind 实时宽基、板块广度与 22 只核心龙头快照</strong>。当前市场四层两融分位全部落于 <strong>40–55 分中性区间</strong>，创指 PE 估值已较 6 月腰斩至 <code>27.32x</code>，但成交量收缩至 <code>1.35–1.37 万亿</code> 且 10Y 美债高企 <code>4.98%</code>，定性为<strong>“脉冲后的缩量箱体消化 + 内部高低切等变盘期”</strong>。
+    </p>
+    <div class="hero-meta">
+      <span class="pill">两融官方截止：2026-12-18 (22,260.41亿 · WF120=48.8)</span>
+      <span class="pill">盘中实时快照：2026-12-21 14:32 (Wind 4,578涨 vs 870跌)</span>
+      <span class="pill">宏观对撞：12/09–10 中央经济工作会议 vs 美联储加息至 4.00%–4.25%</span>
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- Section 1: Nov 16 - Dec 18 + Dec 21 Timeline -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">一、11 月中旬 – 12 月 21 日“冰点爆发 → 冲高震荡 → 年末缩量高低切”高频监测图</h2>
+        <p class="card-desc">默认按 11-16 =100 归一化展示（最右侧空心圆点标注 12-21 14:32 实时点位）。下方子图跟踪全A与电子两融分位及科创 CS5 价差预警。</p>
+      </div>
+      <div class="controls">
+        <div class="btn-group" id="modeBtns">
+          <button class="btn active" data-mode="norm">归一化 (=100)</button>
+          <button class="btn" data-mode="raw">双轴原值 (左:两融亿 / 右:科创与创指)</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend-row" id="mainLegend">
+      <span class="toggle-chip" data-series="kc"><i class="swatch" style="background:#7c3aed"></i>科创50 (000688)</span>
+      <span class="toggle-chip" data-series="cyb"><i class="swatch" style="background:#d97706"></i>创业板指 (399006)</span>
+      <span class="toggle-chip" data-series="swElec"><i class="swatch" style="background:#0891b2"></i>申万电子(801080)</span>
+      <span class="toggle-chip" data-series="swComm"><i class="swatch" style="background:#db2777"></i>申万通信(801770)</span>
+      <span class="toggle-chip off" data-series="sse"><i class="swatch" style="background:#0f172a"></i>上证指数</span>
+      <span class="toggle-chip" data-series="tot"><i class="swatch" style="background:#2563eb"></i>全A两融余额</span>
+      <span class="toggle-chip" data-series="us10"><i class="swatch" style="background:#dc2626"></i>10Y美债收益率%</span>
+    </div>
+    <div class="chart-box">
+      <svg id="decChart" class="chart" viewBox="0 0 1200 355"></svg>
+      <svg id="decSubChart" class="chart" viewBox="0 0 1200 155" style="margin-top:4px;border-top:1px dashed #e2e8f0"></svg>
+    </div>
+    <div class="controls" style="margin-top:10px;justify-content:space-between">
+      <div style="font-size:12px;font-weight:700;color:#475569">快捷定位 11–12 月核心转折日：</div>
+      <div class="btn-group" id="dayBtns">
+        <button class="btn" data-d="2026-11-20">11-20 四维冰点 (WF 3.6)</button>
+        <button class="btn" data-d="2026-11-26">11-26 脉冲前夜 (WF 5.2)</button>
+        <button class="btn" data-d="2026-11-27">11-27 国常会/科创+15%</button>
+        <button class="btn" data-d="2026-11-30">11-30 净买+574亿</button>
+        <button class="btn" data-d="2026-12-09">12-09 经济工作会</button>
+        <button class="btn" data-d="2026-12-10">12-10 联储偏鹰加息</button>
+        <button class="btn active" data-d="2026-12-18">12-18 最新官方收盘</button>
+      </div>
+    </div>
+    <div id="daySpotlight" class="day-card"></div>
+  </section>
+
+  <!-- Section 2: 4-Layer Current Gauges + Macro/Intraday Catalysts -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">二、当前四层拥挤度水位仪（12-18 最新）与 12 月中下旬核心基本面/盘面催化</h2>
+        <p class="card-desc">检验当下是否过热或再次出清，并拆解为何 12 月 18–21 日出现“权重芯片承压 + 软件/密码/端侧大面积普涨”的高低切</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div id="gaugeList"></div>
+        <div class="callout" id="diagCallout"></div>
+      </div>
+      <div id="catalystList"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: Cross-Year 3 Scenario Outlook -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">三、跨年变盘“三大情景推演矩阵”：何时转向出清抄底或开启新一轮主升浪？</h2>
+        <p class="card-desc">给出清晰的量化阈值观察清单，替代主观臆测</p>
+      </div>
+    </div>
+    <div class="three-col">
+      <div class="scen-box sa">
+        <h3><span>情景 A · 跨年前二次出清黄金坑</span><span class="badge badge-green">超跌反弹狙击窗口</span></h3>
+        <div class="scen-p"><strong>触发门槛：</strong>年末机构结算回笼触发全A两融回撤至 <code>2.15 万亿</code> 上下、<code>WF120 ≤ 18</code>，且创指 <code>Amihud 5日分位 ≥ 75</code> 后出现次日衰减；或 <code>CS5P</code> 回落至 30 以下。</div>
+        <div class="scen-p"><strong>应对战法：</strong>复刻 <code>08-03</code> 与 <code>11-26</code> 战法，重仓狙击高景气半导体前道设备（<code>北方华创/中微公司</code>）及 2027 800G/1.6T 核心光连接，按 <code>WF120</code> 修复回 <code>50–60</code> 止盈。</div>
+      </div>
+      <div class="scen-box sb">
+        <h3><span>情景 B · 缩量箱体消化与高低切（当前基准）</span><span class="badge badge-amber">当下运行状态</span></h3>
+        <div class="scen-p"><strong>运行特征：</strong>两市成交额徘徊 <code>1.25–1.45 万亿</code>，全A/电子/通信/中际四层 <code>WF</code> 维持在 <code>40–55</code> 中轴；宽基有托底，但 <code>12-18</code> 科创 <code>CS5P=94.4</code> 制约权重芯片连续上攻。</div>
+        <div class="scen-p"><strong>应对战法：</strong><strong>哑铃配置 + 严禁追高单日脉冲</strong>——进攻侧顺应今日资金流做低位 <code>AI安全/软件/端侧与国产设备零部件</code> 轮动；防守侧保留运营商/高股息底仓。</div>
+      </div>
+      <div class="scen-box sc">
+        <h3><span>情景 C · 新一轮主升浪跨年启动</span><span class="badge badge-red">需三大确认信号</span></h3>
+        <div class="scen-p"><strong>缺一不可的门槛：</strong>① 全A成交额放量站稳 <code>1.8–2.0 万亿+</code>（打破当前 <code>1.37万亿</code> 存量天花板）；② <code>WF120</code> 放量走强同时科创 <code>CS5P &lt; 75</code>（确认良性拥挤）；③ <code>10Y 美债</code> 止涨并回落至 <code>4.7%</code> 以下或一季报订单爆发。</div>
+        <div class="scen-p"><strong>应对战法：</strong>一旦放量突破且 <code>CS</code> 紧度健康，参考 4–6 月主升经验切换为趋势持仓，允许 <code>-1 级良性拥挤</code> 存在直到微观裂缝再撤。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Live Dec 21 Stocks & ETFs Matrix -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">四、核心板块 ETF 与 22 只龙头最新实时表（12-18 官方两融 × 12-21 14:32 盘中）</h2>
+        <p class="card-desc">直观呈现今日“CPO/算力权重整固、端侧硬件（豪威/立讯/工业富联）与中兴通讯/天孚通信结构回暖、权重芯片短线承压”的实时切片</p>
+      </div>
+      <div class="controls">
+        <div class="btn-group" id="liveFilterBtns">
+          <button class="btn active" data-grp="all">全部 22 龙头</button>
+          <button class="btn" data-grp="申万电子">申万电子 (12)</button>
+          <button class="btn" data-grp="申万通信">申万通信 (10)</button>
+        </div>
+      </div>
+    </div>
+    <div id="etfStrip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px"></div>
+    <div class="table-scroll">
+      <table id="liveTable"></table>
+    </div>
+  </section>
+
+  <footer>
+    数据来源于 Tushare 中转服务（<code>margin</code>、<code>margin_detail</code>、<code>daily</code>、<code>daily_basic</code>、<code>index_daily</code>、<code>index_dailybasic</code>、<code>fund_daily</code>、<code>us_tycr</code>）、Wind Alice 万得金融数据服务（<code>2026-12-21 14:32</code> 实时行情、板块广度与市场热议）及公开经济会议/FOMC 披露。<br />
+    生成时间：2026-12-21 · 仅作行情复盘与研究参考，不构成任何投资建议。
+  </footer>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+const RAW = {"winRows":[{"d":"2026-11-16","tot":22650.13,"net":-214.15,"ratio":7.63,"turn":5.05,"wf120":8.5,"kc":1213.68,"cyb":2320.02,"sse":3602.57,"us2":4.83,"us10":5.12,"us30":5.46,"kcCS5P":14.4,"cybAmi5P":90,"v2":0,"elecIdx":800.31,"elecWf":36.9,"elecCrowd":33.9,"elecTac":14.4,"elecM":911.2,"elecNet":-25.11,"commIdx":809.89,"commWf":24.2,"commCrowd":18.4,"commTac":18.4,"commM":506.93,"commNet":-12.4,"zjClose":408.97,"zjWf":54.4,"zjCrowd":52.4,"zjTac":37.9,"zjM":156.436,"zjNet":-4.429,"swElec":null,"swComm":null},{"d":"2026-11-17","tot":22466.03,"net":-185.84,"ratio":7.73,"turn":5.07,"wf120":8.8,"kc":1221.19,"cyb":2292.2,"sse":3584.58,"us2":4.8,"us10":5.1,"us30":5.46,"kcCS5P":75.6,"cybAmi5P":88.9,"v2":1,"elecIdx":799.7,"elecWf":40.2,"elecCrowd":35.7,"elecTac":21.4,"elecM":899.71,"elecNet":-11.65,"commIdx":797.16,"commWf":34.3,"commCrowd":23.7,"commTac":25.5,"commM":500.37,"commNet":-6.56,"zjClose":393,"zjWf":64.1,"zjCrowd":59.4,"zjTac":44.7,"zjM":152.755,"zjNet":-3.669,"swElec":null,"swComm":null},{"d":"2026-11-18","tot":22378.26,"net":-87.87,"ratio":7.91,"turn":4.9,"wf120":9.3,"kc":1247.99,"cyb":2311.62,"sse":3587.83,"us2":4.8,"us10":5.07,"us30":5.41,"kcCS5P":82.2,"cybAmi5P":82.2,"v2":1,"elecIdx":824.4,"elecWf":24.1,"elecCrowd":23.1,"elecTac":14.2,"elecM":895.42,"elecNet":-4.39,"commIdx":808.37,"commWf":28,"commCrowd":19.1,"commTac":21.2,"commM":500.39,"commNet":0,"zjClose":396.3,"zjWf":61.2,"zjCrowd":54.9,"zjTac":37.8,"zjM":153.96,"zjNet":1.272,"swElec":null,"swComm":null},{"d":"2026-11-19","tot":22222.84,"net":-154.44,"ratio":7.7,"turn":4.58,"wf120":6.1,"kc":1270.78,"cyb":2293.34,"sse":3577.62,"us2":4.76,"us10":5.04,"us30":5.4,"kcCS5P":96.7,"cybAmi5P":78.9,"v2":0,"elecIdx":825.7,"elecWf":16.3,"elecCrowd":17.6,"elecTac":12,"elecM":885.06,"elecNet":-10.53,"commIdx":819.22,"commWf":22.1,"commCrowd":13.7,"commTac":16.6,"commM":493.64,"commNet":-6.88,"zjClose":408.4,"zjWf":48.7,"zjCrowd":43,"zjTac":30.2,"zjM":152.45,"zjNet":-1.611,"swElec":null,"swComm":null},{"d":"2026-11-20","tot":21797.92,"net":-417.03,"ratio":7.05,"turn":4.65,"wf120":3.6,"kc":1231.09,"cyb":2212.13,"sse":3533.79,"us2":4.63,"us10":4.92,"us30":5.31,"kcCS5P":100,"cybAmi5P":83.3,"v2":1,"elecIdx":804.82,"elecWf":10.7,"elecCrowd":13.8,"elecTac":6.4,"elecM":861.42,"elecNet":-23.43,"commIdx":808.66,"commWf":19.3,"commCrowd":11.9,"commTac":14.4,"commM":484.87,"commNet":-8.49,"zjClose":393.2,"zjWf":46.9,"zjCrowd":43.5,"zjTac":25.2,"zjM":149.65,"zjNet":-2.644,"swElec":null,"swComm":null},{"d":"2026-11-23","tot":21711.3,"net":-87.77,"ratio":7.94,"turn":5.75,"wf120":13.7,"kc":1227.89,"cyb":2280.2,"sse":3538.95,"us2":4.63,"us10":4.92,"us30":5.29,"kcCS5P":100,"cybAmi5P":72.2,"cybPe":25.7921,"cybPb":3.6232,"v2":0,"elecIdx":805.93,"elecWf":23.1,"elecCrowd":17.9,"elecTac":19,"elecM":853.03,"elecNet":-8.33,"commIdx":827.58,"commWf":34.9,"commCrowd":21.8,"commTac":31.8,"commM":488.31,"commNet":3.17,"zjClose":417.2,"zjWf":56.8,"zjCrowd":53,"zjTac":50.8,"zjM":152.767,"zjNet":2.967,"swElec":null,"swComm":null},{"d":"2026-11-24","tot":21717.71,"net":3.01,"ratio":8.53,"turn":6.59,"wf120":24.9,"kc":1250.09,"cyb":2278.99,"sse":3548.37,"us2":4.63,"us10":4.91,"us30":5.3,"kcCS5P":83.3,"cybAmi5P":58.9,"cybPe":25.805,"cybPb":3.6256,"v2":0,"elecIdx":832.81,"elecWf":33.7,"elecCrowd":22.6,"elecTac":32.2,"elecM":862.58,"elecNet":9.24,"commIdx":827.76,"commWf":45.5,"commCrowd":33,"commTac":49.2,"commM":490.2,"commNet":1.85,"zjClose":417,"zjWf":72.4,"zjCrowd":67.5,"zjTac":67.4,"zjM":156.66,"zjNet":3.876,"swElec":null,"swComm":null},{"d":"2026-11-25","tot":21504.09,"net":-207.35,"ratio":7.52,"turn":4.89,"wf120":6.2,"kc":1186.14,"cyb":2183.58,"sse":3476.47,"us2":4.61,"us10":4.85,"us30":5.24,"kcCS5P":60,"cybAmi5P":87.8,"cybPe":24.7051,"cybPb":3.4711,"v2":1,"elecIdx":793.34,"elecWf":14.3,"elecCrowd":14.1,"elecTac":9.7,"elecM":843.95,"elecNet":-18.26,"commIdx":829.31,"commWf":30.3,"commCrowd":16.5,"commTac":23.5,"commM":487.59,"commNet":-2.56,"zjClose":409,"zjWf":54.6,"zjCrowd":46.6,"zjTac":33,"zjM":153.99,"zjNet":-2.595,"swElec":null,"swComm":null},{"d":"2026-11-26","tot":21346.35,"net":-157.22,"ratio":7.62,"turn":4.75,"wf120":5.2,"kc":1169.99,"cyb":2189.82,"sse":3476.88,"us2":4.61,"us10":4.85,"us30":5.24,"kcCS5P":18.9,"cybAmi5P":83.3,"cybPe":24.7221,"cybPb":3.4735,"v2":1,"elecIdx":795.98,"elecWf":18.6,"elecCrowd":13.9,"elecTac":13.3,"elecM":838.61,"elecNet":-5.05,"commIdx":848.1,"commWf":36.3,"commCrowd":20.2,"commTac":30.3,"commM":492.8,"commNet":5.03,"zjClose":430.18,"zjWf":51.4,"zjCrowd":46.4,"zjTac":43.1,"zjM":155.342,"zjNet":1.206,"swElec":null,"swComm":null},{"d":"2026-11-27","tot":21437.23,"net":87.33,"ratio":9.16,"turn":8.7,"wf120":40.2,"kc":1346.25,"cyb":2443.96,"sse":3606.49,"us2":4.69,"us10":4.94,"us30":5.33,"kcCS5P":1.1,"cybAmi5P":100,"cybPe":27.4511,"cybPb":3.8569,"v2":0,"elecIdx":899.85,"elecWf":36.4,"elecCrowd":22.6,"elecTac":36,"elecM":848.99,"elecNet":9.6,"commIdx":926.27,"commWf":41.7,"commCrowd":30.6,"commTac":48.6,"commM":498.54,"commNet":5.45,"zjClose":516.15,"zjWf":33.5,"zjCrowd":30.4,"zjTac":44.3,"zjM":151.326,"zjNet":-4.135,"swElec":null,"swComm":null},{"d":"2026-11-30","tot":22020.88,"net":573.64,"ratio":11.85,"turn":12.75,"wf120":58.8,"kc":1422,"cyb":2542.18,"sse":3674.49,"us2":4.74,"us10":4.93,"us30":5.31,"kcCS5P":2.2,"cybAmi5P":97.8,"cybPe":28.5426,"cybPb":4.0104,"v2":0,"elecIdx":934.05,"elecWf":50.6,"elecCrowd":41.4,"elecTac":65.7,"elecM":888.03,"elecNet":38.81,"commIdx":943.59,"commWf":53.4,"commCrowd":49.9,"commTac":79,"commM":520.97,"commNet":22.29,"zjClose":532.19,"zjWf":50.3,"zjCrowd":49.9,"zjTac":73.3,"zjM":160.076,"zjNet":8.711,"swElec":null,"swComm":null},{"d":"2026-12-01","tot":22175.73,"net":149.64,"ratio":10.83,"turn":9.44,"wf120":56.5,"kc":1371.68,"cyb":2469.09,"sse":3653.22,"us2":4.84,"us10":5.06,"us30":5.41,"kcCS5P":22.2,"cybAmi5P":100,"cybPe":27.7901,"cybPb":3.9047,"v2":0,"elecIdx":900.44,"elecWf":42.7,"elecCrowd":27.4,"elecTac":42.8,"elecM":890.41,"elecNet":2.42,"commIdx":913.01,"commWf":58.3,"commCrowd":50.7,"commTac":78.1,"commM":534.16,"commNet":13.1,"zjClose":494.81,"zjWf":53.4,"zjCrowd":53.6,"zjTac":71.6,"zjM":166.418,"zjNet":6.405,"swElec":6693.9,"swComm":4802.1},{"d":"2026-12-02","tot":22328.68,"net":148.64,"ratio":10.97,"turn":9.09,"wf120":58.4,"kc":1397.74,"cyb":2484.3,"sse":3667.76,"us2":4.86,"us10":5.07,"us30":5.42,"kcCS5P":64.4,"cybAmi5P":87.8,"cybPe":27.9637,"cybPb":3.929,"v2":0,"elecIdx":914.4,"elecWf":42.8,"elecCrowd":27.4,"elecTac":43,"elecM":892.89,"elecNet":2.34,"commIdx":918.77,"commWf":59.4,"commCrowd":48.6,"commTac":73.6,"commM":545.06,"commNet":11.06,"zjClose":494.61,"zjWf":52.9,"zjCrowd":50.5,"zjTac":62.7,"zjM":169.626,"zjNet":3.2,"swElec":6837.49,"swComm":4904.25},{"d":"2026-12-03","tot":22381.03,"net":52.53,"ratio":10.69,"turn":7.93,"wf120":56.3,"kc":1383.2,"cyb":2464.51,"sse":3664.02,"us2":4.86,"us10":5.08,"us30":5.42,"kcCS5P":77.8,"cybAmi5P":90,"cybPe":27.766,"cybPb":3.9013,"v2":0,"elecIdx":896.74,"elecWf":39.2,"elecCrowd":22.8,"elecTac":34.9,"elecM":891.87,"elecNet":-0.82,"commIdx":913.82,"commWf":61.9,"commCrowd":47.1,"commTac":69.7,"commM":549.35,"commNet":4.39,"zjClose":484.13,"zjWf":52.6,"zjCrowd":44.2,"zjTac":46.2,"zjM":170.261,"zjNet":0.697,"swElec":6778.44,"swComm":4888.01},{"d":"2026-12-04","tot":22230.3,"net":-147.38,"ratio":9.7,"turn":8.97,"wf120":54.1,"kc":1361.08,"cyb":2354.09,"sse":3618.69,"us2":4.79,"us10":5.01,"us30":5.37,"kcCS5P":87.8,"cybAmi5P":60,"cybPe":26.5764,"cybPb":3.7328,"v2":0,"elecIdx":871.94,"elecWf":41.8,"elecCrowd":25.2,"elecTac":37.1,"elecM":884.77,"elecNet":-7.08,"commIdx":867.36,"commWf":64.2,"commCrowd":48.3,"commTac":67.6,"commM":535.21,"commNet":-13.99,"zjClose":440,"zjWf":72.2,"zjCrowd":66.1,"zjTac":64.7,"zjM":165.562,"zjNet":-4.629,"swElec":6516.32,"swComm":4588.03},{"d":"2026-12-07","tot":22182.43,"net":-46.33,"ratio":8.98,"turn":6.46,"wf120":38.6,"kc":1328.37,"cyb":2301.07,"sse":3600.62,"us2":4.79,"us10":5.01,"us30":5.37,"kcCS5P":87.8,"cybAmi5P":55.6,"cybPe":26.0306,"cybPb":3.6567,"v2":0,"elecIdx":839.6,"elecWf":35.4,"elecCrowd":22.6,"elecTac":27.4,"elecM":881.76,"elecNet":-2.94,"commIdx":833.32,"commWf":64.9,"commCrowd":43.5,"commTac":49.1,"commM":537.96,"commNet":2.94,"zjClose":409.6,"zjWf":74.6,"zjCrowd":64,"zjTac":45.5,"zjM":166.176,"zjNet":0.72,"swElec":6304.35,"swComm":4382.78},{"d":"2026-12-08","tot":22260.24,"net":73.81,"ratio":10.02,"turn":7.12,"wf120":51,"kc":1366.16,"cyb":2335.84,"sse":3639.59,"us2":4.83,"us10":5.01,"us30":5.38,"kcCS5P":94.4,"cybAmi5P":52.2,"cybPe":26.4048,"cybPb":3.7109,"v2":0,"elecIdx":852.34,"elecWf":40.9,"elecCrowd":24.5,"elecTac":32.6,"elecM":888.8,"elecNet":6.78,"commIdx":847.75,"commWf":65.3,"commCrowd":41.6,"commTac":46.4,"commM":546.1,"commNet":8.21,"zjClose":417,"zjWf":80.3,"zjCrowd":68.2,"zjTac":51.5,"zjM":170.815,"zjNet":4.65,"swElec":6507.74,"swComm":4492.28},{"d":"2026-12-09","tot":22278.63,"net":18.91,"ratio":9.54,"turn":6.18,"wf120":46.4,"kc":1381,"cyb":2304.29,"sse":3635.07,"us2":4.78,"us10":4.92,"us30":5.31,"kcCS5P":81.1,"cybAmi5P":63.3,"cybPe":26.0551,"cybPb":3.6649,"v2":0,"elecIdx":852.37,"elecWf":43.1,"elecCrowd":26.9,"elecTac":34.9,"elecM":893.94,"elecNet":5.18,"commIdx":834.65,"commWf":66.3,"commCrowd":42.6,"commTac":41.4,"commM":550.21,"commNet":4.11,"zjClose":404.52,"zjWf":79.2,"zjCrowd":68,"zjTac":48.8,"zjM":175.213,"zjNet":4.323,"swElec":6472.82,"swComm":4416.44},{"d":"2026-12-10","tot":22361.74,"net":87.49,"ratio":10.72,"turn":8.12,"wf120":59.1,"kc":1387.14,"cyb":2339.31,"sse":3652.71,"us2":4.78,"us10":4.93,"us30":5.3,"kcCS5P":68.9,"cybAmi5P":71.1,"cybPe":26.4477,"cybPb":3.7202,"v2":0,"elecIdx":854.68,"elecWf":58.7,"elecCrowd":44.5,"elecTac":57.4,"elecM":907.34,"elecNet":13.38,"commIdx":842.18,"commWf":67.5,"commCrowd":42.9,"commTac":46.4,"commM":547.34,"commNet":-2.7,"zjClose":413.55,"zjWf":73.8,"zjCrowd":62.8,"zjTac":41.8,"zjM":171.436,"zjNet":-3.556,"swElec":6550.88,"swComm":4479.91},{"d":"2026-12-11","tot":22267.59,"net":-89.69,"ratio":8.34,"turn":6.52,"wf120":38.2,"kc":1347.97,"cyb":2316.96,"sse":3629.1,"us2":4.74,"us10":4.88,"us30":5.26,"kcCS5P":55.6,"cybAmi5P":50,"cybPe":26.1743,"cybPb":3.6817,"v2":0,"elecIdx":827.73,"elecWf":53.6,"elecCrowd":42.5,"elecTac":38.7,"elecM":906.57,"elecNet":-0.38,"commIdx":832.9,"commWf":55.3,"commCrowd":35.9,"commTac":34.5,"commM":542.95,"commNet":-4.35,"zjClose":416.75,"zjWf":71.7,"zjCrowd":61.9,"zjTac":40.7,"zjM":172.368,"zjNet":0.901,"swElec":6377.68,"swComm":4406.19},{"d":"2026-12-14","tot":22313.01,"net":43.72,"ratio":9.12,"turn":6.17,"wf120":44.4,"kc":1333.12,"cyb":2322.64,"sse":3632.59,"us2":4.72,"us10":4.86,"us30":5.24,"kcCS5P":73.3,"cybAmi5P":37.8,"cybPe":26.8853,"cybPb":3.8383,"v2":0,"elecIdx":823.83,"elecWf":40.6,"elecCrowd":34.6,"elecTac":25.8,"elecM":902.98,"elecNet":-3.51,"commIdx":844.34,"commWf":59.7,"commCrowd":36.6,"commTac":38.1,"commM":545.78,"commNet":2.9,"zjClose":418.63,"zjWf":71.8,"zjCrowd":60.4,"zjTac":39.2,"zjM":171.714,"zjNet":-0.575,"swElec":6336.1,"swComm":4445.67},{"d":"2026-12-15","tot":22310.65,"net":-0.2,"ratio":9.4,"turn":5.77,"wf120":44.9,"kc":1343.8,"cyb":2329.16,"sse":3627.56,"us2":4.67,"us10":4.84,"us30":5.24,"kcCS5P":72.2,"cybAmi5P":25.6,"cybPe":26.9567,"cybPb":3.8487,"v2":0,"elecIdx":833.23,"elecWf":42.5,"elecCrowd":32.5,"elecTac":28.9,"elecM":901.46,"elecNet":-1.73,"commIdx":850.23,"commWf":69.6,"commCrowd":45.9,"commTac":51.9,"commM":551.44,"commNet":5.44,"zjClose":418.18,"zjWf":79.9,"zjCrowd":68.9,"zjTac":51.1,"zjM":174.943,"zjNet":3.187,"swElec":6407.08,"swComm":4463.84},{"d":"2026-12-16","tot":22300.79,"net":-5.52,"ratio":9.89,"turn":6.31,"wf120":50.9,"kc":1343.79,"cyb":2359.21,"sse":3622.14,"us2":4.71,"us10":4.9,"us30":5.3,"kcCS5P":78.9,"cybAmi5P":40,"cybPe":27.2073,"cybPb":3.8845,"v2":0,"elecIdx":835.09,"elecWf":44.4,"elecCrowd":32.2,"elecTac":33.1,"elecM":893.66,"elecNet":-7.71,"commIdx":null,"commWf":null,"commCrowd":null,"commTac":null,"commM":null,"commNet":null,"zjClose":null,"zjWf":null,"zjCrowd":null,"zjTac":null,"zjM":null,"zjNet":null,"swElec":6441.34,"swComm":4583.92},{"d":"2026-12-17","tot":22328.93,"net":33.96,"ratio":10.37,"turn":6.37,"wf120":53.7,"kc":1340.12,"cyb":2366.47,"sse":3616.04,"us2":4.81,"us10":4.99,"us30":5.38,"kcCS5P":86.7,"cybAmi5P":40,"cybPe":27.2777,"cybPb":3.8945,"v2":0,"elecIdx":842.83,"elecWf":37.8,"elecCrowd":25.8,"elecTac":27.6,"elecM":894.25,"elecNet":0.49,"commIdx":858.92,"commWf":62.7,"commCrowd":43.4,"commTac":59,"commM":546.5,"commNet":-2.95,"zjClose":457.99,"zjWf":63.6,"zjCrowd":56.4,"zjTac":55.9,"zjM":168.164,"zjNet":-4.138,"swElec":6472,"swComm":4654.09},{"d":"2026-12-18","tot":22260.41,"net":-64.55,"ratio":9.88,"turn":6.06,"wf120":48.8,"kc":1343.9,"cyb":2338.39,"sse":3619.74,"us2":4.81,"us10":4.98,"us30":5.37,"kcCS5P":94.4,"cybAmi5P":62.2,"cybPe":26.9715,"cybPb":3.8508,"v2":0,"elecIdx":843.21,"elecWf":40.3,"elecCrowd":26.9,"elecTac":29.7,"elecM":894.38,"elecNet":0.21,"commIdx":850.74,"commWf":50.8,"commCrowd":28.5,"commTac":38.5,"commM":532.09,"commNet":-14.38,"zjClose":452,"zjWf":54.4,"zjCrowd":46.3,"zjTac":44.1,"zjM":161.982,"zjNet":-6.168,"swElec":6424.47,"swComm":4574.1}],"fourLayer":[{"layer":"全 A 市场 (MCCI v2)","peakD":"06-25","peakMetric":"30330亿 / WF 94.5","botD":"11-26","botMetric":"21346亿 / WF 5.2","nowD":"12-18","nowVal":48.8,"nowMetric":"22260亿 (-64.55亿) / WF 48.8","status":"中性蓄势消化区"},{"layer":"申万电子 (12龙头)","peakD":"06-30","peakMetric":"两融 1635.83亿 / WF 48.9","botD":"11-20","botMetric":"综合拥挤 13.8 / 战术 6.4","nowD":"12-18","nowVal":40.3,"nowMetric":"两融 894.38亿 / WF 40.3 / F1 2.38%","status":"中性结构承接"},{"layer":"申万通信 (10龙头)","peakD":"06-22","peakMetric":"两融 1160.86亿 / WF 68.1","botD":"11-20","botMetric":"综合拥挤 11.9 / 战术 14.4","nowD":"12-18","nowVal":50.8,"nowMetric":"两融 532.09亿 / WF 50.8 / F1 2.689%","status":"中性兑现拉锯"},{"layer":"中际旭创 (300308)","peakD":"06-22","peakMetric":"1,382.3元 / 两融 455.008亿","botD":"11-20","botMetric":"两融 149.65亿 / 战术 25.2","nowD":"12-18","nowVal":54.4,"nowMetric":"452.0元 / 两融 161.982亿 / WF 54.4","status":"中性震荡"}],"liveAssets":[{"grp":"申万电子","code":"688256.SH","name":"寒武纪","l2":"半导体","c18":940,"pct18":-0.74,"livePx":912.9,"livePct":-2.88,"amt21":57.49,"mainNet21":-6.84,"pct5":-6.25,"pct20":-0.21,"pct60":-17.99,"pctYtd":0.43,"rz18":130.26,"rzNet18":-2.07,"f1_18":2.2,"tr21":0.987},{"grp":"申万电子","code":"688981.SH","name":"中芯国际","l2":"半导体","c18":120.15,"pct18":0.75,"livePx":117.34,"livePct":-2.34,"amt21":33.77,"mainNet21":-2.69,"pct5":-2.82,"pct20":-3.5,"pct60":-3.82,"pctYtd":-4.47,"rz18":86.51,"rzNet18":0.38,"f1_18":3.6,"tr21":1.431},{"grp":"申万电子","code":"688041.SH","name":"海光信息","l2":"半导体","c18":197,"pct18":1.34,"livePx":190.55,"livePct":-3.27,"amt21":33.8,"mainNet21":-4.01,"pct5":-4.57,"pct20":16.19,"pct60":-21.06,"pctYtd":-15.02,"rz18":77.74,"rzNet18":-1.04,"f1_18":1.7,"tr21":0.747},{"grp":"申万电子","code":"002371.SZ","name":"北方华创","l2":"半导体","c18":556.58,"pct18":1.66,"livePx":553.07,"livePct":-0.63,"amt21":36.1,"mainNet21":0.4,"pct5":6.97,"pct20":2.21,"pct60":-19.44,"pctYtd":20.58,"rz18":27.28,"rzNet18":0.6,"f1_18":0.67,"tr21":0.898},{"grp":"申万电子","code":"688012.SH","name":"中微公司","l2":"半导体","c18":275,"pct18":1.48,"livePx":273.17,"livePct":-0.67,"amt21":28.2,"mainNet21":3.91,"pct5":3.93,"pct20":5.74,"pct60":-23.03,"pctYtd":49.36,"rz18":41.48,"rzNet18":-0.52,"f1_18":1.6,"tr21":1.089},{"grp":"申万电子","code":"603986.SH","name":"兆易创新","l2":"半导体","c18":225.12,"pct18":-0.81,"livePx":226.15,"livePct":0.46,"amt21":36.84,"mainNet21":0.01,"pct5":4.09,"pct20":5.38,"pct60":-41.74,"pctYtd":5.71,"rz18":123.47,"rzNet18":0.73,"f1_18":8.18,"tr21":2.439},{"grp":"申万电子","code":"688008.SH","name":"澜起科技","l2":"半导体","c18":149.58,"pct18":-0.25,"livePx":147.34,"livePct":-1.5,"amt21":20.01,"mainNet21":-0.44,"pct5":5.27,"pct20":11.45,"pct60":-27.17,"pctYtd":25.46,"rz18":78.34,"rzNet18":0.28,"f1_18":4.57,"tr21":1.182},{"grp":"申万电子","code":"603501.SH","name":"豪威集团","l2":"半导体","c18":80.08,"pct18":-2.85,"livePx":83.01,"livePct":3.66,"amt21":10.38,"mainNet21":1.76,"pct5":12.66,"pct20":-2.8,"pct60":2.14,"pctYtd":-34,"rz18":39.24,"rzNet18":0.38,"f1_18":4.06,"tr21":1.045},{"grp":"申万电子","code":"601138.SH","name":"工业富联","l2":"消费电子","c18":38.38,"pct18":-0.78,"livePx":39.02,"livePct":1.67,"amt21":38.88,"mainNet21":2.68,"pct5":5.32,"pct20":1.91,"pct60":-37.78,"pctYtd":-36.04,"rz18":59.18,"rzNet18":1.17,"f1_18":0.78,"tr21":0.502},{"grp":"申万电子","code":"002475.SZ","name":"立讯精密","l2":"消费电子","c18":49,"pct18":0.23,"livePx":49.86,"livePct":1.76,"amt21":30.13,"mainNet21":1.76,"pct5":9.78,"pct20":7.78,"pct60":-7.63,"pctYtd":-11.39,"rz18":48.24,"rzNet18":0.49,"f1_18":1.34,"tr21":0.828},{"grp":"申万电子","code":"300476.SZ","name":"胜宏科技","l2":"元件","c18":129.46,"pct18":-1.55,"livePx":128.45,"livePct":-0.78,"amt21":20.53,"mainNet21":-1.67,"pct5":0.08,"pct20":11.6,"pct60":-43.43,"pctYtd":-55.05,"rz18":92.44,"rzNet18":-0.44,"f1_18":8.25,"tr21":1.835},{"grp":"申万电子","code":"000725.SZ","name":"京东方Ａ","l2":"光学光电子","c18":4.32,"pct18":-0.46,"livePx":4.38,"livePct":1.39,"amt21":17.48,"mainNet21":4.1,"pct5":-0.45,"pct20":-2.01,"pct60":-26.01,"pctYtd":4.98,"rz18":90.21,"rzNet18":0.26,"f1_18":5.94,"tr21":1.137},{"grp":"申万通信","code":"300308.SZ","name":"中际旭创","l2":"通信设备","c18":452,"pct18":-1.31,"livePx":446.26,"livePct":-1.27,"amt21":88.55,"mainNet21":-4.75,"pct5":6.6,"pct20":6.97,"pct60":-51.76,"pctYtd":-26.64,"rz18":161.98,"rzNet18":-6.17,"f1_18":3.25,"tr21":1.781},{"grp":"申万通信","code":"300502.SZ","name":"新易盛","l2":"通信设备","c18":197.49,"pct18":-2.26,"livePx":196.1,"livePct":-0.7,"amt21":78.77,"mainNet21":-3.98,"pct5":6.67,"pct20":8.13,"pct60":-55.93,"pctYtd":-36.2,"rz18":112.41,"rzNet18":-7.5,"f1_18":4.54,"tr21":3.174},{"grp":"申万通信","code":"300394.SZ","name":"天孚通信","l2":"通信设备","c18":151,"pct18":-2.08,"livePx":152.8,"livePct":1.19,"amt21":48.19,"mainNet21":-1.68,"pct5":8.27,"pct20":31.38,"pct60":-46.32,"pctYtd":5.74,"rz18":47.53,"rzNet18":-1.63,"f1_18":2.89,"tr21":2.929},{"grp":"申万通信","code":"002281.SZ","name":"光迅科技","l2":"通信设备","c18":102.18,"pct18":-4.42,"livePx":102,"livePct":-0.18,"amt21":26.86,"mainNet21":-0.93,"pct5":0.22,"pct20":23.49,"pct60":-47.58,"pctYtd":46.44,"rz18":27.8,"rzNet18":-0.63,"f1_18":3.46,"tr21":3.342},{"grp":"申万通信","code":"000063.SZ","name":"中兴通讯","l2":"通信设备","c18":27.67,"pct18":0.58,"livePx":28.36,"livePct":2.49,"amt21":19.32,"mainNet21":3.79,"pct5":4.61,"pct20":6.46,"pct60":-12.58,"pctYtd":-24.14,"rz18":77.7,"rzNet18":1.09,"f1_18":6.97,"tr21":1.698},{"grp":"申万通信","code":"600522.SH","name":"中天科技","l2":"通信设备","c18":22.39,"pct18":-1.88,"livePx":22.72,"livePct":1.47,"amt21":12.32,"mainNet21":1.6,"pct5":0.35,"pct20":3.98,"pct60":-36.85,"pctYtd":26.15,"rz18":40.32,"rzNet18":0.37,"f1_18":5.28,"tr21":1.59},{"grp":"申万通信","code":"600498.SH","name":"烽火通信","l2":"通信设备","c18":28.38,"pct18":-3.21,"livePx":28.91,"livePct":1.87,"amt21":10.77,"mainNet21":0.77,"pct5":-4.74,"pct20":15.23,"pct60":-34.28,"pctYtd":-9.72,"rz18":16.9,"rzNet18":-0.29,"f1_18":4.68,"tr21":2.936},{"grp":"申万通信","code":"600941.SH","name":"中国移动","l2":"通信服务","c18":103.52,"pct18":0.37,"livePx":103.91,"livePct":0.38,"amt21":7.04,"mainNet21":0.32,"pct5":-1.04,"pct20":-3.56,"pct60":10.38,"pctYtd":7.92,"rz18":14.02,"rzNet18":0.33,"f1_18":1.5,"tr21":0.754},{"grp":"申万通信","code":"600050.SH","name":"中国联通","l2":"通信服务","c18":4.16,"pct18":-0.72,"livePx":4.21,"livePct":1.2,"amt21":6.19,"mainNet21":2.11,"pct5":0,"pct20":-6.44,"pct60":-0.24,"pctYtd":-16.6,"rz18":26.9,"rzNet18":-0.07,"f1_18":2.09,"tr21":0.477},{"grp":"申万通信","code":"601728.SH","name":"中国电信","l2":"通信服务","c18":6.97,"pct18":0.58,"livePx":6.97,"livePct":0,"amt21":4.95,"mainNet21":0.21,"pct5":0.72,"pct20":-0.85,"pct60":12.6,"pctYtd":15.2,"rz18":6.52,"rzNet18":0.12,"f1_18":0.12,"tr21":0.092}],"liveEtfs":[{"code":"512480.SH","name":"半导体ETF国联安","livePx":0.801,"pre":0.804,"livePct":-0.37,"amt21":6.89,"mainNet21":-1.1,"pct5":0.88,"pct20":7.09,"pct60":-23.05,"pctYtd":9.43},{"code":"515260.SH","name":"电子ETF华宝","livePx":0.617,"pre":0.62,"livePct":-0.48,"amt21":0.42,"mainNet21":-0.01,"pct5":1.15,"pct20":4.75,"pct60":-26.9,"pctYtd":-6.09},{"code":"515880.SH","name":"通信ETF国泰","livePx":0.423,"pre":0.419,"livePct":0.95,"amt21":12.63,"mainNet21":0.55,"pct5":4.19,"pct20":11.02,"pct60":-39.91,"pctYtd":-17.62}],"windIndices":[{"code":"000001.SH","name":"上证指数","date":"20261221","time":"14:32:03","close":3625.75,"pre":3619.74,"open":3613.73,"high":3635.61,"low":3613.73,"pct":0.17,"amt_yi":5492.11,"tr":0.7603,"pe_ttm":15.9063,"pb":1.4137,"main_net_yi":266.14,"up":1845,"dn":457},{"code":"399006.SZ","name":"创业板指","date":"20261221","time":"14:32:03","close":2364.52,"pre":2338.39,"open":2343.98,"high":2383.01,"low":2343.66,"pct":1.12,"amt_yi":3053.26,"tr":2.6675,"pe_ttm":27.3219,"pb":3.9164,"main_net_yi":65.65,"up":1236,"dn":124},{"code":"000688.SH","name":"科创50","date":"20261221","time":"14:32:03","close":1331.54,"pre":1343.9,"open":1340.52,"high":1348.73,"low":1329.93,"pct":-0.92,"amt_yi":708.2,"tr":1.1972,"pe_ttm":43.5663,"pb":7.5676,"main_net_yi":-11.05,"up":529,"dn":87},{"code":"801080.SI","name":"电子(申万)","date":"20261221","time":"14:32:03","close":6442.97,"pre":6424.47,"open":6431.57,"high":6521.05,"low":6418.72,"pct":0.29,"amt_yi":2583.38,"tr":2.0867,"pe_ttm":38.15,"pb":4.36,"main_net_yi":71.28,"up":383,"dn":110},{"code":"801770.SI","name":"通信(申万)","date":"20261221","time":"14:32:03","close":4608.18,"pre":4574.1,"open":4594.81,"high":4647.77,"low":4562.37,"pct":0.75,"amt_yi":751.69,"tr":1.5459,"pe_ttm":28.77,"pb":3.46,"main_net_yi":28.46,"up":106,"dn":16}],"mktBreadth":{"time":"2026-12-21T14:31:34","adv":4578,"dec":870,"limitUp":90,"limitDown":19,"forecastAmt":"13744.40亿","allAPct":0.89,"zz2000Pct":2.16,"microPct":2.99,"hs300Pct":0,"sse50Pct":-0.45},"hotTopics":[{"title":"微软等将后量子密码迁移目标提前至2027年底","summary":"12月19日，微软宣布将关键产品抗量子迁移目标由2029年底提前至2027年底，并计划2027年初推出密码资产盘点与迁移评估工具；摩根大通锁定2027年7月1日升级节点，Fiserv成立专项团队提供后量子密码迁移服务，四川天府银行启动PQC采购，香港金管局计划成立后量子专家小组。AWS此前已称90%公有服务端点支持PQC密钥交换，目标2027年3月底前完成迁移。国内NGCC新一代商用密码算法9月公布首轮候选名单，预计2027年6月完成首轮评估；三未信安已获国家管网258万元抗量子密码订单。机构认为金融行业有望率先开启新一轮安全升级周期，产业机会沿密码芯片设备向上层应用扩散。"},{"title":"美参议院通过MATCH等对华半导体管制一揽子法案","summary":"美东12月20日，参议院以一致同意方式通过纳入MATCH、AI OVERWATCH、Chip Security等条款的出口管制一揽子法案，并送交众议院；众议院将于当地时间12月21日单独表决MATCH等五项法案，需三分之二多数通过且文本与参议院一致，参议院已休会，法案还须在2027年1月3日前由总统签字。最新文本将浸没式DUV光刻机、先进TSV沉积与刻蚀、混合键合及热压键合设备等纳入限制，静电卡盘、射频电源等关键零部件及先进晶圆厂存量设备维保服务亦纳入许可证管理。另有报道称美国拟要求芯片制造商在芯片中安装位置验证软件。机构认为管制共识强化将加速国产设备与零部件导入，并提示先进制程零部件本身买不到，短期不必过度反应表决结果。"},{"title":"特斯拉拟收购德国EMAG核心机床资产，人形设备先行","summary":"2026年11月下旬，特斯拉拟收购德国EMAG（埃马克）核心机床业务资产，机构认为人形机器人谐波柔轮、波发生器、行星齿轮的精密加工依赖高精度磨床，此举相当于特斯拉亲自下场缓解谐波减速器加工设备紧缺。日本绕线机龙头日特11月12日、11月13日、12月15日连续公告82亿、102亿、55亿日元大额订单，累计239亿日元（约10亿人民币），交货地全部指向北美。机构判断量产临近下谐波减速器、丝杠、电机等扩产周期较长环节可能成为瓶颈，并测算百万台机器人产能对应丝杠身体单机14根、需求1400万根，谐波减速器单机16个、对应1600万台需求，为25年全球产能的2.3倍。"},{"title":"OpenAI、PI、英伟达集中发布具身模型","summary":"12月14日至18日，OpenAI发布Skydive、Physical Intelligence发布π1、英伟达发布SuperSONIC。Skydive将电脑操作改为实时视频流输入，视觉点击响应时间由4.66秒缩短至最快178毫秒、提速26倍，OSWorld 2.1单任务平均耗时由约11分钟缩至约2分钟；π1将机器人动作纳入多模态预训练，单任务时长从39秒提升至约7分钟，长程任务能力提升约10倍并完成超15亿美元融资；SuperSONIC以统一视觉策略打通导航、上下楼、抓取与开关门，宇树G1真机楼梯通过率97.2%、桌面抓取成功率94%。机构认为通用大模型正从低频任务规划向实时连续动作决策延伸，仿真环境与物理交互数据价值有望提升。"}],"summaryKpis":[["12-18 全A两融余额","2.23万亿 (22260亿)","12-18净流 -64.55亿 · 占比 9.88% · WF120=48.8"],["12-21 14:32 创业板指","2364.52 (<span class=\"up\">+1.12%</span>)","PE_TTM 27.32x (6月峰 55.15x) · 成交 3053.26亿"],["12-21 14:32 科创50","1331.54 (<span class=\"dn\">-0.92%</span>)","全科创 529涨/87跌 · 12-18 CS5=94分"],["12-18 10Y / 2Y 美债","4.98% / 4.81%","12/10联储加息至 4.00%-4.25% · 贴近5%整数压制"],["12-21 全A量能与广度","13744.40亿 (4578涨/870跌)","万得全A +0.89% · 中证2000 +2.16% · 沪深300 0%"],["当前阶段判定","缩量整固 · 高低切蓄势期","四层WF全居 40.3–54.4 分中轴 · 等放量或二次出清"]]};
+const ROWS = RAW.winRows;
+const state = {
+  mode: 'norm',
+  grp: 'all',
+  sortKey: 'livePct',
+  sortDir: -1,
+  series: { kc: true, cyb: true, swElec: true, swComm: true, sse: false, tot: true, us10: true }
+};
+const META = {
+  kc: { name: '科创50', color: '#7c3aed', w: 2.5, live: RAW.windIndices.find(x => x.code === '000688.SH').close },
+  cyb: { name: '创业板指', color: '#d97706', w: 2.3, live: RAW.windIndices.find(x => x.code === '399006.SZ').close },
+  swElec: { name: '申万电子', color: '#0891b2', w: 1.8, live: RAW.windIndices.find(x => x.code === '801080.SI').close },
+  swComm: { name: '申万通信', color: '#db2777', w: 1.8, live: RAW.windIndices.find(x => x.code === '801770.SI').close },
+  sse: { name: '上证指数', color: '#0f172a', w: 1.6, live: RAW.windIndices.find(x => x.code === '000001.SH').close },
+  tot: { name: '全A两融(亿)', color: '#2563eb', w: 2.2, live: null },
+  us10: { name: '10Y美债%', color: '#dc2626', w: 1.7, dash: '4,2', live: null }
+};
+
+const tt = document.getElementById('tooltip');
+const fmt = (v, k = 2) => v == null ? '-' : Number(v).toLocaleString(undefined, { minimumFractionDigits: k, maximumFractionDigits: k });
+const sg = (v, k = 2) => v == null ? '-' : (v >= 0 ? '+' : '') + fmt(v, k);
+const cls = v => v == null ? '' : (v >= 0 ? 'up' : 'dn');
+function showTT(e, h) { tt.innerHTML = h; tt.style.display = 'block'; const w = tt.offsetWidth, hh = tt.offsetHeight; let x = e.clientX + 16, y = e.clientY + 14; if (x + w > innerWidth - 12) x = e.clientX - w - 16; if (y + hh > innerHeight - 12) y = e.clientY - hh - 16; tt.style.left = x + 'px'; tt.style.top = y + 'px'; }
+function hideTT() { tt.style.display = 'none'; }
+function svgEl(tag, attrs = {}, text = '') { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); if (text !== '') el.textContent = text; return el; }
+
+function renderKpis() {
+  document.getElementById('kpiGrid').innerHTML = RAW.summaryKpis.map(([l, v, d]) =>
+    `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="det">${d}</div></div>`
+  ).join('');
+}
+
+function renderMain() {
+  const svg = document.getElementById('decChart'); svg.innerHTML = '';
+  const sub = document.getElementById('decSubChart'); sub.innerHTML = '';
+  const W = 1200, H = 355, H2 = 155, pad = { l: 64, r: 64, t: 28, b: 34 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, ph2 = H2 - 22 - 22;
+  const n = ROWS.length;
+  const xAt = i => pad.l + i / Math.max(1, n) * pw; // Reserve rightmost slot i=n for 12-21 live dot!
+  const base = {}; for (const k in META) { const f = ROWS.find(r => r[k] != null); base[k] = f ? f[k] : 1; }
+
+  const active = Object.keys(state.series).filter(k => state.series[k]);
+  let yl0, yl1, yr0, yr1;
+  if (state.mode === 'norm') {
+    let mn = Infinity, mx = -Infinity;
+    ROWS.forEach(r => active.forEach(k => { if (r[k] != null) { const v = r[k] / base[k] * 100; mn = Math.min(mn, v); mx = Math.max(mx, v); } }));
+    active.forEach(k => { if (META[k].live != null) { const v = META[k].live / base[k] * 100; mn = Math.min(mn, v); mx = Math.max(mx, v); } });
+    const sp = Math.max(8, mx - mn); yl0 = mn - sp * 0.08; yl1 = mx + sp * 0.08;
+  } else {
+    const tv = ROWS.map(r => r.tot).filter(v => v != null), t0 = Math.min(...tv), t1 = Math.max(...tv);
+    yl0 = t0 - (t1 - t0) * 0.1; yl1 = t1 + (t1 - t0) * 0.1;
+    const iv = ROWS.flatMap(r => [r.kc, r.cyb]); iv.push(META.kc.live, META.cyb.live);
+    const i0 = Math.min(...iv), i1 = Math.max(...iv); yr0 = i0 - (i1 - i0) * 0.1; yr1 = i1 + (i1 - i0) * 0.1;
+  }
+  const yL = v => pad.t + ph - (v - yl0) / (yl1 - yl0) * ph, yR = v => pad.t + ph - (v - yr0) / (yr1 - yr0) * ph;
+
+  ROWS.forEach((r, i) => {
+    if (r.v2 === 1) svg.appendChild(svgEl('rect', { x: xAt(Math.max(0, i - 0.4)), y: pad.t, width: Math.max(4, pw / n), height: ph, fill: 'rgba(5,150,105,0.14)' }));
+    if (r.d === '2026-11-27' || r.d === '2026-12-10') {
+      svg.appendChild(svgEl('line', { x1: xAt(i), x2: xAt(i), y1: pad.t, y2: pad.t + ph, stroke: r.d === '2026-11-27' ? '#059669' : '#dc2626', 'stroke-dasharray': '4,3', 'stroke-width': 1.2 }));
+    }
+  });
+  svg.appendChild(svgEl('rect', { x: xAt(n - 0.4), y: pad.t, width: pw / n, height: ph, fill: 'rgba(37,99,235,0.07)' }));
+
+  for (let t = 0; t <= 5; t++) {
+    const v = yl0 + (yl1 - yl0) * t / 5, y = yL(v);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: '#e2e8f0', 'stroke-dasharray': t ? '3,3' : '' }));
+    svg.appendChild(svgEl('text', { x: pad.l - 8, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11 }, state.mode === 'norm' ? v.toFixed(0) : Math.round(v).toLocaleString()));
+    if (state.mode === 'raw') svg.appendChild(svgEl('text', { x: W - pad.r + 8, y: y + 4, fill: '#7c3aed', 'font-size': 11 }, Math.round(yr0 + (yr1 - yr0) * t / 5)));
+  }
+  if (state.mode === 'norm' && yl0 < 100 && yl1 > 100) svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: yL(100), y2: yL(100), stroke: '#94a3b8', 'stroke-dasharray': '5,4' }));
+
+  ROWS.forEach((r, i) => {
+    if (i === 0 || i % 3 === 0 || r.d === '2026-12-18') {
+      svg.appendChild(svgEl('text', { x: xAt(i), y: pad.t + ph + 18, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, r.d.slice(5)));
+    }
+  });
+  svg.appendChild(svgEl('text', { x: xAt(n), y: pad.t + ph + 18, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 10, 'font-weight': 700 }, '12-21盘'));
+
+  const drawList = state.mode === 'raw' ? ['tot', 'cyb', 'kc'] : ['sse', 'us10', 'swComm', 'swElec', 'tot', 'cyb', 'kc'];
+  for (const k of drawList) {
+    if (!state.series[k]) continue;
+    let p = '';
+    ROWS.forEach((r, i) => {
+      if (r[k] == null) return;
+      const y = state.mode === 'norm' ? yL(r[k] / base[k] * 100) : (k === 'tot' ? yL(r[k]) : yR(r[k]));
+      p += (p ? 'L' : 'M') + xAt(i).toFixed(1) + ',' + y.toFixed(1);
+    });
+    if (META[k].live != null) {
+      const yLive = state.mode === 'norm' ? yL(META[k].live / base[k] * 100) : yR(META[k].live);
+      p += 'L' + xAt(n).toFixed(1) + ',' + yLive.toFixed(1);
+      svg.appendChild(svgEl('circle', { cx: xAt(n), cy: yLive, r: 4, fill: '#fff', stroke: META[k].color, 'stroke-width': 2 }));
+    }
+    if (p) svg.appendChild(svgEl('path', { d: p, fill: 'none', stroke: META[k].color, 'stroke-width': META[k].w, 'stroke-dasharray': META[k].dash || '', 'stroke-linejoin': 'round' }));
+  }
+
+  // Sub-chart
+  const ySub = v => 22 + ph2 - v / 100 * ph2;
+  sub.appendChild(svgEl('rect', { x: pad.l, y: ySub(100), width: pw, height: ySub(75) - ySub(100), fill: 'rgba(124,58,237,0.06)' }));
+  sub.appendChild(svgEl('rect', { x: pad.l, y: ySub(18), width: pw, height: ySub(0) - ySub(18), fill: 'rgba(5,150,105,0.08)' }));
+  for (const [v, c] of [[75, '#7c3aed'], [50, '#94a3b8'], [18, '#059669']]) {
+    sub.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: ySub(v), y2: ySub(v), stroke: c, 'stroke-dasharray': '4,3' }));
+    sub.appendChild(svgEl('text', { x: pad.l - 8, y: ySub(v) + 4, 'text-anchor': 'end', fill: c, 'font-size': 10.5 }, v));
+  }
+  sub.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#0f172a', 'font-size': 11, 'font-weight': 700 }, '子图：全A WF120 (黑)  |  申万电子 WF90 (青)  |  科创 CS5 紧度分位 (紫点线, 12-18=94.4)  |  创指 Ami5P (橙)'));
+  const drawSub = (fn, col, w, dash = '') => { let p = ''; ROWS.forEach((r, i) => { const v = fn(r); if (v != null) p += (p ? 'L' : 'M') + xAt(i).toFixed(1) + ',' + ySub(v).toFixed(1); }); if (p) sub.appendChild(svgEl('path', { d: p, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-dasharray': dash })); };
+  drawSub(r => r.cybAmi5P, '#d97706', 1.5);
+  drawSub(r => r.kcCS5P, '#7c3aed', 1.8, '3,2');
+  drawSub(r => r.elecWf, '#0891b2', 1.8);
+  drawSub(r => r.wf120, '#0f172a', 2.2);
+
+  // Hover crosshair covering 0..n (n = live 12-21)
+  const ch = svgEl('line', { y1: pad.t, y2: pad.t + ph, stroke: '#334155', 'stroke-dasharray': '3,3', visibility: 'hidden' }); svg.appendChild(ch);
+  const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+  hit.addEventListener('mousemove', e => {
+    const rc = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(n, Math.round(((e.clientX - rc.left) / rc.width * W - pad.l) / pw * n)));
+    const x = xAt(i); ch.setAttribute('x1', x); ch.setAttribute('x2', x); ch.setAttribute('visibility', 'visible');
+    if (i === n) {
+      let h = `<div class="tt-date"><span>2026-12-21 14:32 盘中</span><span>Wind 实时快照</span></div>`;
+      RAW.windIndices.forEach(idx => { h += `<div class="tt-row"><span>${idx.name}</span><strong class="${cls(idx.pct)}">${fmt(idx.close)} (${sg(idx.pct)}%)</strong></div>`; });
+      h += `<div class="tt-row"><span>全市场涨跌比 / 预估成交</span><span>${RAW.mktBreadth.adv} : ${RAW.mktBreadth.dec} · ${RAW.mktBreadth.forecastAmt}</span></div>`;
+      showTT(e, h);
+    } else {
+      const r = ROWS[i];
+      let h = `<div class="tt-date"><span>${r.d}</span><span>WF120: ${r.wf120}</span></div>`;
+      h += `<div class="tt-row"><span style="color:#c4b5fd">科创50 / 创指</span><strong>${fmt(r.kc)} / ${fmt(r.cyb)} (PE ${r.cybPe ? r.cybPe.toFixed(1)+'x' : '-'})</strong></div>`;
+      h += `<div class="tt-row"><span style="color:#67e8f9">申万电子 / 通信 (官方)</span><span>${fmt(r.swElec)} / ${fmt(r.swComm)}</span></div>`;
+      h += `<div class="tt-row"><span style="color:#93c5fd">全A两融 / 日净流</span><span>${fmt(r.tot,0)}亿 (${sg(r.net,1)})</span></div>`;
+      h += `<div class="tt-row"><span style="color:#fca5a5">10Y 美债 / 科创CS5P</span><span>${fmt(r.us10)}% / ${Math.round(r.kcCS5P||0)}分</span></div>`;
+      showTT(e, h); showDay(r.d, false);
+    }
+  });
+  hit.addEventListener('mouseleave', () => { ch.setAttribute('visibility', 'hidden'); hideTT(); });
+  svg.appendChild(hit);
+}
+
+function showDay(d, sync = true) {
+  const r = ROWS.find(x => x.d === d); if (!r) return;
+  if (sync) document.querySelectorAll('#dayBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.d === d));
+  const tag = r.v2 === 1 ? '▲ +1 冰点底' : (r.d === '2026-12-18' ? '中性整固消化' : '结构博弈日');
+  document.getElementById('daySpotlight').innerHTML = `
+    <div><div class="dc-lbl">日期 (${tag})</div><div class="dc-val">${r.d} · WF120 ${r.wf120}</div></div>
+    <div><div class="dc-lbl">科创50 / 创业板 (PE)</div><div class="dc-val">${fmt(r.kc,1)} / ${fmt(r.cyb,1)} (${r.cybPe ? r.cybPe.toFixed(1)+'x' : '-'})</div></div>
+    <div><div class="dc-lbl">全A两融 / 单日净流</div><div class="dc-val">${fmt(r.tot,0)}亿 (${sg(r.net,1)})</div></div>
+    <div><div class="dc-lbl">申万电子 / 通信 WF90</div><div class="dc-val">电子 ${r.elecWf ?? '-'} · 通信 ${r.commWf ?? '-'} · 中际 ${r.zjWf ?? '-'}</div></div>
+    <div><div class="dc-lbl">10Y 美债 / 科创CS5P</div><div class="dc-val">${fmt(r.us10)}% · CS ${Math.round(r.kcCS5P||0)}分 (Ami ${Math.round(r.cybAmi5P||0)}分)</div></div>`;
+}
+
+function renderGaugesAndTopics() {
+  document.getElementById('gaugeList').innerHTML = RAW.fourLayer.map(g => {
+    const col = g.nowVal >= 75 ? '#dc2626' : g.nowVal <= 20 ? '#059669' : '#2563eb';
+    return `<div class="gauge-card">
+      <div class="gauge-top"><span>${g.layer}</span><span class="badge ${g.nowVal>=75?'badge-red':g.nowVal<=20?'badge-green':'badge-blue'}">${g.status} (${g.nowVal}分)</span></div>
+      <div class="gauge-track"><div class="gauge-fill" style="width:${g.nowVal}%;background:${col}"></div></div>
+      <div class="gauge-sub"><span>冰点(${g.botD}): ${g.botMetric}</span><span>最新(${g.nowD}): <strong>${g.nowMetric}</strong></span><span>6月峰(${g.peakD}): ${g.peakMetric}</span></div>
+    </div>`;
+  }).join('');
+
+  const r18 = ROWS.find(x => x.d === '2026-12-18');
+  document.getElementById('diagCallout').innerHTML = `<strong>12月下旬核心盘面诊断：</strong>全A及电子、通信、中际四层拥挤度全部集中在 <code>40.3–54.4 分位</code>（中性中轴），创指 <code>PE_TTM</code> 已从 6 月 <code>55.15x</code> 腰斩至 <code>27.32x</code>，下杀空间受估值与经济工作会议托底约束；但与此同时 <code>12-18</code> 科创板短线价差 <code>CS5P=${Math.round(r18.kcCS5P)}分</code> 且美债逼近 <code>5%</code>（<code>4.98%</code>）、成交缩量至 <code>1.35万亿</code>，导致资金只围绕<strong>软件/AI安全/端侧等低位题材高低切</strong>，暂无立刻启动主升的增量条件。`;
+
+  const staticMacros = [
+    { title: '12/09–10 中央经济工作会议：定调 2027 财政更积极有效、货币适度宽松', summary: '明确实施积极有为宏观政策，继续把新质生产力与科技自立作为十五五开局重点，从政策与流动性下限封杀类似 11 月下旬系统性风险。' },
+    { title: '12/10 美联储 FOMC 加息 25bp 至 4.00%–4.25% 且点阵图偏鹰', summary: '指引 2027 年或进一步加息 2 次，上调经济与通胀预期；截至 12-18 美债 10Y 收于 4.98%、2Y 4.81%，限制全球高久期算力资产单边拔估值上限。' },
+  ];
+  document.getElementById('catalystList').innerHTML = [...staticMacros, ...RAW.hotTopics.slice(0, 3)].map(t =>
+    `<div class="topic-card"><h4>${t.title}</h4><p>${t.summary}</p></div>`
+  ).join('');
+}
+
+function renderLiveTable() {
+  document.getElementById('etfStrip').innerHTML = RAW.liveEtfs.map(e =>
+    `<div class="kpi" style="padding:10px 14px"><div class="lbl">${e.name} (${e.code}) · 12-21 14:32</div><div class="val">${fmt(e.livePx,3)} <span class="${cls(e.livePct)}" style="font-size:14px">${sg(e.livePct)}%</span></div><div class="det">5日 ${sg(e.pct5)}% · 20日 ${sg(e.pct20)}% · 60日 ${sg(e.pct60)}% · 今日成交 ${fmt(e.amt21,2)}亿</div></div>`
+  ).join('');
+
+  const cols = [
+    ['name', '标的'], ['grp', '板块'], ['c18', '12-18收'], ['livePx', '12-21 14:32'], ['livePct', '今日涨跌%'],
+    ['amt21', '今日成交(亿)'], ['mainNet21', '今日主力(亿)'], ['pct5', '5日%'], ['pct20', '20日%'], ['pct60', '60日%'],
+    ['rz18', '12-18两融(亿)'], ['rzNet18', '12-18净流(亿)'], ['f1_18', 'F1占比%']
+  ];
+  const filtered = RAW.liveAssets.filter(s => state.grp === 'all' || s.grp === state.grp)
+    .slice().sort((a, b) => { const x = a[state.sortKey], y = b[state.sortKey]; return (typeof x === 'string' ? x.localeCompare(y) : (x ?? -999) - (y ?? -999)) * state.sortDir; });
+  let h = '<thead><tr>' + cols.map(([k, l]) => `<th class="sortable" data-k="${k}">${l}${state.sortKey === k ? (state.sortDir < 0 ? ' ▼' : ' ▲') : ''}</th>`).join('') + '</tr></thead><tbody>';
+  filtered.forEach(s => {
+    h += `<tr><td><strong>${s.name}</strong> <span style="color:#64748b;font-size:11px">${s.l2}</span></td><td>${s.grp}</td><td>${fmt(s.c18)}</td><td><strong>${fmt(s.livePx)}</strong></td>` +
+      `<td class="${cls(s.livePct)}"><strong>${sg(s.livePct)}%</strong></td><td>${fmt(s.amt21)}</td><td class="${cls(s.mainNet21)}">${sg(s.mainNet21)}</td>` +
+      `<td class="${cls(s.pct5)}">${sg(s.pct5)}%</td><td class="${cls(s.pct20)}">${sg(s.pct20)}%</td><td class="${cls(s.pct60)}">${sg(s.pct60)}%</td>` +
+      `<td>${fmt(s.rz18,1)}</td><td class="${cls(s.rzNet18)}">${sg(s.rzNet18)}</td><td>${fmt(s.f1_18)}%</td></tr>`;
+  });
+  document.getElementById('liveTable').innerHTML = h + '</tbody>';
+  document.querySelectorAll('#liveTable th.sortable').forEach(th => th.addEventListener('click', () => {
+    const k = th.dataset.k;
+    if (state.sortKey === k) state.sortDir *= -1; else { state.sortKey = k; state.sortDir = -1; }
+    renderLiveTable();
+  }));
+}
+
+const bind = (sel, fn) => document.querySelectorAll(sel + ' .btn').forEach(b => b.addEventListener('click', () => { document.querySelectorAll(sel + ' .btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); fn(b); }));
+bind('#modeBtns', b => { state.mode = b.dataset.mode; renderMain(); });
+document.querySelectorAll('#dayBtns .btn').forEach(b => b.addEventListener('click', () => showDay(b.dataset.d, true)));
+document.querySelectorAll('#mainLegend .toggle-chip').forEach(c => c.addEventListener('click', () => { const k = c.dataset.series; state.series[k] = !state.series[k]; c.classList.toggle('off', !state.series[k]); renderMain(); }));
+bind('#liveFilterBtns', b => { state.grp = b.dataset.grp; renderLiveTable(); });
+
+renderKpis(); renderMain(); showDay('2026-12-18', true); renderGaugesAndTopics(); renderLiveTable();
+</script>
+</body>
+</html>
