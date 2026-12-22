@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中际旭创 (300308.SZ) 2026年两融反向拥挤度（MCCI）专属复盘看板</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #94a3b8;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --red: #dc2626;
+    --green: #059669;
+    --amber: #d97706;
+    --violet: #7c3aed;
+    --cyan: #0891b2;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 14px rgba(15,23,42,0.04);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 60px; }
+
+  .top-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px;
+    margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .nav-brand { font-size: 13px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-link {
+    text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--muted);
+    padding: 6px 12px; border-radius: 8px; transition: all .15s; border: 1px solid transparent;
+  }
+  .nav-link:hover { background: #f1f5f9; color: var(--ink); }
+  .nav-link.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; font-weight: 700; }
+
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #b91c1c 100%);
+    color: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.16);
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .hero p.sub { margin: 0; color: #e2e8f0; font-size: 14px; max-width: 940px; }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.2);
+    color: #f8fafc; font-size: 12px; padding: 4px 10px; border-radius: 999px;
+  }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px;
+  }
+  @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .kpi .val { font-size: 19.5px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi .det { font-size: 11.5px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .up { color: var(--red); }
+  .dn { color: var(--green); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .card-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
+  .card-desc { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-group { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; gap: 2px; }
+  .btn {
+    border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+    padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all .15s;
+  }
+  .btn:hover { color: var(--ink); }
+  .btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; align-items: center; }
+  .toggle-chip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff;
+    cursor: pointer; user-select: none; transition: all .15s;
+  }
+  .toggle-chip.off { opacity: 0.42; background: #f8fafc; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .chart-box { position: relative; width: 100%; overflow: hidden; }
+  svg.chart { width: 100%; height: auto; display: block; user-select: none; }
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 9999; display: none;
+    background: rgba(15, 23, 42, 0.96); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 10px 12px; font-size: 12px; min-width: 255px; max-width: 350px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28); font-variant-numeric: tabular-nums;
+  }
+  .tt-date { font-weight: 700; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 5px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .tt-row { display: flex; justify-content: space-between; gap: 12px; margin: 2px 0; }
+  .tt-evt { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.2); color: #fde68a; font-size: 11.5px; line-height: 1.4; }
+
+  .two-col { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 20px; }
+  @media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 11.5px; }
+  tr:hover td { background: #f8fafc; }
+  .table-scroll { overflow-x: auto; }
+
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-amber { background: #fef3c7; color: #b45309; }
+  .badge-green { background: #d1fae5; color: #047857; }
+  .badge-teal { background: #ccfbf1; color: #0f766e; }
+  .badge-slate { background: #e2e8f0; color: #334155; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+
+  .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 1024px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .timeline { grid-template-columns: 1fr; } }
+  .tl-item {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #fcfcfd;
+    border-top: 3px solid var(--primary);
+  }
+  .tl-item.hot { border-top-color: var(--red); }
+  .tl-item.cool { border-top-color: var(--green); }
+  .tl-item.turn { border-top-color: var(--amber); }
+  .tl-date { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .tl-title { font-size: 14px; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
+  .tl-body { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+  .callout {
+    background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0;
+    font-size: 13px; color: var(--ink); margin-top: 14px;
+  }
+  .callout strong { color: var(--primary); }
+  .mcci-panel { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; align-items: stretch; }
+  @media (max-width: 960px) { .mcci-panel { grid-template-columns: 1fr; } }
+  .formula-box { background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 16px 18px; font-size: 12.5px; }
+  .formula-box code { color: #93c5fd; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+  .factor-bars { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .fbar-row { display: grid; grid-template-columns: 168px 1fr 135px; gap: 10px; align-items: center; font-size: 12.5px; }
+  .fbar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .fbar-fill { height: 100%; border-radius: 999px; transition: width .2s; }
+  footer {
+    text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="top-nav">
+    <div class="nav-brand">📊 2026 A股两融反向拥挤度（MCCI）研究矩阵</div>
+    <div class="nav-links">
+      <a class="nav-link" href="a_share_margin_2026_review.html">全市场大势 v1</a>
+      <a class="nav-link" href="a_share_mcci_v2_2026_review.html">MCCI v2.0 微观融合复盘</a>
+      <a class="nav-link" href="june_july_2026_tech_review.html">专题：6–7月科技极致复盘</a>
+      <a class="nav-link" href="regime_playbook_2026.html">三大窗口对照</a>
+      <a class="nav-link" href="dec_2026_outlook.html">12月下旬诊断</a>
+      <a class="nav-link active" href="zjxc_300308_mcci_2026.html">个股标杆：中际旭创 (300308)</a>
+      <a class="nav-link" href="sw_electronics_mcci_2026.html">行业专题：申万电子 (801080)</a>
+      <a class="nav-link" href="sw_telecom_mcci_2026.html">行业专题：申万通信 (801770)</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>中际旭创 (300308.SZ) · 2026年个股专属反向拥挤度（Stock-MCCI）深度复盘</h1>
+    <p class="sub">
+      作为 2026 年全 A 股<strong>第一大两融重仓股（峰值 468.98 亿元）</strong>与全球 800G/1.6T 光模块总龙头，中际旭创全年演绎了“Q1缩量出清（534.8元）→ Q2万亿市值主升（1,382.33元）→ 7月港股上市兑现与H2深幅去杠杆（393.0元）→ 11月末20cm涨停修复（445.0元）”的极致周期，是检验<strong>“流通市值标准化 MCCI”消除个股假信号</strong>的最佳实证样本。
+    </p>
+    <div class="hero-meta">
+      <span class="pill">申万归属：通信 (801770.SI) · 通信网络设备及器件</span>
+      <span class="pill">两融序列：2026-01-05 至 2026-12-15 (230交易日)</span>
+      <span class="pill">行情序列：2026-01-05 至 2026-12-16 (231交易日，零除权缺口)</span>
+      <span class="pill">2026前三季业绩：营收 695.47亿 (+178.1%) · 归母净利 222.38亿 (+211.8%)</span>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">最新股价 / 流通市值 (12-16)</div>
+      <div class="val">445.00 元 <span class="up" style="font-size:13px">+6.41%</span></div>
+      <div class="det">流通市值 4,914亿 · 年内 <span class="dn">-28.63%</span></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">最新两融余额 (12-15)</div>
+      <div class="val">174.94 亿元</div>
+      <div class="det">较峰值回撤 <span class="dn">-62.70%</span> · 年内 <span class="dn">-17.37%</span></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">年内股价 / 两融峰值</div>
+      <div class="val">1,382元 / 468.98亿</div>
+      <div class="det">06-22 市值破 1.53万亿 · 06-24 全A两融榜首</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">筹码杠杆渗透率 F1 (12-15)</div>
+      <div class="val">3.79% <span class="badge badge-amber">偏高</span></div>
+      <div class="det">年内区间 2.45%(05-12) ~ 3.92%(12-09)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">全年累计融资买 / 还</div>
+      <div class="val">8,036 / 8,071 亿</div>
+      <div class="det">07-30 港股上市日最大净偿还 <span class="dn">-40.50亿</span></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">90日滚动 MCCI 读数 (12-15)</div>
+      <div class="val">79.9 分</div>
+      <div class="det">07-10 逃顶 <strong>89.4分</strong> · 03-13 抄底 <strong>9.9分</strong></div>
+    </div>
+  </section>
+
+  <!-- Main Overlay Chart -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">一、股价、两融余额与筹码杠杆渗透率（F1）全景叠加（叠加创业板指 / 通信ETF复权基准）</h2>
+        <p class="card-desc">核心看点：4~6月股价翻倍主升期，<strong>两融余额翻倍（蓝线）但 F1 渗透率反而降至 2.45%~2.97%（青线）</strong>，证明是基本面市值扩张而非杠杆泡沫；7月中旬与12月上旬股价回落但杠杆资金惜售抄底，F1 逆势升破 3.67%！</p>
+      </div>
+      <div class="controls">
+        <div class="btn-group" id="modeBtns">
+          <button class="btn active" data-mode="norm">归一化对比 (=100)</button>
+          <button class="btn" data-mode="raw">双轴原始值 (左:两融亿 / 右:股价元)</button>
+        </div>
+        <div class="btn-group" id="rangeBtns">
+          <button class="btn active" data-range="all">全年</button>
+          <button class="btn" data-range="h1">H1蓄势与万亿冲顶(1-6月)</button>
+          <button class="btn" data-range="jul">7-8月港股上市与去杠杆</button>
+          <button class="btn" data-range="h2">9-12月深跌出清与20cm反攻</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend-row" id="mainLegend">
+      <span class="toggle-chip" data-series="close"><i class="swatch" style="background:#dc2626"></i>中际旭创股价 (元)</span>
+      <span class="toggle-chip" data-series="rzrqye"><i class="swatch" style="background:#2563eb"></i>个股两融余额 (亿元)</span>
+      <span class="toggle-chip" data-series="f1"><i class="swatch" style="background:#0891b2"></i>F1 筹码杠杆渗透率 (两融/流通市值)</span>
+      <span class="toggle-chip" data-series="etf"><i class="swatch" style="background:#7c3aed"></i>通信ETF复权净值 (515880.SH)</span>
+      <span class="toggle-chip off" data-series="cyb"><i class="swatch" style="background:#d97706"></i>创业板指 (399006.SZ)</span>
+      <span class="badge badge-red">红区：90日滚动MCCI ≥ 85 (高位拥挤恶化预警)</span>
+      <span class="badge badge-green">绿区：90日滚动MCCI ≤ 16 (筹码流量双出清)</span>
+    </div>
+    <div class="chart-box">
+      <svg id="mainChart" class="chart" viewBox="0 0 1200 390"></svg>
+      <svg id="crowdChart" class="chart" viewBox="0 0 1200 165" style="margin-top:4px;border-top:1px dashed #e2e8f0"></svg>
+    </div>
+    <div class="callout">
+      <strong>为什么个股迁移必须将 F1 标准化为“两融余额 / 流通市值”？</strong> 下方副图同时绘制了<strong>标准化 90日滚动 MCCI（红实线）</strong>与<strong>未标准化原始余额 MCCI（灰虚线）</strong>：① 4月中旬至6月下旬（810→1,382元），灰虚线有 23 个交易日飙上 85~99 分（误报卖飞主升浪），而红实线因流通市值同步扩张始终处于 <strong>44~80 分、未触发 85 警报</strong>；② 10月中旬（724→590元下跌中继），灰虚线跌至 4~9 分（误报抄底飞刀），而红实线识别出 F1 仍高达 3.5%（套牢盘未出清），维持 <strong>41~52 分拒绝盲目抄底</strong>，成功规避后续至 393 元的腰斩！
+    </div>
+  </section>
+
+  <!-- Method Contrast + Flow Breakdown -->
+  <section class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">二、微观杠杆解剖：月度买还净流、F1渗透率曲线与交易占比</h2>
+          <p class="card-desc">追踪 8,036 亿融资买盘在冲顶、港股上市兑现与 80% 保证金新政下的剧烈切换。</p>
+        </div>
+        <div class="btn-group" id="flowTabs">
+          <button class="btn active" data-flow="monthly">月度融资净流</button>
+          <button class="btn" data-flow="f1">F1渗透率演变</button>
+          <button class="btn" data-flow="f2f3">交易占比F2 & 周转F3</button>
+        </div>
+      </div>
+      <div class="chart-box">
+        <svg id="flowChart" class="chart" viewBox="0 0 680 315"></svg>
+      </div>
+      <div id="flowCaption" class="callout"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">三、改良标准化 MCCI vs 传统原始余额指标：四大实战分水岭</h2>
+          <p class="card-desc">直观对比两种 F1 定义在 2026 年四大关键波段中的信号质量差异</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>关键阶段与股价位置</th>
+              <th>传统原始余额 MCCI</th>
+              <th>流通市值标准化 MCCI</th>
+              <th>后续真实走势与胜负判定</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>03-10 ~ 03-13</strong><br/><span style="color:#64748b;font-size:11.5px">Q1缩量底 (534.8~547元)</span></td>
+              <td><span class="badge badge-green">5.9 ~ 9.3 分</span></td>
+              <td><span class="badge badge-green">9.9 ~ 13.6 分 (S2底)</span></td>
+              <td class="up"><strong>03-13 后20日 +36.2%；534.8→1,382元 +158.5%</strong><br/><span style="color:#64748b;font-size:11px">两者共振锁定全年黄金起涨点</span></td>
+            </tr>
+            <tr>
+              <td><strong>04-16 ~ 05-29</strong><br/><span style="color:#64748b;font-size:11.5px">业绩主升中继 (810→1,161元)</span></td>
+              <td><span class="badge badge-red">85 ~ 99.3 分 (误报逃顶)</span></td>
+              <td><span class="badge badge-blue">44.1 ~ 65.4 分 (健康持有)</span></td>
+              <td class="up"><strong>继续上攻至 1,382.33 元 (+70.7%)</strong><br/><span style="color:#047857;font-size:11px">✔ 标准化消除“牛股恐高症”过早卖飞</span></td>
+            </tr>
+            <tr>
+              <td><strong>07-10 & 07-16</strong><br/><span style="color:#64748b;font-size:11.5px">高位滞涨破位 (1,094~1,113元)</span></td>
+              <td><span class="badge badge-slate">71.5 ~ 77.8 分 (钝化漏报)</span></td>
+              <td><span class="badge badge-red">89.4 / 85.9 分 (S3逃顶)</span></td>
+              <td class="dn"><strong>后20日 -15.9% / -17.3%，H2深跌至 393元</strong><br/><span style="color:#047857;font-size:11px">✔ 精准捕捉“价跌杠杆不退”恶化拐点</span></td>
+            </tr>
+            <tr>
+              <td><strong>10-12 ~ 10-22</strong><br/><span style="color:#64748b;font-size:11.5px">秋季阴跌中继 (724→590元)</span></td>
+              <td><span class="badge badge-green">4.3 ~ 9.1 分 (误报抄底)</span></td>
+              <td><span class="badge badge-slate">40.8 ~ 52.2 分 (套牢未清)</span></td>
+              <td class="dn"><strong>随后继续暴跌 -33.4% 至 393.0元</strong><br/><span style="color:#047857;font-size:11px">✔ 识别 F1≈3.5% 被动套牢，规避接飞刀</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>个股 MCCI 迁移铁律：</strong> 个股股价弹性远大于宽基指数（年内振幅超 3.5 倍）。唯有以 <code>F1 = 两融余额 / 流通市值</code> 度量真实筹码杠杆负载，才能区分<strong>“业绩驱动的健康加杠杆”</strong>与<strong>“市值萎缩下的被动高杠杆套牢”</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Factor Live Inspector -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">四、个股 MCCI 四因子实时解剖仪（点击典型拐点或在主图悬停鼠标联动）</h2>
+        <p class="card-desc">实时透视任意交易日的 F1 筹码渗透率、F2 融资占成交比、F3 融资内生换手率与 F4 渗透率 20 日乖离。</p>
+      </div>
+      <div class="btn-group" id="mcciPresetBtns">
+        <button class="btn" data-d="2026-02-05">02-05 年初过热</button>
+        <button class="btn" data-d="2026-03-13">03-13 黄金坑底</button>
+        <button class="btn" data-d="2026-05-12">05-12 主升低渗透</button>
+        <button class="btn" data-d="2026-06-22">06-22 1382元巅峰</button>
+        <button class="btn" data-d="2026-07-10">07-10 拥挤恶化顶</button>
+        <button class="btn" data-d="2026-11-20">11-20 149亿谷底</button>
+        <button class="btn" data-d="2026-11-30">11-30 80%新政抢筹</button>
+        <button class="btn active" data-d="2026-12-15">12-15 最新水位</button>
+      </div>
+    </div>
+    <div class="mcci-panel">
+      <div class="formula-box">
+        <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;color:#fde68a">个股标准化 Stock-MCCI 公式体系 (W=90交易日无未来函数)</div>
+        <div style="margin-bottom:8px"><code>Stock_MCCI = 0.35·P(F1) + 0.25·P(F2) + 0.25·P(F3) + 0.15·P(F4)</code></div>
+        <div style="color:#cbd5e1;line-height:1.6">
+          • <b>F1 筹码杠杆渗透(35%)</b>：<code>两融余额 / 流通市值 × 100%</code> (中位数 3.23%)<br/>
+          • <b>F2 交易杠杆占比(25%)</b>：<code>融资买入额 / 个股成交额 × 100%</code> (中位数 13.28%)<br/>
+          • <b>F3 融资内生周转(25%)</b>：<code>融资买入额 / 融资余额 × 100%</code> (中位数 12.07%)<br/>
+          • <b>F4 渗透率乖离度(15%)</b>：<code>(F1 / MA20(F1) - 1) × 100%</code><br/>
+          <hr style="border:0;border-top:1px dashed rgba(255,255,255,0.18);margin:8px 0"/>
+          <span style="color:#fca5a5">▼ 个股过热逃顶区：</span><code>WF90 ≥ 85 分</code>（全年触发3日，未来20日胜率 <b>0.0%</b>）<br/>
+          <span style="color:#6ee7b7">▲ 个股出清低吸区：</span><code>WF90 ≤ 15 分</code>（或战术流量 ≤26 分 + 放量阳线确认）
+        </div>
+      </div>
+      <div>
+        <div id="mcciHead" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap;gap:8px"></div>
+        <div id="mcciBars" class="factor-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signals & Backtest -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">五、2026年五大关键拥挤度拐点复盘表与无未来函数区间胜率回测</h2>
+        <p class="card-desc">基于 2026 全年 230 个两融交易日检验不同 Stock-MCCI 水位下的未来 5 / 10 / 20 日真实股价收益与超额表现。</p>
+      </div>
+      <div class="btn-group" id="fwdBtns">
+        <button class="btn" data-fwd="5">未来 5 日</button>
+        <button class="btn active" data-fwd="10">未来 10 日</button>
+        <button class="btn" data-fwd="20">未来 20 日</button>
+      </div>
+    </div>
+    <div class="table-scroll" style="margin-bottom:16px">
+      <table id="signalsTable"></table>
+    </div>
+    <div class="table-scroll">
+      <table id="backtestTable"></table>
+    </div>
+    <div class="callout">
+      <strong>对照组结论：</strong> 未标准化的原始余额口径在“≥85 卖出”时后20日反而平均 <strong>+7.09%</strong>（卖飞），在“≤15 买入”时后20日平均 <strong>-11.06%</strong>（接飞刀）；标准化口径则分别为 <strong>-12.24%（胜率 0%）</strong> 与 <strong>+27.63%（胜率 100%）</strong>。注意：极端区样本仅 3~4 日且集中在少数波段，统计意义有限，宜作为结构性证据而非稳定胜率。
+    </div>
+  </section>
+
+  <!-- Public Info 6-Stage Review -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">六、基于公开市场信息与产业订单脉络的 2026 六阶段复盘</h2>
+        <p class="card-desc">结合财报兑现、800G/1.6T 硅光量产、港股主板上市、海外供应链传闻与两融政策还原资金博弈真相</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item turn">
+        <div class="tl-date"><span>阶段一 · 01 ~ 03月中旬</span><span class="badge badge-green">缩量黄金坑</span></div>
+        <h3 class="tl-title">100%保证金新政洗盘，3月中旬极致出清</h3>
+        <p class="tl-body">01-19 全市场融资保证金比例上调至 100%，02-05 局部反弹时 F1 触及 3.78%（WF90=87.9）预警回落。经历一个月缩量换手，<strong>03-13</strong> 两融缩至 193.42亿、周转率降至 6.51%，<strong>WF90 跌至全年最低 9.9 分</strong>，精准锁定 534.80 元全年起涨大底。</p>
+      </div>
+      <div class="tl-item hot">
+        <div class="tl-date"><span>阶段二 · 03月下旬 ~ 06-24</span><span class="badge badge-red">万亿市值登顶</span></div>
+        <h3 class="tl-title">800G爆发+1.6T起量，登顶全A第一重仓</h3>
+        <p class="tl-body">海外云巨头 AI 推理资本开支超预期，公司 800G 大批量交付、1.6T 硅光阶梯式放量（2026前三季净利同比暴增 <strong>+211.81%</strong> 至 222.38亿，毛利率 ~46.6%）。<strong>06-22</strong> 股价摸高 <strong>1,382.33元</strong>（流通市值 1.53万亿），<strong>06-24</strong> 两融达 <strong>468.98亿</strong>居全A榜首。</p>
+      </div>
+      <div class="tl-item hot">
+        <div class="tl-date"><span>阶段三 · 07-01 ~ 07-31</span><span class="badge badge-red">拥挤恶化与H股上市</span></div>
+        <h3 class="tl-title">7月中旬触发逃顶门禁，7/30港股上市兑现</h3>
+        <p class="tl-body">6-22 见顶后股价高位反抽滞涨，融资盘仍惯性加仓（07-16 F2 达 18.94%），<strong>07-10 / 07-16</strong> 连续触发 <strong>WF90 ≥ 85 分过热恶化警报</strong>。<strong>07-30</strong> 公司正式登陆<strong>港交所主板</strong>，当日 A 股融资盘借利好集中兑现，创下全年最大单日净偿还 <strong>-40.50 亿元</strong>。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date"><span>阶段四 · 08 ~ 10月</span><span class="badge badge-amber">传闻扰动与去泡沫</span></div>
+        <h3 class="tl-title">三季报高增难敌筹码拥挤与供应链传闻</h3>
+        <p class="tl-body">8月短暂反抽（08-05 单日融资买入 102.36亿峰值）后，10月市场受海外客户供应链审查及硅光份额博弈等市场传闻扰动，高估值抱团瓦解。10月中上旬两融余额虽持续回落，但市值缩水更快，<strong>F1 维持在 3.5%~3.85%</strong>，呈现典型“多杀多被动套牢”；10月全月融资净偿还 <strong>-130.24亿</strong>，为全年最大单月。</p>
+      </div>
+      <div class="tl-item cool">
+        <div class="tl-date"><span>阶段五 · 11-01 ~ 11-30</span><span class="badge badge-blue">冰点反转与20cm涨停</span></div>
+        <h3 class="tl-title">149亿两融谷底 + 80%保证金点燃反攻</h3>
+        <p class="tl-body"><strong>11-17~20</strong> 股价探底 <strong>393.00元</strong>，两融余额缩至年内谷底 <strong>149.65亿</strong>（较峰值出清 <strong>-68.09%</strong>），战术流量拥挤度降至 25.3 分。伴随 2027 年订单锁定量超预期及 80% 保证金新政催化，<strong>11-27 单日 20cm 涨停 (+19.98%)</strong>，11-30 融资净买 +8.71亿（周转 34.31%）。</p>
+      </div>
+      <div class="tl-item turn">
+        <div class="tl-date"><span>阶段六 · 12-01 ~ 12-16</span><span class="badge badge-teal">底部蓄力二次回升</span></div>
+        <h3 class="tl-title">上游光芯片大单印证景气，F1升至高位</h3>
+        <p class="tl-body">12月上旬回踩 405 元箱体时，融资资金逆势净买推升余额至 <strong>174.94亿</strong>，<strong>12-09 F1 达 3.92% 年内极值</strong>。12月中旬上游 CW 光芯片大单与摩根大通上调 2030 数通光模块市场至 880 亿美元催化共振，<strong>12-16 大涨 +6.41% 收于 445.00 元</strong>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monthly Breakdown Table -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">七、中际旭创 2026 年月度两融与估值市值全景明细表</h2>
+        <p class="card-desc">完整呈现每月股价、流通市值、两融余额、F1渗透率、日均买还额及内生周转率变化</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table id="monthlyTable"></table>
+    </div>
+  </section>
+
+  <footer>
+    数据来源于 Tushare 中转服务、前期获取的万得 Wind 金融数据服务及上市公司公告/公开财经报道（2026年三季报、港交所上市公告、沪深北交易所两融新政等）。<br />
+    生成时间：2026-12-17 · 仅作量化指标实证与复盘研究参考，不构成任何投资建议。
+  </footer>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+const RAW = {"rows":[{"d":"2026-01-05","close":623.51,"pct":2.21,"amount":186.587,"circ_mv":6892.9,"cyb":3294.55,"etf":1000,"rzye":211.055,"rqye":0.6673,"rzmre":27.737,"rzche":26.709,"net":1.029,"rzrqye":211.722,"f1":3.072,"f2":14.87,"f3":13.14,"f4":0,"f4_raw":0,"p1":28.3,"p2":70.9,"p3":57.8,"p4":47.4,"crowd":49.2,"tac":61},{"d":"2026-01-06","close":605.25,"pct":-2.93,"amount":202.439,"circ_mv":6691,"cyb":3319.29,"etf":996.5,"rzye":215.753,"rqye":0.6338,"rzmre":35.268,"rzche":30.57,"net":4.698,"rzrqye":216.386,"f1":3.234,"f2":17.42,"f3":16.35,"f4":2.57,"f4_raw":1.09,"p1":50.9,"p2":93.5,"p3":81.3,"p4":61.3,"crowd":70.7,"tac":82.2},{"d":"2026-01-07","close":619.6,"pct":2.37,"amount":172.813,"circ_mv":6849.7,"cyb":3329.69,"etf":1004.772,"rzye":212.342,"rqye":0.6259,"rzmre":25.386,"rzche":28.796,"net":-3.41,"rzrqye":212.968,"f1":3.109,"f2":14.69,"f3":11.96,"f4":-0.93,"f4_raw":-0.34,"p1":32.2,"p2":67.8,"p3":49.6,"p4":42.6,"crowd":47,"tac":55.5},{"d":"2026-01-08","close":595.45,"pct":-3.9,"amount":175.231,"circ_mv":6582.7,"cyb":3302.31,"etf":995.227,"rzye":209.285,"rqye":0.5843,"rzmre":24.609,"rzche":27.666,"net":-3.057,"rzrqye":209.869,"f1":3.188,"f2":14.04,"f3":11.76,"f4":1.18,"f4_raw":-1.35,"p1":43,"p2":58.7,"p3":47,"p4":53.9,"crowd":49.6,"tac":53.1},{"d":"2026-01-09","close":583.2,"pct":-2.06,"amount":222.013,"circ_mv":6447.3,"cyb":3327.81,"etf":1000.317,"rzye":214.698,"rqye":0.5559,"rzmre":35.17,"rzche":29.757,"net":5.413,"rzrqye":215.254,"f1":3.339,"f2":15.84,"f3":16.38,"f4":4.72,"f4_raw":0.94,"p1":61.7,"p2":83,"p3":81.7,"p4":70.4,"crowd":73.3,"tac":80},{"d":"2026-01-12","close":591.97,"pct":1.5,"amount":221.179,"circ_mv":6544.2,"cyb":3388.34,"etf":1030.543,"rzye":208.26,"rqye":0.566,"rzmre":28.492,"rzche":34.93,"net":-6.438,"rzrqye":208.826,"f1":3.191,"f2":12.88,"f3":13.68,"f4":0.07,"f4_raw":-1.73,"p1":43.9,"p2":43,"p3":63.9,"p4":47.8,"crowd":49.3,"tac":52.3},{"d":"2026-01-13","close":585.76,"pct":-1.05,"amount":191.083,"circ_mv":6475.6,"cyb":3321.89,"etf":992.363,"rzye":207.938,"rqye":0.5683,"rzmre":27.632,"rzche":27.954,"net":-0.322,"rzrqye":208.506,"f1":3.22,"f2":14.46,"f3":13.29,"f4":0.84,"f4_raw":-1.62,"p1":49.1,"p2":66.1,"p3":59.6,"p4":52.6,"crowd":56.5,"tac":60.8},{"d":"2026-01-14","close":593,"pct":1.24,"amount":244.337,"circ_mv":6555.6,"cyb":3349.14,"etf":1010.499,"rzye":217.504,"rqye":0.5771,"rzmre":42.004,"rzche":32.438,"net":9.566,"rzrqye":218.081,"f1":3.327,"f2":17.19,"f3":19.31,"f4":3.64,"f4_raw":2.53,"p1":59.1,"p2":91.3,"p3":91.3,"p4":66.5,"crowd":76.3,"tac":86.3},{"d":"2026-01-15","close":625.02,"pct":5.4,"amount":278.883,"circ_mv":6909.6,"cyb":3367.92,"etf":1015.59,"rzye":234.484,"rqye":0.6345,"rzmre":56.415,"rzche":39.434,"net":16.981,"rzrqye":235.119,"f1":3.403,"f2":20.23,"f3":24.06,"f4":5.31,"f4_raw":9.26,"p1":69.6,"p2":99.6,"p3":97.4,"p4":73,"crowd":84.6,"tac":93.4},{"d":"2026-01-16","close":617,"pct":-1.28,"amount":233.74,"circ_mv":6820.9,"cyb":3361.02,"etf":1021.316,"rzye":231.635,"rqye":0.5937,"rzmre":33.086,"rzche":35.936,"net":-2.849,"rzrqye":232.228,"f1":3.405,"f2":14.16,"f3":14.28,"f4":4.81,"f4_raw":7.07,"p1":70.9,"p2":60.9,"p3":70,"p4":71.3,"crowd":68.2,"tac":66.6},{"d":"2026-01-19","close":605.5,"pct":-1.86,"amount":135.615,"circ_mv":6693.8,"cyb":3337.61,"etf":1004.136,"rzye":228.483,"rqye":0.5711,"rzmre":20.964,"rzche":24.115,"net":-3.151,"rzrqye":229.055,"f1":3.422,"f2":15.46,"f3":9.18,"f4":4.82,"f4_raw":5.07,"p1":72.6,"p2":80,"p3":25.7,"p4":71.7,"crowd":62.6,"tac":56.6},{"d":"2026-01-20","close":585,"pct":-3.39,"amount":154.511,"circ_mv":6467.2,"cyb":3277.98,"etf":972.637,"rzye":230.172,"rqye":0.5834,"rzmre":23.594,"rzche":21.905,"net":1.688,"rzrqye":230.755,"f1":3.568,"f2":15.27,"f3":10.25,"f4":8.46,"f4_raw":5.34,"p1":86.1,"p2":76.1,"p3":32.2,"p4":82.6,"crowd":69.6,"tac":59.8},{"d":"2026-01-21","close":581.9,"pct":-0.53,"amount":148.365,"circ_mv":6432.9,"cyb":3295.52,"etf":983.137,"rzye":229.411,"rqye":0.5768,"rzmre":22.304,"rzche":23.066,"net":-0.761,"rzrqye":229.987,"f1":3.575,"f2":15.03,"f3":9.72,"f4":7.95,"f4_raw":4.59,"p1":87.4,"p2":72.6,"p3":28.7,"p4":80.4,"crowd":68,"tac":56.6},{"d":"2026-01-22","close":621,"pct":6.72,"amount":242.746,"circ_mv":6865.2,"cyb":3328.65,"etf":1010.181,"rzye":234.998,"rqye":0.6404,"rzmre":38.231,"rzche":32.644,"net":5.587,"rzrqye":235.638,"f1":3.432,"f2":15.75,"f3":16.27,"f4":3.36,"f4_raw":6.61,"p1":74.3,"p2":82.6,"p3":80.9,"p4":65.2,"crowd":76.7,"tac":78.4},{"d":"2026-01-23","close":585,"pct":-5.8,"amount":234.588,"circ_mv":6467.2,"cyb":3349.5,"etf":1001.59,"rzye":240.024,"rqye":0.5816,"rzmre":36.026,"rzche":31.001,"net":5.026,"rzrqye":240.605,"f1":3.72,"f2":15.36,"f3":15.01,"f4":11.14,"f4_raw":8.22,"p1":96.5,"p2":77.8,"p3":73.9,"p4":94.3,"crowd":85.8,"tac":79.5},{"d":"2026-01-26","close":589.8,"pct":0.82,"amount":153.005,"circ_mv":6520.2,"cyb":3319.15,"etf":990.772,"rzye":237.247,"rqye":0.5746,"rzmre":17.011,"rzche":19.788,"net":-2.777,"rzrqye":237.821,"f1":3.647,"f2":11.12,"f3":7.17,"f4":8.36,"f4_raw":6.5,"p1":92.2,"p2":24.8,"p3":12.2,"p4":82.2,"crowd":53.8,"tac":31.2},{"d":"2026-01-27","close":615.6,"pct":4.37,"amount":237.941,"circ_mv":6805.5,"cyb":3342.6,"etf":1014.635,"rzye":235.618,"rqye":0.6367,"rzmre":32.531,"rzche":34.161,"net":-1.629,"rzrqye":236.254,"f1":3.472,"f2":13.67,"f3":13.81,"f4":2.97,"f4_raw":5.44,"p1":80,"p2":54.3,"p3":65.2,"p4":63.5,"crowd":67.4,"tac":60.5},{"d":"2026-01-28","close":628,"pct":2.01,"amount":208.19,"circ_mv":6942.5,"cyb":3323.56,"etf":1018.134,"rzye":234.298,"rqye":0.6306,"rzmre":25.637,"rzche":26.957,"net":-1.32,"rzrqye":234.928,"f1":3.384,"f2":12.31,"f3":10.94,"f4":0.34,"f4_raw":4.57,"p1":66.1,"p2":34.8,"p3":38.7,"p4":49.1,"crowd":48.9,"tac":39.2},{"d":"2026-01-29","close":613.85,"pct":-2.25,"amount":154.371,"circ_mv":6786.1,"cyb":3304.51,"etf":1006.362,"rzye":229.297,"rqye":0.6373,"rzmre":23.786,"rzche":28.786,"net":-5.001,"rzrqye":229.934,"f1":3.388,"f2":15.41,"f3":10.37,"f4":0.43,"f4_raw":2.22,"p1":67.4,"p2":79.1,"p3":33,"p4":49.6,"crowd":59.1,"tac":54.8},{"d":"2026-01-30","close":649,"pct":5.73,"amount":226.508,"circ_mv":7174.7,"cyb":3346.36,"etf":1040.724,"rzye":227.757,"rqye":0.6907,"rzmre":30.739,"rzche":32.279,"net":-1.54,"rzrqye":228.447,"f1":3.184,"f2":13.57,"f3":13.5,"f4":-5.35,"f4_raw":1.48,"p1":42.2,"p2":53.5,"p3":61.7,"p4":21.7,"crowd":46.8,"tac":50.4,"wf":24.8,"wf_raw":40.5},{"d":"2026-02-02","close":591,"pct":-8.94,"amount":346.422,"circ_mv":6533.5,"cyb":3264.11,"etf":1005.407,"rzye":223.572,"rqye":0.6473,"rzmre":45.351,"rzche":49.536,"net":-4.185,"rzrqye":224.219,"f1":3.432,"f2":13.09,"f3":20.28,"f4":1.48,"f4_raw":-0.68,"p1":74.3,"p2":46.1,"p3":93.5,"p4":55.7,"crowd":69.3,"tac":67,"wf":61.7,"wf_raw":46.4},{"d":"2026-02-03","close":589.7,"pct":-0.22,"amount":255.463,"circ_mv":6519.1,"cyb":3324.89,"etf":1035.006,"rzye":225.728,"rqye":0.5746,"rzmre":33.699,"rzche":31.543,"net":2.156,"rzrqye":226.302,"f1":3.471,"f2":13.19,"f3":14.93,"f4":2.27,"f4_raw":0.03,"p1":79.1,"p2":49.1,"p3":73.5,"p4":60,"crowd":67.3,"tac":61,"wf":56.6,"wf_raw":43.4},{"d":"2026-02-04","close":560,"pct":-5.04,"amount":290.045,"circ_mv":6190.8,"cyb":3311.51,"etf":1003.497,"rzye":224.698,"rqye":0.5048,"rzmre":41.639,"rzche":42.669,"net":-1.03,"rzrqye":225.203,"f1":3.638,"f2":14.36,"f3":18.53,"f4":6.36,"f4_raw":-0.73,"p1":91.7,"p2":63.5,"p3":89.1,"p4":74.8,"crowd":81.5,"tac":76,"wf":77,"wf_raw":50.4},{"d":"2026-02-05","close":561.99,"pct":0.36,"amount":180.141,"circ_mv":6212.8,"cyb":3260.28,"etf":978.673,"rzye":234.135,"rqye":0.5611,"rzmre":32.888,"rzche":23.451,"net":9.437,"rzrqye":234.696,"f1":3.778,"f2":18.26,"f3":14.05,"f4":9.51,"f4_raw":2.89,"p1":98.3,"p2":96.1,"p3":67.8,"p4":89.6,"crowd":88.8,"tac":83.5,"wf":87.9,"wf_raw":73.5},{"d":"2026-02-06","close":540.01,"pct":-3.91,"amount":179.094,"circ_mv":5969.8,"cyb":3236.46,"etf":971.034,"rzye":232.13,"rqye":0.4571,"rzmre":25.792,"rzche":27.797,"net":-2.005,"rzrqye":232.587,"f1":3.896,"f2":14.4,"f3":11.11,"f4":12.03,"f4_raw":1.58,"p1":99.6,"p2":64.8,"p3":40,"p4":96.1,"crowd":75.5,"tac":61.1,"wf":68,"wf_raw":50.4},{"d":"2026-02-09","close":565.99,"pct":4.81,"amount":205.655,"circ_mv":6257,"cyb":3332.77,"etf":1026.412,"rzye":216.611,"rqye":0.4892,"rzmre":24.321,"rzche":39.84,"net":-15.519,"rzrqye":217.1,"f1":3.47,"f2":11.83,"f3":11.23,"f4":-0.62,"f4_raw":-5.35,"p1":78.3,"p2":30,"p3":41.7,"p4":44.3,"crowd":52,"tac":37.5,"wf":34.2,"wf_raw":21},{"d":"2026-02-10","close":555.71,"pct":-1.82,"amount":122.397,"circ_mv":6143.4,"cyb":3320.54,"etf":1024.503,"rzye":210.93,"rqye":0.4642,"rzmre":14.06,"rzche":19.741,"net":-5.682,"rzrqye":211.394,"f1":3.441,"f2":11.49,"f3":6.67,"f4":-1.76,"f4_raw":-7.9,"p1":75.2,"p2":27.4,"p3":10.9,"p4":37.8,"crowd":41.6,"tac":22.9,"wf":25.9,"wf_raw":8.5},{"d":"2026-02-11","close":531.91,"pct":-4.28,"amount":211.614,"circ_mv":5880.3,"cyb":3284.74,"etf":1002.543,"rzye":211.031,"rqye":0.4316,"rzmre":26.725,"rzche":26.624,"net":0.101,"rzrqye":211.462,"f1":3.596,"f2":12.63,"f3":12.66,"f4":2.27,"f4_raw":-7.73,"p1":89.1,"p2":39.6,"p3":55.7,"p4":60,"crowd":64,"tac":50.1,"wf":50.9,"wf_raw":22.5},{"d":"2026-02-12","close":527.46,"pct":-0.84,"amount":160.557,"circ_mv":5831.1,"cyb":3328.06,"etf":1018.774,"rzye":206.005,"rqye":0.4338,"rzmre":16.351,"rzche":21.377,"net":-5.026,"rzrqye":206.439,"f1":3.54,"f2":10.18,"f3":7.94,"f4":0.48,"f4_raw":-9.36,"p1":85.7,"p2":17.4,"p3":17.4,"p4":50,"crowd":46.2,"tac":23.9,"wf":33.4,"wf_raw":5.2},{"d":"2026-02-13","close":531,"pct":0.67,"amount":138.164,"circ_mv":5870.2,"cyb":3275.96,"etf":998.724,"rzye":203.013,"rqye":0.3985,"rzmre":17.176,"rzche":20.168,"net":-2.992,"rzrqye":203.411,"f1":3.465,"f2":12.43,"f3":8.46,"f4":-1.73,"f4_raw":-10.12,"p1":77.8,"p2":37.4,"p3":20,"p4":38.3,"crowd":47.3,"tac":30.6,"wf":30.8,"wf_raw":10},{"d":"2026-02-24","close":554,"pct":4.33,"amount":196.934,"circ_mv":6124.5,"cyb":3308.26,"etf":1029.278,"rzye":213.045,"rqye":0.4866,"rzmre":29.791,"rzche":19.758,"net":10.033,"rzrqye":213.532,"f1":3.487,"f2":15.13,"f3":13.98,"f4":-1.2,"f4_raw":-5.32,"p1":82.2,"p2":73.9,"p3":67.4,"p4":41.3,"crowd":70.3,"tac":64.8,"wf":59.8,"wf_raw":47.3},{"d":"2026-02-25","close":566.07,"pct":2.18,"amount":119.992,"circ_mv":6257.9,"cyb":3354.82,"etf":1035.007,"rzye":212.883,"rqye":0.4769,"rzmre":15.464,"rzche":15.627,"net":-0.163,"rzrqye":213.359,"f1":3.409,"f2":12.89,"f3":7.26,"f4":-3.19,"f4_raw":-5.03,"p1":71.3,"p2":43.5,"p3":13,"p4":30.9,"crowd":43.7,"tac":28.8,"wf":25.6,"wf_raw":23.6},{"d":"2026-02-26","close":572.22,"pct":1.09,"amount":143.404,"circ_mv":6325.9,"cyb":3344.98,"etf":1061.741,"rzye":214.912,"rqye":0.478,"rzmre":21.143,"rzche":19.114,"net":2.029,"rzrqye":215.39,"f1":3.405,"f2":14.74,"f3":9.84,"f4":-3.07,"f4_raw":-3.82,"p1":70.9,"p2":68.3,"p3":29.6,"p4":31.7,"crowd":54,"tac":45.5,"wf":37.4,"wf_raw":38.6},{"d":"2026-02-27","close":534,"pct":-6.68,"amount":188.062,"circ_mv":5903.4,"cyb":3310.3,"etf":1047.419,"rzye":211.777,"rqye":0.4482,"rzmre":24.155,"rzche":27.289,"net":-3.134,"rzrqye":212.225,"f1":3.595,"f2":12.84,"f3":11.41,"f4":2.1,"f4_raw":-4.73,"p1":87.8,"p2":42.2,"p3":43,"p4":58.3,"crowd":60.8,"tac":45.7,"wf":52.5,"wf_raw":29},{"d":"2026-03-02","close":570.58,"pct":6.85,"amount":275.575,"circ_mv":6307.8,"cyb":3294.16,"etf":1065.56,"rzye":213.419,"rqye":0.5138,"rzmre":32.723,"rzche":31.08,"net":1.642,"rzrqye":213.933,"f1":3.392,"f2":11.87,"f3":15.33,"f4":-3.21,"f4_raw":-3.39,"p1":69.1,"p2":30.9,"p3":76.1,"p4":30,"crowd":55.4,"tac":48.8,"wf":36.4,"wf_raw":40.9},{"d":"2026-03-03","close":563.8,"pct":-1.19,"amount":228.696,"circ_mv":6232.8,"cyb":3209.48,"etf":1033.097,"rzye":210.451,"rqye":0.5105,"rzmre":26.569,"rzche":29.538,"net":-2.969,"rzrqye":210.961,"f1":3.385,"f2":11.62,"f3":12.62,"f4":-3.05,"f4_raw":-4.15,"p1":67,"p2":29.1,"p3":55.2,"p4":32.2,"crowd":49.4,"tac":40.2,"wf":27.4,"wf_raw":24.2},{"d":"2026-03-04","close":539,"pct":-4.4,"amount":167.778,"circ_mv":5958.6,"cyb":3164.37,"etf":1017.821,"rzye":202.378,"rqye":0.4729,"rzmre":19.906,"rzche":27.979,"net":-8.072,"rzrqye":202.851,"f1":3.404,"f2":11.86,"f3":9.84,"f4":-2.41,"f4_raw":-7.13,"p1":70,"p2":30.4,"p3":29.6,"p4":35.2,"crowd":44.8,"tac":31,"wf":26.8,"wf_raw":13.1},{"d":"2026-03-05","close":557,"pct":3.34,"amount":214.447,"circ_mv":6157.6,"cyb":3216.94,"etf":1044.555,"rzye":205.715,"rqye":0.4898,"rzmre":30.721,"rzche":27.384,"net":3.337,"rzrqye":206.205,"f1":3.349,"f2":14.33,"f3":14.93,"f4":-3.94,"f4_raw":-4.97,"p1":62.6,"p2":63,"p3":73.5,"p4":27.8,"crowd":60.2,"tac":60.2,"wf":42.2,"wf_raw":38.6},{"d":"2026-03-06","close":545.48,"pct":-2.07,"amount":120.282,"circ_mv":6030.3,"cyb":3229.3,"etf":1035.006,"rzye":200.369,"rqye":0.4202,"rzmre":14.498,"rzche":19.845,"net":-5.346,"rzrqye":200.789,"f1":3.33,"f2":12.05,"f3":7.24,"f4":-4.4,"f4_raw":-6.84,"p1":60,"p2":33,"p3":12.6,"p4":25.7,"crowd":36.3,"tac":23.4,"wf":15.9,"wf_raw":10.3},{"d":"2026-03-09","close":525.99,"pct":-3.57,"amount":162.307,"circ_mv":5814.8,"cyb":3208.58,"etf":1004.453,"rzye":202.315,"rqye":0.39,"rzmre":18.094,"rzche":16.147,"net":1.946,"rzrqye":202.705,"f1":3.486,"f2":11.15,"f3":8.94,"f4":-0.36,"f4_raw":-5.38,"p1":81.7,"p2":25.2,"p3":22.6,"p4":46.1,"crowd":47.5,"tac":28.3,"wf":36.9,"wf_raw":10.6},{"d":"2026-03-10","close":547,"pct":3.99,"amount":153.489,"circ_mv":6047.1,"cyb":3306.14,"etf":1049.329,"rzye":193.84,"rqye":0.4624,"rzmre":17.599,"rzche":26.074,"net":-8.475,"rzrqye":194.302,"f1":3.213,"f2":11.47,"f3":9.08,"f4":-7.87,"f4_raw":-8.67,"p1":46.1,"p2":27,"p3":24.3,"p4":13.5,"crowd":31,"tac":23.2,"wf":12.8,"wf_raw":9.3},{"d":"2026-03-11","close":554.68,"pct":1.4,"amount":134.12,"circ_mv":6132,"cyb":3349.53,"etf":1053.149,"rzye":194.574,"rqye":0.4989,"rzmre":17.814,"rzche":17.08,"net":0.734,"rzrqye":195.073,"f1":3.181,"f2":13.28,"f3":9.16,"f4":-8.41,"f4_raw":-7.63,"p1":41.7,"p2":50.4,"p3":24.8,"p4":10.4,"crowd":35,"tac":32.2,"wf":19.5,"wf_raw":20.5},{"d":"2026-03-12","close":534.8,"pct":-3.58,"amount":129.058,"circ_mv":5912.2,"cyb":3317.52,"etf":1038.827,"rzye":194.866,"rqye":0.4553,"rzmre":14.29,"rzche":13.999,"net":0.292,"rzrqye":195.321,"f1":3.304,"f2":11.07,"f3":7.33,"f4":-4.41,"f4_raw":-6.85,"p1":57,"p2":23.9,"p3":13.9,"p4":25.2,"crowd":33.2,"tac":20.2,"wf":13.6,"wf_raw":9.3},{"d":"2026-03-13","close":542.02,"pct":1.35,"amount":114.832,"circ_mv":5992,"cyb":3310.28,"etf":1029.279,"rzye":192.957,"rqye":0.4647,"rzmre":12.565,"rzche":14.474,"net":-1.909,"rzrqye":193.421,"f1":3.228,"f2":10.94,"f3":6.51,"f4":-5.86,"f4_raw":-6.84,"p1":50,"p2":22.2,"p3":10.4,"p4":20.9,"crowd":28.8,"tac":17.2,"wf":9.9,"wf_raw":5.9},{"d":"2026-03-16","close":561.7,"pct":3.63,"amount":152.11,"circ_mv":6209.6,"cyb":3357.02,"etf":1030.234,"rzye":195.183,"rqye":0.4754,"rzmre":20.87,"rzche":18.643,"net":2.227,"rzrqye":195.659,"f1":3.151,"f2":13.72,"f3":10.69,"f4":-7.09,"f4_raw":-4.92,"p1":38.7,"p2":55.2,"p3":37,"p4":15.2,"crowd":38.9,"tac":39.9,"wf":26.7,"wf_raw":32.6},{"d":"2026-03-17","close":543,"pct":-3.33,"amount":168.037,"circ_mv":6002.9,"cyb":3280.06,"etf":977.72,"rzye":196.559,"rqye":0.4726,"rzmre":21.352,"rzche":19.976,"net":1.375,"rzrqye":197.031,"f1":3.282,"f2":12.71,"f3":10.86,"f4":-2.96,"f4_raw":-3.78,"p1":54.8,"p2":40,"p3":37.8,"p4":32.6,"crowd":43.5,"tac":37.6,"wf":32.4,"wf_raw":30.1},{"d":"2026-03-18","close":580,"pct":6.81,"amount":214.356,"circ_mv":6411.9,"cyb":3346.37,"etf":1020.686,"rzye":196.287,"rqye":0.5791,"rzmre":28.257,"rzche":28.529,"net":-0.272,"rzrqye":196.866,"f1":3.07,"f2":13.18,"f3":14.4,"f4":-8.73,"f4_raw":-3.52,"p1":27.4,"p2":48.7,"p3":70.4,"p4":10,"crowd":40.9,"tac":49.6,"wf":31.4,"wf_raw":41.5},{"d":"2026-03-19","close":575.2,"pct":-0.83,"amount":192.806,"circ_mv":6358.8,"cyb":3309.1,"etf":1012.093,"rzye":196.884,"rqye":0.6071,"rzmre":24.773,"rzche":24.176,"net":0.597,"rzrqye":197.491,"f1":3.106,"f2":12.85,"f3":12.58,"f4":-6.98,"f4_raw":-2.88,"p1":30.9,"p2":42.6,"p3":54.3,"p4":16.1,"crowd":37.5,"tac":42,"wf":26.7,"wf_raw":35.9},{"d":"2026-03-20","close":612,"pct":6.4,"amount":333.441,"circ_mv":6765.7,"cyb":3352.1,"etf":1029.279,"rzye":205.403,"rqye":0.7297,"rzmre":45.253,"rzche":36.735,"net":8.518,"rzrqye":206.132,"f1":3.047,"f2":13.57,"f3":22.03,"f4":-8.07,"f4_raw":1.38,"p1":24.8,"p2":53.5,"p3":94.3,"p4":11.7,"crowd":47.4,"tac":61.5,"wf":39.4,"wf_raw":57.4},{"d":"2026-03-23","close":599.62,"pct":-2.02,"amount":227.413,"circ_mv":6628.8,"cyb":3235.22,"etf":986.313,"rzye":213.025,"rqye":0.6676,"rzmre":32.568,"rzche":24.946,"net":7.622,"rzrqye":213.692,"f1":3.224,"f2":14.32,"f3":15.29,"f4":-2.37,"f4_raw":4.83,"p1":49.6,"p2":62.6,"p3":75.7,"p4":35.7,"crowd":57.3,"tac":62.5,"wf":50.5,"wf_raw":67.5},{"d":"2026-03-24","close":603.19,"pct":0.6,"amount":167.169,"circ_mv":6668.3,"cyb":3251.55,"etf":1004.454,"rzye":213.022,"rqye":0.7271,"rzmre":23.765,"rzche":23.768,"net":-0.003,"rzrqye":213.749,"f1":3.205,"f2":14.22,"f3":11.16,"f4":-2.53,"f4_raw":4.85,"p1":45.2,"p2":61.7,"p3":40.9,"p4":33.9,"crowd":46.6,"tac":47.8,"wf":38.5,"wf_raw":57.8},{"d":"2026-03-25","close":628.4,"pct":4.18,"amount":210.481,"circ_mv":6947,"cyb":3316.97,"etf":1043.601,"rzye":207.929,"rqye":0.7996,"rzmre":26.935,"rzche":32.027,"net":-5.093,"rzrqye":208.729,"f1":3.005,"f2":12.8,"f3":12.95,"f4":-8.05,"f4_raw":2.51,"p1":23,"p2":40.9,"p3":57,"p4":12.2,"crowd":34.4,"tac":41.6,"wf":24.4,"wf_raw":45},{"d":"2026-03-26","close":614.2,"pct":-2.26,"amount":164.913,"circ_mv":6790,"cyb":3272.49,"etf":1025.46,"rzye":208.723,"rqye":0.7373,"rzmre":24.499,"rzche":23.705,"net":0.794,"rzrqye":209.461,"f1":3.085,"f2":14.86,"f3":11.74,"f4":-5.14,"f4_raw":3.02,"p1":29.6,"p2":70,"p3":46.5,"p4":23,"crowd":42.9,"tac":51.2,"wf":36.8,"wf_raw":54.8},{"d":"2026-03-27","close":598,"pct":-2.64,"amount":134.22,"circ_mv":6610.9,"cyb":3295.88,"etf":1020.686,"rzye":211.959,"rqye":0.6664,"rzmre":19.473,"rzche":16.238,"net":3.236,"rzrqye":212.626,"f1":3.216,"f2":14.51,"f3":9.19,"f4":-0.53,"f4_raw":4.56,"p1":47.8,"p2":66.5,"p3":26.1,"p4":44.8,"crowd":46.6,"tac":46,"wf":40.8,"wf_raw":52.1},{"d":"2026-03-30","close":589.08,"pct":-1.49,"amount":122.833,"circ_mv":6512.3,"cyb":3273.36,"etf":1035.009,"rzye":208.96,"rqye":0.6624,"rzmre":14.79,"rzche":17.79,"net":-3,"rzrqye":209.622,"f1":3.219,"f2":12.04,"f3":7.08,"f4":-0.17,"f4_raw":3.19,"p1":48.3,"p2":32.6,"p3":11.3,"p4":46.5,"crowd":34.9,"tac":26.9,"wf":24.9,"wf_raw":31},{"d":"2026-03-31","close":569.41,"pct":-3.34,"amount":149.421,"circ_mv":6294.8,"cyb":3184.95,"etf":1018.776,"rzye":203.2,"rqye":0.6841,"rzmre":15.986,"rzche":21.746,"net":-5.76,"rzrqye":203.884,"f1":3.239,"f2":10.7,"f3":7.87,"f4":0.68,"f4_raw":0.54,"p1":51.3,"p2":21.3,"p3":17,"p4":51.3,"crowd":35.2,"tac":25.6,"wf":27,"wf_raw":21.2},{"d":"2026-04-01","close":601.87,"pct":5.7,"amount":151.211,"circ_mv":6653.7,"cyb":3247.52,"etf":1051.24,"rzye":202.121,"rqye":0.7574,"rzmre":18.643,"rzche":19.721,"net":-1.079,"rzrqye":202.878,"f1":3.049,"f2":12.33,"f3":9.22,"f4":-4.7,"f4_raw":0.05,"p1":26.1,"p2":35.7,"p3":26.5,"p4":23.9,"crowd":28.3,"tac":29.7,"wf":18.8,"wf_raw":29.8},{"d":"2026-04-02","close":582,"pct":-3.3,"amount":103.933,"circ_mv":6434,"cyb":3172.65,"etf":1032.144,"rzye":200.974,"rqye":0.7173,"rzmre":12.995,"rzche":14.142,"net":-1.147,"rzrqye":201.691,"f1":3.135,"f2":12.5,"f3":6.47,"f4":-1.69,"f4_raw":-0.43,"p1":37,"p2":37.8,"p3":10,"p4":38.7,"crowd":30.7,"tac":26.9,"wf":20.1,"wf_raw":21.7},{"d":"2026-04-03","close":606.52,"pct":4.21,"amount":176.945,"circ_mv":6705.1,"cyb":3149.6,"etf":1060.788,"rzye":199.14,"rqye":0.7869,"rzmre":24.981,"rzche":26.815,"net":-1.834,"rzrqye":199.927,"f1":2.982,"f2":14.12,"f3":12.54,"f4":-5.97,"f4_raw":-1.28,"p1":22.2,"p2":60,"p3":53.9,"p4":20.4,"crowd":39.3,"tac":49.6,"wf":31.4,"wf_raw":41},{"d":"2026-04-07","close":619.53,"pct":2.15,"amount":146.684,"circ_mv":6848.9,"cyb":3160.82,"etf":1062.697,"rzye":208.908,"rqye":0.8242,"rzmre":24.911,"rzche":15.143,"net":9.768,"rzrqye":209.732,"f1":3.062,"f2":16.98,"f3":11.92,"f4":-2.8,"f4_raw":3.39,"p1":27,"p2":90,"p3":48.7,"p4":33,"crowd":49.1,"tac":62.1,"wf":44.8,"wf_raw":63},{"d":"2026-04-08","close":688.14,"pct":11.07,"amount":264.799,"circ_mv":7607.4,"cyb":3347.61,"etf":1141.946,"rzye":205.115,"rqye":0.9726,"rzmre":28.407,"rzche":32.199,"net":-3.792,"rzrqye":206.088,"f1":2.709,"f2":10.73,"f3":13.85,"f4":-13.31,"f4_raw":1.29,"p1":11.3,"p2":21.7,"p3":66.1,"p4":5.2,"crowd":26.7,"tac":36.2,"wf":20.1,"wf_raw":38.4},{"d":"2026-04-09","close":693.02,"pct":0.71,"amount":172.487,"circ_mv":7661.3,"cyb":3323.3,"etf":1145.765,"rzye":204.868,"rqye":1.0149,"rzmre":24.47,"rzche":24.717,"net":-0.247,"rzrqye":205.883,"f1":2.687,"f2":14.19,"f3":11.94,"f4":-13.33,"f4_raw":0.93,"p1":10.4,"p2":61.3,"p3":49.1,"p4":4.8,"crowd":32,"tac":45.1,"wf":29.4,"wf_raw":46.9},{"d":"2026-04-10","close":734.65,"pct":6.01,"amount":238.428,"circ_mv":8121.5,"cyb":3448.79,"etf":1166.77,"rzye":204.48,"rqye":1.0486,"rzmre":36.624,"rzche":37.012,"net":-0.388,"rzrqye":205.529,"f1":2.531,"f2":15.36,"f3":17.91,"f4":-17.33,"f4_raw":0.5,"p1":2.6,"p2":77.8,"p3":87.4,"p4":1.3,"crowd":42.4,"tac":66.3,"wf":45.2,"wf_raw":62.2},{"d":"2026-04-13","close":738,"pct":0.46,"amount":167.305,"circ_mv":8158.6,"cyb":3476.44,"etf":1161.041,"rzye":205.346,"rqye":1.0852,"rzmre":26.034,"rzche":25.168,"net":0.866,"rzrqye":206.431,"f1":2.53,"f2":15.56,"f3":12.68,"f4":-16.41,"f4_raw":0.62,"p1":2.2,"p2":80.9,"p3":56.1,"p4":1.7,"crowd":35.3,"tac":55.1,"wf":38.5,"wf_raw":58.2},{"d":"2026-04-14","close":773,"pct":4.74,"amount":224.76,"circ_mv":8545.5,"cyb":3558.53,"etf":1183.001,"rzye":214.134,"rqye":1.098,"rzmre":35.808,"rzche":27.019,"net":8.789,"rzrqye":215.232,"f1":2.519,"f2":15.93,"f3":16.72,"f4":-15.9,"f4_raw":4.41,"p1":1.7,"p2":83.9,"p3":83,"p4":3,"crowd":42.8,"tac":67.4,"wf":47,"wf_raw":80.9},{"d":"2026-04-15","close":779.98,"pct":0.9,"amount":254.411,"circ_mv":8622.7,"cyb":3514.96,"etf":1164.86,"rzye":219.423,"rqye":1.1141,"rzmre":38.497,"rzche":33.209,"net":5.288,"rzrqye":220.537,"f1":2.558,"f2":15.13,"f3":17.54,"f4":-13.55,"f4_raw":6.38,"p1":3,"p2":73.9,"p3":86.1,"p4":4.3,"crowd":41.7,"tac":64.9,"wf":45.5,"wf_raw":82.3},{"d":"2026-04-16","close":809.61,"pct":3.8,"amount":227.499,"circ_mv":8950.2,"cyb":3626.27,"etf":1206.872,"rzye":229.384,"rqye":1.1759,"rzmre":39.176,"rzche":29.215,"net":9.962,"rzrqye":230.56,"f1":2.576,"f2":17.22,"f3":17.08,"f4":-12.21,"f4_raw":10.32,"p1":3.9,"p2":91.7,"p3":84.8,"p4":6.1,"crowd":46.4,"tac":71.8,"wf":50.4,"wf_raw":91},{"d":"2026-04-17","close":851,"pct":5.11,"amount":336.3,"circ_mv":9407.8,"cyb":3678.29,"etf":1266.07,"rzye":246.265,"rqye":1.4002,"rzmre":60.98,"rzche":44.099,"net":16.881,"rzrqye":247.665,"f1":2.633,"f2":18.13,"f3":24.76,"f4":-9.54,"f4_raw":17.1,"p1":7,"p2":95.7,"p3":97.8,"p4":8.3,"crowd":52.1,"tac":79.1,"wf":54.1,"wf_raw":99.3},{"d":"2026-04-20","close":850,"pct":-0.12,"amount":233.571,"circ_mv":9396.7,"cyb":3677.58,"etf":1281.346,"rzye":252.156,"rqye":1.2855,"rzmre":34.58,"rzche":28.689,"net":5.891,"rzrqye":253.442,"f1":2.697,"f2":14.81,"f3":13.71,"f4":-6.78,"f4_raw":18.5,"p1":10.9,"p2":69.1,"p3":64.3,"p4":17.8,"crowd":39.8,"tac":56.9,"wf":41.2,"wf_raw":83.7},{"d":"2026-04-21","close":864.86,"pct":1.75,"amount":214.338,"circ_mv":9565.6,"cyb":3688.94,"etf":1277.527,"rzye":255.001,"rqye":1.3046,"rzmre":32.89,"rzche":30.046,"net":2.844,"rzrqye":256.305,"f1":2.679,"f2":15.34,"f3":12.9,"f4":-6.52,"f4_raw":18.66,"p1":10,"p2":77,"p3":56.5,"p4":18.7,"crowd":39.7,"tac":57.1,"wf":41.1,"wf_raw":83.9},{"d":"2026-04-22","close":886.62,"pct":2.52,"amount":257.052,"circ_mv":9826.5,"cyb":3752.76,"etf":1349.137,"rzye":259.843,"rqye":1.2966,"rzmre":41.437,"rzche":36.595,"net":4.842,"rzrqye":261.139,"f1":2.658,"f2":16.12,"f3":15.95,"f4":-6.36,"f4_raw":19.59,"p1":8.3,"p2":85.2,"p3":78.7,"p4":19.1,"crowd":46.7,"tac":69.4,"wf":50.2,"wf_raw":93},{"d":"2026-04-23","close":897,"pct":1.17,"amount":278.779,"circ_mv":9941.5,"cyb":3720.25,"etf":1332.906,"rzye":259.742,"rqye":1.27,"rzmre":41.428,"rzche":41.529,"net":-0.1,"rzrqye":261.012,"f1":2.625,"f2":14.86,"f3":15.95,"f4":-6.9,"f4_raw":18.11,"p1":6.1,"p2":70,"p3":78.7,"p4":16.5,"crowd":41.8,"tac":62.8,"wf":44.1,"wf_raw":86.7},{"d":"2026-04-24","close":886.99,"pct":-1.12,"amount":339.624,"circ_mv":9830.6,"cyb":3667.79,"etf":1278.482,"rzye":257.099,"rqye":1.223,"rzmre":46.418,"rzche":49.061,"net":-2.643,"rzrqye":258.322,"f1":2.628,"f2":13.67,"f3":18.05,"f4":-6.03,"f4_raw":15.62,"p1":6.5,"p2":54.3,"p3":87.8,"p4":20,"crowd":40.8,"tac":60.8,"wf":42.1,"wf_raw":82.6},{"d":"2026-04-27","close":857.03,"pct":-3.38,"amount":275.437,"circ_mv":9498.5,"cyb":3648.79,"etf":1293.758,"rzye":252.35,"rqye":1.1491,"rzmre":40.376,"rzche":45.125,"net":-4.749,"rzrqye":253.499,"f1":2.669,"f2":14.66,"f3":16,"f4":-3.62,"f4_raw":12.43,"p1":8.7,"p2":67,"p3":79.1,"p4":29.1,"crowd":43.9,"tac":64.3,"wf":46.8,"wf_raw":83},{"d":"2026-04-28","close":825,"pct":-3.74,"amount":245.182,"circ_mv":9143.5,"cyb":3596.71,"etf":1267.024,"rzye":256.528,"rqye":0.9857,"rzmre":35.24,"rzche":31.062,"net":4.178,"rzrqye":257.514,"f1":2.816,"f2":14.37,"f3":13.74,"f4":2.43,"f4_raw":13.01,"p1":15.7,"p2":64.3,"p3":64.8,"p4":60.9,"crowd":46.9,"tac":63.8,"wf":49.3,"wf_raw":77.7},{"d":"2026-04-29","close":846,"pct":2.55,"amount":212.22,"circ_mv":9376.3,"cyb":3687.17,"etf":1267.979,"rzye":262.889,"rqye":1.0455,"rzmre":34.721,"rzche":28.36,"net":6.361,"rzrqye":263.935,"f1":2.815,"f2":16.36,"f3":13.21,"f4":3.19,"f4_raw":14.32,"p1":15.2,"p2":86.1,"p3":58.3,"p4":64.3,"crowd":51.1,"tac":70.6,"wf":56.2,"wf_raw":85.7},{"d":"2026-04-30","close":857.5,"pct":1.48,"amount":182.564,"circ_mv":9503.7,"cyb":3677.15,"etf":1261.296,"rzye":260.597,"rqye":1.0923,"rzmre":23.893,"rzche":26.185,"net":-2.292,"rzrqye":261.689,"f1":2.754,"f2":13.09,"f3":9.17,"f4":1.51,"f4_raw":11.93,"p1":13.9,"p2":46.1,"p3":25.2,"p4":56.1,"crowd":31.1,"tac":39.7,"wf":31.9,"wf_raw":61.8},{"d":"2026-05-06","close":856,"pct":-0.17,"amount":267.568,"circ_mv":9487.1,"cyb":3778.16,"etf":1290.895,"rzye":259.854,"rqye":1.1135,"rzmre":35.108,"rzche":35.851,"net":-0.742,"rzrqye":260.968,"f1":2.751,"f2":13.12,"f3":13.51,"f4":2.12,"f4_raw":10.22,"p1":13.5,"p2":47.4,"p3":62.2,"p4":58.7,"crowd":40.9,"tac":55.6,"wf":42.4,"wf_raw":70.4},{"d":"2026-05-07","close":877.47,"pct":2.51,"amount":239.956,"circ_mv":9725,"cyb":3833.06,"etf":1350.093,"rzye":255.311,"rqye":1.0651,"rzmre":34.637,"rzche":39.18,"net":-4.543,"rzrqye":256.377,"f1":2.636,"f2":14.43,"f3":13.57,"f4":-1.52,"f4_raw":7.01,"p1":7.4,"p2":65.7,"p3":63,"p4":39.6,"crowd":40.7,"tac":59.4,"wf":42.3,"wf_raw":74.4},{"d":"2026-05-08","close":886,"pct":0.97,"amount":174.065,"circ_mv":9819.6,"cyb":3796.13,"etf":1365.369,"rzye":251.316,"rqye":1.0954,"rzmre":22.217,"rzche":26.213,"net":-3.996,"rzrqye":252.411,"f1":2.57,"f2":12.76,"f3":8.84,"f4":-3.09,"f4_raw":4.42,"p1":3.5,"p2":40.4,"p3":21.3,"p4":31.3,"crowd":21.3,"tac":30.9,"wf":18.8,"wf_raw":50.8},{"d":"2026-05-11","close":940.13,"pct":6.11,"amount":293.993,"circ_mv":10419.5,"cyb":3928.97,"etf":1415.974,"rzye":259.964,"rqye":1.1303,"rzmre":49.133,"rzche":40.485,"net":8.648,"rzrqye":261.094,"f1":2.506,"f2":16.71,"f3":18.9,"f4":-5.14,"f4_raw":6.8,"p1":1.3,"p2":88.7,"p3":90.4,"p4":23,"crowd":48.7,"tac":76.2,"wf":51.4,"wf_raw":92},{"d":"2026-05-12","close":1017.99,"pct":8.28,"amount":344.426,"circ_mv":11282.4,"cyb":3934.88,"etf":1433.161,"rzye":275.157,"rqye":1.2596,"rzmre":64.386,"rzche":49.193,"net":15.193,"rzrqye":276.417,"f1":2.45,"f2":18.69,"f3":23.4,"f4":-6.85,"f4_raw":11.46,"p1":0.4,"p2":96.5,"p3":97,"p4":17,"crowd":51.1,"tac":80.8,"wf":52.6,"wf_raw":97.3},{"d":"2026-05-13","close":1049.2,"pct":3.07,"amount":264.679,"circ_mv":11628.3,"cyb":4038.33,"etf":1486.629,"rzye":288.62,"rqye":1.2993,"rzmre":50.034,"rzche":36.57,"net":13.463,"rzrqye":289.92,"f1":2.493,"f2":18.9,"f3":17.34,"f4":-5.14,"f4_raw":14.95,"p1":0.9,"p2":98.3,"p3":85.2,"p4":23,"crowd":49.6,"tac":78,"wf":52.1,"wf_raw":95.3},{"d":"2026-05-14","close":1078,"pct":2.74,"amount":318.353,"circ_mv":11947.5,"cyb":3951.14,"etf":1474.217,"rzye":310.262,"rqye":1.2411,"rzmre":66.318,"rzche":44.677,"net":21.641,"rzrqye":311.503,"f1":2.607,"f2":20.83,"f3":21.38,"f4":-0.95,"f4_raw":20.98,"p1":4.8,"p2":100,"p3":93.9,"p4":42.2,"crowd":56.5,"tac":86,"wf":61.5,"wf_raw":98.8},{"d":"2026-05-15","close":1049.87,"pct":-2.61,"amount":292.753,"circ_mv":11635.8,"cyb":3929.06,"etf":1432.206,"rzye":309.837,"rqye":1.3379,"rzmre":44.69,"rzche":45.114,"net":-0.424,"rzrqye":311.175,"f1":2.674,"f2":15.27,"f3":14.42,"f4":1.3,"f4_raw":18.64,"p1":9.6,"p2":76.1,"p3":70.9,"p4":54.8,"crowd":48.3,"tac":69.8,"wf":53.8,"wf_raw":84.9},{"d":"2026-05-18","close":1045,"pct":-0.46,"amount":255.463,"circ_mv":11581.8,"cyb":3914.88,"etf":1448.438,"rzye":316.373,"rqye":1.4247,"rzmre":33.371,"rzche":26.836,"net":6.536,"rzrqye":317.798,"f1":2.744,"f2":13.06,"f3":10.55,"f4":3.58,"f4_raw":18.96,"p1":12.6,"p2":44.8,"p3":35.2,"p4":66.1,"crowd":34.3,"tac":45.2,"wf":37.3,"wf_raw":65.1},{"d":"2026-05-19","close":1030,"pct":-1.44,"amount":275.28,"circ_mv":11415.5,"cyb":3908.44,"etf":1442.709,"rzye":321.215,"rqye":1.3641,"rzmre":37.307,"rzche":32.465,"net":4.842,"rzrqye":322.579,"f1":2.826,"f2":13.55,"f3":11.61,"f4":6.18,"f4_raw":18.71,"p1":16.5,"p2":52.6,"p3":44.3,"p4":73.9,"crowd":41.1,"tac":53.5,"wf":44.2,"wf_raw":69},{"d":"2026-05-20","close":1037,"pct":0.68,"amount":235.811,"circ_mv":11493.1,"cyb":3921.79,"etf":1448.438,"rzye":332.609,"rqye":1.3796,"rzmre":44.33,"rzche":32.937,"net":11.393,"rzrqye":333.988,"f1":2.906,"f2":18.8,"f3":13.33,"f4":8.63,"f4_raw":20.99,"p1":19.6,"p2":97.8,"p3":60,"p4":83.9,"crowd":58.9,"tac":79.9,"wf":63.7,"wf_raw":88.1},{"d":"2026-05-21","close":993.34,"pct":-4.21,"amount":243.954,"circ_mv":11009.2,"cyb":3829.78,"etf":1374.918,"rzye":337.769,"rqye":1.2152,"rzmre":39.936,"rzche":34.775,"net":5.161,"rzrqye":338.985,"f1":3.079,"f2":16.37,"f3":11.82,"f4":14.28,"f4_raw":20.92,"p1":29.1,"p2":86.5,"p3":48.3,"p4":98.3,"crowd":58.6,"tac":73.6,"wf":60.9,"wf_raw":81.4},{"d":"2026-05-22","close":1037.98,"pct":4.49,"amount":215.093,"circ_mv":11504,"cyb":3938.5,"etf":1436.981,"rzye":336.781,"rqye":1.2636,"rzmre":31.975,"rzche":32.963,"net":-0.988,"rzrqye":338.045,"f1":2.939,"f2":14.87,"f3":9.49,"f4":8.56,"f4_raw":18.85,"p1":20.4,"p2":70.9,"p3":27.8,"p4":83.5,"crowd":44.3,"tac":56.2,"wf":47.9,"wf_raw":71.3},{"d":"2026-05-25","close":1093,"pct":5.3,"amount":266.333,"circ_mv":12113.8,"cyb":4021.16,"etf":1491.405,"rzye":328.948,"rqye":1.3393,"rzmre":40.094,"rzche":47.927,"net":-7.833,"rzrqye":330.288,"f1":2.727,"f2":15.05,"f3":12.19,"f4":0.6,"f4_raw":14.73,"p1":12.2,"p2":73,"p3":51.3,"p4":50.9,"crowd":43,"tac":59.9,"wf":46.8,"wf_raw":75.1},{"d":"2026-05-26","close":1103,"pct":0.91,"amount":257.174,"circ_mv":12224.6,"cyb":4043.07,"etf":1478.037,"rzye":334.468,"rqye":1.378,"rzmre":45.311,"rzche":39.791,"net":5.52,"rzrqye":335.846,"f1":2.747,"f2":17.62,"f3":13.55,"f4":1.11,"f4_raw":15.17,"p1":13,"p2":94.3,"p3":62.6,"p4":53,"crowd":51.7,"tac":73.4,"wf":57.6,"wf_raw":85.1},{"d":"2026-05-27","close":1111.37,"pct":0.76,"amount":280.64,"circ_mv":12317.4,"cyb":4045.77,"etf":1469.444,"rzye":340.537,"rqye":1.4029,"rzmre":50.073,"rzche":44.004,"net":6.068,"rzrqye":341.94,"f1":2.776,"f2":17.84,"f3":14.7,"f4":1.9,"f4_raw":15.6,"p1":14.8,"p2":95.2,"p3":71.7,"p4":57.4,"crowd":55.5,"tac":78.2,"wf":62.4,"wf_raw":88.9},{"d":"2026-05-28","close":1197.99,"pct":7.79,"amount":329.118,"circ_mv":13277.4,"cyb":4125.07,"etf":1545.855,"rzye":345.943,"rqye":1.4871,"rzmre":55.989,"rzche":50.583,"net":5.406,"rzrqye":347.43,"f1":2.617,"f2":17.01,"f3":16.18,"f4":-3.85,"f4_raw":15.62,"p1":5.7,"p2":90.4,"p3":80,"p4":28.3,"crowd":48.8,"tac":73.8,"wf":51.8,"wf_raw":90.2},{"d":"2026-05-29","close":1161.16,"pct":-3.07,"amount":338.92,"circ_mv":12869.2,"cyb":4037.95,"etf":1518.184,"rzye":353.607,"rqye":1.4367,"rzmre":60.29,"rzche":52.626,"net":7.664,"rzrqye":355.043,"f1":2.759,"f2":17.79,"f3":17.05,"f4":1.48,"f4_raw":16.27,"p1":14.3,"p2":94.8,"p3":84.3,"p4":55.7,"crowd":58.1,"tac":82.8,"wf":65.4,"wf_raw":91.9},{"d":"2026-06-01","close":1130,"pct":-2.68,"amount":309.684,"circ_mv":12538.7,"cyb":3950.94,"etf":1462.771,"rzye":362.482,"rqye":1.3858,"rzmre":53.385,"rzche":44.509,"net":8.875,"rzrqye":363.868,"f1":2.902,"f2":17.24,"f3":14.73,"f4":6.57,"f4_raw":17.24,"p1":19.1,"p2":92.2,"p3":72.2,"p4":76.5,"crowd":59.3,"tac":81.1,"wf":66.3,"wf_raw":88.2},{"d":"2026-06-02","close":1191.81,"pct":5.47,"amount":341.67,"circ_mv":13224.5,"cyb":4055.87,"etf":1561.069,"rzye":371.617,"rqye":1.5223,"rzmre":56.721,"rzche":47.585,"net":9.135,"rzrqye":373.14,"f1":2.822,"f2":16.6,"f3":15.26,"f4":3.5,"f4_raw":18.1,"p1":16.1,"p2":88.3,"p3":75.2,"p4":65.7,"crowd":56.4,"tac":78.5,"wf":63.8,"wf_raw":87.3},{"d":"2026-06-03","close":1275,"pct":6.98,"amount":438.812,"circ_mv":14147.6,"cyb":4122.99,"etf":1638.342,"rzye":368.427,"rqye":1.6095,"rzmre":65.44,"rzche":68.63,"net":-3.191,"rzrqye":370.036,"f1":2.616,"f2":14.91,"f3":17.76,"f4":-3.82,"f4_raw":15.13,"p1":5.2,"p2":71.3,"p3":87,"p4":28.7,"crowd":45.7,"tac":69.1,"wf":47.8,"wf_raw":84.5},{"d":"2026-06-04","close":1280,"pct":0.39,"amount":275.947,"circ_mv":14203.1,"cyb":4088.88,"etf":1630.641,"rzye":366.965,"rqye":1.6465,"rzmre":42.663,"rzche":44.125,"net":-1.462,"rzrqye":368.611,"f1":2.595,"f2":15.46,"f3":11.63,"f4":-4.52,"f4_raw":12.72,"p1":4.3,"p2":80,"p3":44.8,"p4":24.8,"crowd":36.4,"tac":54.9,"wf":37.6,"wf_raw":74.1},{"d":"2026-06-05","close":1179.99,"pct":-7.81,"amount":583.248,"circ_mv":13093.3,"cyb":3957.94,"etf":1587.593,"rzye":400.415,"rqye":2.0866,"rzmre":100.852,"rzche":67.402,"net":33.451,"rzrqye":402.502,"f1":3.074,"f2":17.29,"f3":25.19,"f4":12.07,"f4_raw":20.33,"p1":28.7,"p2":92.6,"p3":99.1,"p4":96.5,"crowd":72.4,"tac":96,"wf":79.8,"wf_raw":97},{"d":"2026-06-08","close":1154.99,"pct":-2.12,"amount":389.239,"circ_mv":12819.7,"cyb":3811.79,"etf":1528.375,"rzye":402.957,"rqye":2.017,"rzmre":55.698,"rzche":53.157,"net":2.542,"rzrqye":404.974,"f1":3.159,"f2":14.31,"f3":13.82,"f4":13.81,"f4_raw":18.52,"p1":39.6,"p2":62.2,"p3":65.7,"p4":97.8,"crowd":60.5,"tac":70.7,"wf":62.2,"wf_raw":75.8},{"d":"2026-06-09","close":1180,"pct":2.17,"amount":466.76,"circ_mv":13097.3,"cyb":3961.75,"etf":1618.091,"rzye":407.59,"rqye":1.4176,"rzmre":70.926,"rzche":66.293,"net":4.633,"rzrqye":409.007,"f1":3.123,"f2":15.2,"f3":17.4,"f4":11.17,"f4_raw":17.42,"p1":34.3,"p2":75.2,"p3":85.7,"p4":94.8,"crowd":66.5,"tac":83.3,"wf":72.3,"wf_raw":86.6},{"d":"2026-06-10","close":1147,"pct":-2.8,"amount":263.825,"circ_mv":12731,"cyb":3854.79,"etf":1555.956,"rzye":400.799,"rqye":1.3252,"rzmre":32.669,"rzche":39.46,"net":-6.791,"rzrqye":402.124,"f1":3.159,"f2":12.38,"f3":8.15,"f4":11.13,"f4_raw":13.61,"p1":39.6,"p2":36.1,"p3":18.3,"p4":93.9,"crowd":41.5,"tac":40.5,"wf":42.7,"wf_raw":52.6},{"d":"2026-06-11","close":1124,"pct":-2.01,"amount":345.587,"circ_mv":12475.7,"cyb":3811.25,"etf":1530.127,"rzye":390.079,"rqye":1.3357,"rzmre":47.731,"rzche":58.451,"net":-10.72,"rzrqye":391.415,"f1":3.137,"f2":13.81,"f3":12.24,"f4":9.34,"f4_raw":9.35,"p1":37.4,"p2":55.7,"p3":51.7,"p4":88.3,"crowd":53.2,"tac":60.6,"wf":55.7,"wf_raw":65},{"d":"2026-06-12","close":1149,"pct":2.22,"amount":400.03,"circ_mv":12753.2,"cyb":3830.35,"etf":1511.919,"rzye":394.896,"rqye":1.3459,"rzmre":46.493,"rzche":41.676,"net":4.816,"rzrqye":396.241,"f1":3.107,"f2":11.62,"f3":11.77,"f4":7.48,"f4_raw":9.4,"p1":31.7,"p2":29.1,"p3":47.8,"p4":79.1,"crowd":42.2,"tac":46.6,"wf":45,"wf_raw":55.6},{"d":"2026-06-15","close":1245,"pct":8.36,"amount":407.515,"circ_mv":13818.8,"cyb":4033.53,"etf":1612.159,"rzye":419.003,"rqye":1.472,"rzmre":67.345,"rzche":43.237,"net":24.107,"rzrqye":420.475,"f1":3.043,"f2":16.53,"f3":16.07,"f4":4.73,"f4_raw":14.47,"p1":24.3,"p2":87.4,"p3":79.6,"p4":70.9,"crowd":60.9,"tac":81,"wf":69.2,"wf_raw":86.4},{"d":"2026-06-16","close":1248.09,"pct":0.25,"amount":290.917,"circ_mv":13853,"cyb":4102.94,"etf":1650.367,"rzye":430.154,"rqye":1.4806,"rzmre":50.455,"rzche":39.304,"net":11.151,"rzrqye":431.635,"f1":3.116,"f2":17.34,"f3":11.73,"f4":6.71,"f4_raw":15.79,"p1":33.9,"p2":93,"p3":46.1,"p4":77.8,"crowd":58.3,"tac":71.2,"wf":64.7,"wf_raw":78.7},{"d":"2026-06-17","close":1276.11,"pct":2.25,"amount":272.72,"circ_mv":14164.1,"cyb":4167.05,"etf":1678.093,"rzye":430.266,"rqye":1.5164,"rzmre":45.003,"rzche":44.891,"net":0.112,"rzrqye":431.783,"f1":3.048,"f2":16.5,"f3":10.46,"f4":4.13,"f4_raw":14.33,"p1":25.2,"p2":87,"p3":34.3,"p4":67.8,"crowd":49.3,"tac":62.1,"wf":55.4,"wf_raw":71.9},{"d":"2026-06-18","close":1367.88,"pct":7.19,"amount":381.766,"circ_mv":15182.6,"cyb":4252.39,"etf":1739.176,"rzye":437.728,"rqye":1.5899,"rzmre":71.743,"rzche":64.281,"net":7.462,"rzrqye":439.318,"f1":2.894,"f2":18.79,"f3":16.39,"f4":-0.82,"f4_raw":14.8,"p1":18.7,"p2":97.4,"p3":82.2,"p4":43,"crowd":57.9,"tac":80.4,"wf":67.1,"wf_raw":90.3},{"d":"2026-06-22","close":1382.33,"pct":1.06,"amount":386.437,"circ_mv":15343,"cyb":4359.39,"etf":1774.481,"rzye":453.367,"rqye":1.6413,"rzmre":76.238,"rzche":60.6,"net":15.638,"rzrqye":455.008,"f1":2.966,"f2":19.73,"f3":16.82,"f4":1.6,"f4_raw":17.11,"p1":21.3,"p2":99.1,"p3":83.5,"p4":56.5,"crowd":61.6,"tac":84.3,"wf":71.5,"wf_raw":92.6},{"d":"2026-06-23","close":1310.01,"pct":-5.23,"amount":389.637,"circ_mv":14540.3,"cyb":4192.19,"etf":1712.374,"rzye":463.807,"rqye":1.5109,"rzmre":68.423,"rzche":57.983,"net":10.44,"rzrqye":465.318,"f1":3.2,"f2":17.56,"f3":14.75,"f4":8.73,"f4_raw":17.72,"p1":44.8,"p2":93.9,"p3":72.6,"p4":85.2,"crowd":70.1,"tac":83.6,"wf":76.9,"wf_raw":86.8},{"d":"2026-06-24","close":1312.18,"pct":0.17,"amount":344.374,"circ_mv":14564.4,"cyb":4251.42,"etf":1743.882,"rzye":467.485,"rqye":1.495,"rzmre":57.581,"rzche":53.903,"net":3.678,"rzrqye":468.98,"f1":3.22,"f2":16.72,"f3":12.32,"f4":8.54,"f4_raw":16.68,"p1":49.1,"p2":89.1,"p3":52.2,"p4":83,"crowd":65,"tac":73.1,"wf":70.3,"wf_raw":77.9},{"d":"2026-06-25","close":1323.4,"pct":0.86,"amount":496.552,"circ_mv":14688.9,"cyb":4371.99,"etf":1797.419,"rzye":457.532,"rqye":1.5237,"rzmre":84.772,"rzche":94.725,"net":-9.953,"rzrqye":459.055,"f1":3.125,"f2":17.07,"f3":18.53,"f4":4.72,"f4_raw":12.57,"p1":34.8,"p2":90.9,"p3":89.1,"p4":70.4,"crowd":67.7,"tac":86.1,"wf":77.8,"wf_raw":87.1},{"d":"2026-06-26","close":1253.89,"pct":-5.25,"amount":444.808,"circ_mv":13917.4,"cyb":4194.21,"etf":1677.172,"rzye":434.528,"rqye":1.4035,"rzmre":65.716,"rzche":88.72,"net":-23.004,"rzrqye":435.931,"f1":3.132,"f2":14.77,"f3":15.12,"f4":4.06,"f4_raw":5.75,"p1":36.1,"p2":68.7,"p3":74.8,"p4":67,"crowd":58.6,"tac":70.8,"wf":65.6,"wf_raw":71.6},{"d":"2026-06-29","close":1220,"pct":-2.7,"amount":426.318,"circ_mv":13541.3,"cyb":4216.7,"etf":1637.088,"rzye":442.952,"rqye":1.3107,"rzmre":62.605,"rzche":54.18,"net":8.424,"rzrqye":444.263,"f1":3.281,"f2":14.69,"f3":14.13,"f4":8.07,"f4_raw":6.62,"p1":54.3,"p2":67.8,"p3":68.7,"p4":80.9,"crowd":65.3,"tac":70.8,"wf":70.6,"wf_raw":69.7},{"d":"2026-06-30","close":1270,"pct":4.1,"amount":349.606,"circ_mv":14096.2,"cyb":4342.71,"etf":1714.358,"rzye":436.563,"rqye":1.4203,"rzmre":46.62,"rzche":53.01,"net":-6.39,"rzrqye":437.983,"f1":3.107,"f2":13.34,"f3":10.68,"f4":2,"f4_raw":4.18,"p1":31.7,"p2":50.9,"p3":36.5,"p4":57.8,"crowd":41.6,"tac":46.5,"wf":46.9,"wf_raw":53.9},{"d":"2026-07-01","close":1223.17,"pct":-3.69,"amount":342.563,"circ_mv":13576.5,"cyb":4260.72,"etf":1639.955,"rzye":435.066,"rqye":1.3655,"rzmre":48.13,"rzche":49.627,"net":-1.497,"rzrqye":436.431,"f1":3.215,"f2":14.05,"f3":11.06,"f4":4.86,"f4_raw":3.04,"p1":47,"p2":59.6,"p3":39.6,"p4":72.6,"crowd":52.1,"tac":54.2,"wf":56.2,"wf_raw":55},{"d":"2026-07-02","close":1143,"pct":-6.55,"amount":367.213,"circ_mv":12686.6,"cyb":4017.27,"etf":1504.331,"rzye":436.343,"rqye":1.3,"rzmre":48.55,"rzche":47.273,"net":1.277,"rzrqye":437.643,"f1":3.45,"f2":13.22,"f3":11.13,"f4":11.02,"f4_raw":2.51,"p1":77,"p2":49.6,"p3":40.4,"p4":92.6,"crowd":63.3,"tac":54.5,"wf":62.5,"wf_raw":52.7},{"d":"2026-07-03","close":1116,"pct":-2.36,"amount":377.024,"circ_mv":12386.9,"cyb":4019.93,"etf":1507.189,"rzye":423.502,"rqye":1.2548,"rzmre":52.874,"rzche":65.715,"net":-12.842,"rzrqye":424.756,"f1":3.429,"f2":14.02,"f3":12.48,"f4":8.88,"f4_raw":-1.16,"p1":73.5,"p2":58.3,"p3":53.5,"p4":85.7,"crowd":66.5,"tac":61.9,"wf":67.7,"wf_raw":54.7},{"d":"2026-07-06","close":1098.92,"pct":-1.53,"amount":347.041,"circ_mv":12197.4,"cyb":3948.86,"etf":1444.188,"rzye":421.281,"rqye":1.1685,"rzmre":48.191,"rzche":50.411,"net":-2.22,"rzrqye":422.45,"f1":3.463,"f2":13.89,"f3":11.44,"f4":9.29,"f4_raw":-1.92,"p1":77.4,"p2":56.5,"p3":43.5,"p4":87,"crowd":65.1,"tac":57.4,"wf":64.9,"wf_raw":50.3},{"d":"2026-07-07","close":1121.9,"pct":2.09,"amount":327.092,"circ_mv":12452.4,"cyb":3911.91,"etf":1451.843,"rzye":424.647,"rqye":1.221,"rzmre":43.061,"rzche":39.696,"net":3.366,"rzrqye":425.868,"f1":3.42,"f2":13.16,"f3":10.14,"f4":7.49,"f4_raw":-1.37,"p1":72.2,"p2":47.8,"p3":30.9,"p4":79.6,"crowd":56.9,"tac":47.4,"wf":57.9,"wf_raw":45.7},{"d":"2026-07-08","close":1128.35,"pct":0.57,"amount":363.234,"circ_mv":12524,"cyb":3845.35,"etf":1444.148,"rzye":436.914,"rqye":1.2472,"rzmre":58.842,"rzche":46.575,"net":12.267,"rzrqye":438.161,"f1":3.499,"f2":16.2,"f3":13.47,"f4":9.32,"f4_raw":1.14,"p1":83,"p2":85.7,"p3":61.3,"p4":87.4,"crowd":78.9,"tac":76.3,"wf":80.1,"wf_raw":68.8},{"d":"2026-07-09","close":1194.9,"pct":5.9,"amount":416.087,"circ_mv":13262.7,"cyb":4018.17,"etf":1539.606,"rzye":443.742,"rqye":1.3303,"rzmre":65.077,"rzche":58.249,"net":6.828,"rzrqye":445.072,"f1":3.356,"f2":15.64,"f3":14.67,"f4":4.54,"f4_raw":2.22,"p1":63,"p2":81.7,"p3":71.3,"p4":69.6,"crowd":70.7,"tac":75.1,"wf":75.9,"wf_raw":71.9},{"d":"2026-07-10","close":1093.98,"pct":-8.45,"amount":490.28,"circ_mv":12142.5,"cyb":3842.73,"etf":1486.182,"rzye":444.4,"rqye":1.2026,"rzmre":78.431,"rzche":77.773,"net":0.658,"rzrqye":445.603,"f1":3.67,"f2":16,"f3":17.65,"f4":13.37,"f4_raw":1.71,"p1":93.9,"p2":84.3,"p3":86.5,"p4":97.4,"crowd":90.2,"tac":87.8,"wf":89.4,"wf_raw":77.8},{"d":"2026-07-13","close":1108,"pct":1.28,"amount":383.908,"circ_mv":12298.1,"cyb":3723.52,"etf":1408.009,"rzye":438.058,"rqye":1.2435,"rzmre":49.28,"rzche":55.623,"net":-6.342,"rzrqye":439.301,"f1":3.572,"f2":12.84,"f3":11.25,"f4":9.56,"f4_raw":-0.22,"p1":87,"p2":42.2,"p3":42.2,"p4":90,"crowd":65,"tac":51.8,"wf":60.7,"wf_raw":47.3},{"d":"2026-07-14","close":1184.05,"pct":6.86,"amount":462.499,"circ_mv":13142.2,"cyb":3851.14,"etf":1488.124,"rzye":430.013,"rqye":1.4674,"rzmre":64.731,"rzche":72.775,"net":-8.045,"rzrqye":431.481,"f1":3.283,"f2":14,"f3":15.05,"f4":0.33,"f4_raw":-2.11,"p1":55.2,"p2":57.8,"p3":74.3,"p4":48.7,"crowd":59.6,"tac":62.6,"wf":64.6,"wf_raw":57.6},{"d":"2026-07-15","close":1169.31,"pct":-1.24,"amount":292.819,"circ_mv":12978.6,"cyb":3804.7,"etf":1448.094,"rzye":429.59,"rqye":1.4784,"rzmre":38.608,"rzche":39.032,"net":-0.423,"rzrqye":431.068,"f1":3.321,"f2":13.18,"f3":8.99,"f4":1.17,"f4_raw":-2.2,"p1":57.8,"p2":48.7,"p3":23,"p4":53.5,"crowd":46.2,"tac":39.4,"wf":48.4,"wf_raw":39.6},{"d":"2026-07-16","close":1113,"pct":-4.82,"amount":344.742,"circ_mv":12353.6,"cyb":3692.46,"etf":1396.542,"rzye":423.35,"rqye":1.3749,"rzmre":65.302,"rzche":71.542,"net":-6.24,"rzrqye":424.725,"f1":3.438,"f2":18.94,"f3":15.43,"f4":4.12,"f4_raw":-3.56,"p1":74.8,"p2":98.7,"p3":77,"p4":67.4,"crowd":80.2,"tac":83.8,"wf":85.9,"wf_raw":71.5},{"d":"2026-07-17","close":979.46,"pct":-12,"amount":564.856,"circ_mv":10871.4,"cyb":3428.63,"etf":1257.306,"rzye":395.709,"rqye":1.2775,"rzmre":56.17,"rzche":83.812,"net":-27.641,"rzrqye":396.986,"f1":3.652,"f2":9.94,"f3":14.19,"f4":9.34,"f4_raw":-9.43,"p1":93,"p2":15.7,"p3":69.1,"p4":88.3,"crowd":67,"tac":51.6,"wf":63.8,"wf_raw":40.2},{"d":"2026-07-20","close":1004,"pct":2.51,"amount":460.944,"circ_mv":11143.8,"cyb":3443.1,"etf":1230.651,"rzye":385.449,"rqye":1.3266,"rzmre":48.645,"rzche":58.905,"net":-10.26,"rzrqye":386.776,"f1":3.471,"f2":10.55,"f3":12.62,"f4":3.14,"f4_raw":-11.06,"p1":79.1,"p2":20,"p3":55.2,"p4":63.9,"crowd":56.1,"tac":42.9,"wf":54.6,"wf_raw":35.2},{"d":"2026-07-21","close":1136.55,"pct":13.2,"amount":513.022,"circ_mv":12615,"cyb":3685.97,"etf":1337.472,"rzye":412.942,"rqye":1.4779,"rzmre":95.917,"rzche":68.424,"net":27.493,"rzrqye":414.42,"f1":3.285,"f2":18.7,"f3":23.23,"f4":-2.51,"f4_raw":-4.15,"p1":55.7,"p2":97,"p3":96.5,"p4":34.3,"crowd":73,"tac":84.3,"wf":83.4,"wf_raw":74.7},{"d":"2026-07-22","close":1060.8,"pct":-6.66,"amount":405.601,"circ_mv":11774.2,"cyb":3566.73,"etf":1280.228,"rzye":407.907,"rqye":1.3359,"rzmre":68.014,"rzche":73.05,"net":-5.036,"rzrqye":409.243,"f1":3.476,"f2":16.77,"f3":16.67,"f4":2.77,"f4_raw":-4.69,"p1":80.9,"p2":89.6,"p3":82.6,"p4":62.2,"crowd":80.7,"tac":81.3,"wf":81.9,"wf_raw":65.8},{"d":"2026-07-23","close":1072.52,"pct":1.1,"amount":295.582,"circ_mv":11904.3,"cyb":3575.52,"etf":1280.228,"rzye":408.325,"rqye":1.3957,"rzmre":46.461,"rzche":46.043,"net":0.418,"rzrqye":409.721,"f1":3.442,"f2":15.72,"f3":11.38,"f4":1.29,"f4_raw":-4.02,"p1":75.7,"p2":82.2,"p3":42.6,"p4":54.3,"crowd":65.8,"tac":60.8,"wf":61.9,"wf_raw":49.1},{"d":"2026-07-24","close":1046.51,"pct":-2.43,"amount":229.373,"circ_mv":11615.6,"cyb":3480.87,"etf":1232.476,"rzye":402.259,"rqye":1.3346,"rzmre":32.04,"rzche":38.106,"net":-6.066,"rzrqye":403.593,"f1":3.475,"f2":13.97,"f3":7.96,"f4":1.75,"f4_raw":-5.1,"p1":80.4,"p2":57,"p3":17.8,"p4":57,"crowd":55.4,"tac":41.3,"wf":50.7,"wf_raw":33.8},{"d":"2026-07-27","close":1076.94,"pct":2.91,"amount":267.088,"circ_mv":11953.4,"cyb":3590.79,"etf":1272.531,"rzye":397.66,"rqye":1.3982,"rzmre":40.89,"rzche":45.489,"net":-4.599,"rzrqye":399.058,"f1":3.338,"f2":15.31,"f3":10.28,"f4":-2.34,"f4_raw":-5.66,"p1":61.3,"p2":76.5,"p3":32.6,"p4":36.1,"crowd":54.1,"tac":50.9,"wf":53.3,"wf_raw":41.5},{"d":"2026-07-28","close":908,"pct":-15.69,"amount":516.002,"circ_mv":10078.3,"cyb":3327.03,"etf":1144.642,"rzye":365.006,"rqye":1.2045,"rzmre":59.359,"rzche":92.013,"net":-32.653,"rzrqye":366.211,"f1":3.634,"f2":11.5,"f3":16.26,"f4":5.5,"f4_raw":-12.69,"p1":90.9,"p2":27.8,"p3":80.4,"p4":73.5,"crowd":69.9,"tac":58,"wf":65.9,"wf_raw":40.6},{"d":"2026-07-29","close":951,"pct":4.74,"amount":435.1,"circ_mv":10555.5,"cyb":3378.7,"etf":1148.419,"rzye":362.16,"rqye":1.2577,"rzmre":61.132,"rzche":63.979,"net":-2.847,"rzrqye":363.417,"f1":3.443,"f2":14.05,"f3":16.88,"f4":-0.37,"f4_raw":-12.59,"p1":76.1,"p2":59.6,"p3":83.9,"p4":45.7,"crowd":69.4,"tac":66.5,"wf":66.3,"wf_raw":48.3},{"d":"2026-07-30","close":864,"pct":-9.15,"amount":597.727,"circ_mv":9589.9,"cyb":3244.62,"etf":1058.728,"rzye":321.662,"rqye":1.1539,"rzmre":73.453,"rzche":113.95,"net":-40.498,"rzrqye":322.816,"f1":3.366,"f2":12.29,"f3":22.84,"f4":-2.48,"f4_raw":-21.27,"p1":63.9,"p2":34.3,"p3":95.7,"p4":34.8,"crowd":60.1,"tac":59,"wf":60.3,"wf_raw":41.8},{"d":"2026-07-31","close":902.01,"pct":4.4,"amount":540.443,"circ_mv":10011.8,"cyb":3343.96,"etf":1110.288,"rzye":320.353,"rqye":1.128,"rzmre":73.256,"rzche":74.565,"net":-1.309,"rzrqye":321.481,"f1":3.211,"f2":13.55,"f3":22.87,"f4":-6.68,"f4_raw":-20.6,"p1":45.7,"p2":52.6,"p3":96.1,"p4":18.3,"crowd":55.9,"tac":63.1,"wf":56.6,"wf_raw":45.4},{"d":"2026-08-03","close":902.5,"pct":0.05,"amount":291.439,"circ_mv":10017.2,"cyb":3302.55,"etf":1110.288,"rzye":310.525,"rqye":1.2216,"rzmre":37.357,"rzche":47.185,"net":-9.828,"rzrqye":311.747,"f1":3.112,"f2":12.82,"f3":12.03,"f4":-9.09,"f4_raw":-21.93,"p1":33.5,"p2":41.3,"p3":50,"p4":9.6,"crowd":36,"tac":38.4,"wf":34.2,"wf_raw":26.7},{"d":"2026-08-04","close":1021.99,"pct":13.24,"amount":497.896,"circ_mv":11343.5,"cyb":3488.97,"etf":1215.21,"rzye":321.076,"rqye":1.5182,"rzmre":79.973,"rzche":69.422,"net":10.551,"rzrqye":322.594,"f1":2.844,"f2":16.06,"f3":24.91,"f4":-16.21,"f4_raw":-18.16,"p1":17.8,"p2":84.8,"p3":98.7,"p4":2.6,"crowd":52.5,"tac":73.9,"wf":55.9,"wf_raw":57.2},{"d":"2026-08-05","close":947.74,"pct":-7.27,"amount":675.105,"circ_mv":10519.3,"cyb":3535.14,"etf":1224.81,"rzye":325.392,"rqye":1.7169,"rzmre":102.359,"rzche":98.043,"net":4.316,"rzrqye":327.109,"f1":3.11,"f2":15.16,"f3":31.46,"f4":-7.85,"f4_raw":-15.83,"p1":32.6,"p2":74.8,"p3":99.6,"p4":13.9,"crowd":57.1,"tac":72.5,"wf":60.4,"wf_raw":54.7},{"d":"2026-08-06","close":955,"pct":0.77,"amount":397.671,"circ_mv":10599.9,"cyb":3515.56,"etf":1243.917,"rzye":325.373,"rqye":1.7338,"rzmre":59.52,"rzche":59.539,"net":-0.019,"rzrqye":327.107,"f1":3.086,"f2":14.97,"f3":18.29,"f4":-8.19,"f4_raw":-14.53,"p1":30,"p2":72.2,"p3":88.3,"p4":11.3,"crowd":52.3,"tac":66.5,"wf":55.3,"wf_raw":50.6},{"d":"2026-08-07","close":919.87,"pct":-3.68,"amount":546.706,"circ_mv":10210,"cyb":3563.12,"etf":1259.217,"rzye":310.541,"rqye":1.694,"rzmre":77.304,"rzche":92.135,"net":-14.832,"rzrqye":312.235,"f1":3.058,"f2":14.14,"f3":24.89,"f4":-8.19,"f4_raw":-16.97,"p1":26.5,"p2":60.4,"p3":98.3,"p4":11.3,"crowd":50.6,"tac":65.7,"wf":53.2,"wf_raw":47},{"d":"2026-08-10","close":864.58,"pct":-6.01,"amount":457.644,"circ_mv":9596.3,"cyb":3537.21,"etf":1228.744,"rzye":309.272,"rqye":1.6484,"rzmre":61.913,"rzche":63.183,"net":-1.27,"rzrqye":310.92,"f1":3.24,"f2":13.53,"f3":20.02,"f4":-2.24,"f4_raw":-15.88,"p1":51.7,"p2":51.7,"p3":91.7,"p4":36.5,"crowd":59.4,"tac":64.7,"wf":60.2,"wf_raw":40.3},{"d":"2026-08-11","close":886.96,"pct":2.59,"amount":299.586,"circ_mv":9844.7,"cyb":3549.16,"etf":1232.553,"rzye":310.378,"rqye":1.7387,"rzmre":37.606,"rzche":36.499,"net":1.107,"rzrqye":312.117,"f1":3.17,"f2":12.55,"f3":12.12,"f4":-4.19,"f4_raw":-14.18,"p1":41.3,"p2":38.7,"p3":50.9,"p4":27,"crowd":40.9,"tac":41.2,"wf":39.1,"wf_raw":24.2},{"d":"2026-08-12","close":921,"pct":3.84,"amount":284.084,"circ_mv":10222.5,"cyb":3602.08,"etf":1268.79,"rzye":303.502,"rqye":1.8064,"rzmre":33.435,"rzche":40.311,"net":-6.876,"rzrqye":305.308,"f1":2.987,"f2":11.77,"f3":11.02,"f4":-9.26,"f4_raw":-14.57,"p1":22.6,"p2":29.6,"p3":39.1,"p4":8.7,"crowd":26.4,"tac":29.2,"wf":23.7,"wf_raw":17.1},{"d":"2026-08-13","close":921.04,"pct":0,"amount":277.45,"circ_mv":10223,"cyb":3586.04,"etf":1270.693,"rzye":306.069,"rqye":1.8479,"rzmre":42.701,"rzche":40.134,"net":2.567,"rzrqye":307.917,"f1":3.012,"f2":15.39,"f3":13.95,"f4":-7.91,"f4_raw":-12.41,"p1":23.5,"p2":78.7,"p3":67,"p4":13,"crowd":46.6,"tac":60.9,"wf":46.7,"wf_raw":39.9},{"d":"2026-08-14","close":943,"pct":2.38,"amount":186.91,"circ_mv":10466.7,"cyb":3626.3,"etf":1316.438,"rzye":303.663,"rqye":1.7694,"rzmre":25.592,"rzche":27.998,"net":-2.406,"rzrqye":305.432,"f1":2.918,"f2":13.69,"f3":8.43,"f4":-9.77,"f4_raw":-11.97,"p1":20,"p2":54.8,"p3":19.1,"p4":7.8,"crowd":26.6,"tac":31.1,"wf":24.6,"wf_raw":19.9},{"d":"2026-08-17","close":1001.03,"pct":6.15,"amount":352.74,"circ_mv":11110.8,"cyb":3740.16,"etf":1371.729,"rzye":312.953,"rqye":1.9203,"rzmre":58.468,"rzche":49.178,"net":9.29,"rzrqye":314.874,"f1":2.834,"f2":16.58,"f3":18.68,"f4":-11.49,"f4_raw":-8.3,"p1":17,"p2":87.8,"p3":89.6,"p4":6.5,"crowd":51.3,"tac":72.3,"wf":55.8,"wf_raw":55.9},{"d":"2026-08-18","close":988.1,"pct":-1.29,"amount":218.307,"circ_mv":10967.3,"cyb":3705.56,"etf":1352.662,"rzye":310.257,"rqye":1.8945,"rzmre":31.48,"rzche":34.176,"net":-2.696,"rzrqye":312.152,"f1":2.846,"f2":14.42,"f3":10.15,"f4":-10.51,"f4_raw":-7.72,"p1":18.3,"p2":65.2,"p3":31.3,"p4":7,"crowd":31.6,"tac":40,"wf":28.1,"wf_raw":27.3},{"d":"2026-08-19","close":895.6,"pct":-9.36,"amount":328.824,"circ_mv":9940.6,"cyb":3473.49,"etf":1243.908,"rzye":309.228,"rqye":1.5864,"rzmre":41.253,"rzche":42.282,"net":-1.029,"rzrqye":310.815,"f1":3.127,"f2":12.55,"f3":13.34,"f4":-1.13,"f4_raw":-6.75,"p1":35.2,"p2":38.7,"p3":60.4,"p4":41.7,"crowd":43.4,"tac":48,"wf":41.2,"wf_raw":25.4},{"d":"2026-08-20","close":904.2,"pct":0.96,"amount":203.383,"circ_mv":10036.1,"cyb":3495.59,"etf":1266.796,"rzye":314.529,"rqye":1.6586,"rzmre":28.444,"rzche":23.144,"net":5.301,"rzrqye":316.188,"f1":3.151,"f2":13.99,"f3":9.04,"f4":0.09,"f4_raw":-3.79,"p1":38.7,"p2":57.4,"p3":23.5,"p4":48.3,"crowd":41,"tac":42,"wf":39.4,"wf_raw":26.4},{"d":"2026-08-21","close":943,"pct":4.29,"amount":266.864,"circ_mv":10466.7,"cyb":3545.58,"etf":1291.625,"rzye":319.793,"rqye":1.7571,"rzmre":39.925,"rzche":34.661,"net":5.264,"rzrqye":321.55,"f1":3.072,"f2":14.96,"f3":12.48,"f4":-1.79,"f4_raw":-0.93,"p1":28.3,"p2":71.7,"p3":53.5,"p4":37.4,"crowd":46.8,"tac":57.6,"wf":44.9,"wf_raw":40.3},{"d":"2026-08-24","close":870.22,"pct":-7.72,"amount":344.917,"circ_mv":9658.9,"cyb":3431.89,"etf":1236.343,"rzye":328.009,"rqye":1.7016,"rzmre":45.729,"rzche":37.513,"net":8.216,"rzrqye":329.711,"f1":3.414,"f2":13.26,"f3":13.94,"f4":9.01,"f4_raw":2.69,"p1":71.7,"p2":50,"p3":66.5,"p4":86.1,"crowd":67.1,"tac":63.8,"wf":59.9,"wf_raw":39.7},{"d":"2026-08-25","close":846,"pct":-2.78,"amount":250.193,"circ_mv":9390.1,"cyb":3397.52,"etf":1236.343,"rzye":325.858,"rqye":1.7126,"rzmre":24.957,"rzche":27.108,"net":-2.151,"rzrqye":327.571,"f1":3.488,"f2":9.98,"f3":7.66,"f4":11.64,"f4_raw":2.64,"p1":82.6,"p2":16.5,"p3":16.1,"p4":95.7,"crowd":51.4,"tac":32.2,"wf":48.2,"wf_raw":22.3},{"d":"2026-08-26","close":850.9,"pct":0.58,"amount":186.039,"circ_mv":9444.5,"cyb":3414.88,"etf":1236.343,"rzye":318.584,"rqye":1.7489,"rzmre":17.716,"rzche":24.99,"net":-7.275,"rzrqye":320.332,"f1":3.392,"f2":9.52,"f3":5.56,"f4":8.65,"f4_raw":1.05,"p1":69.1,"p2":12.2,"p3":7,"p4":84.3,"crowd":41.6,"tac":24.5,"wf":41.3,"wf_raw":18.3},{"d":"2026-08-27","close":866.12,"pct":1.79,"amount":227.803,"circ_mv":9613.4,"cyb":3473.35,"etf":1293.586,"rzye":317.926,"rqye":1.7646,"rzmre":28.245,"rzche":28.902,"net":-0.657,"rzrqye":319.691,"f1":3.325,"f2":12.4,"f3":8.88,"f4":6.58,"f4_raw":0.9,"p1":58.3,"p2":36.5,"p3":21.7,"p4":77,"crowd":46.5,"tac":38.7,"wf":42.6,"wf_raw":22.1},{"d":"2026-08-28","close":858.35,"pct":-0.9,"amount":280.486,"circ_mv":9527.2,"cyb":3424.4,"etf":1274.441,"rzye":329.009,"rqye":1.7479,"rzmre":43.618,"rzche":32.534,"net":11.083,"rzrqye":330.757,"f1":3.472,"f2":15.55,"f3":13.26,"f4":10.82,"f4_raw":4.24,"p1":80,"p2":80.4,"p3":59.1,"p4":92.2,"crowd":76.7,"tac":74.2,"wf":72.5,"wf_raw":50.2},{"d":"2026-08-31","close":851.9,"pct":-0.75,"amount":189.257,"circ_mv":9455.6,"cyb":3438.68,"etf":1282.088,"rzye":317.12,"rqye":1.716,"rzmre":20.198,"rzche":32.088,"net":-11.89,"rzrqye":318.836,"f1":3.372,"f2":10.67,"f3":6.37,"f4":7.19,"f4_raw":0.37,"p1":65.2,"p2":20.9,"p3":9.6,"p4":78.7,"crowd":42.3,"tac":27.9,"wf":40.6,"wf_raw":18.5},{"d":"2026-09-01","close":859.3,"pct":0.87,"amount":246.655,"circ_mv":9537.7,"cyb":3393.43,"etf":1262.984,"rzye":321.021,"rqye":1.727,"rzmre":30.02,"rzche":26.119,"net":3.901,"rzrqye":322.748,"f1":3.384,"f2":12.17,"f3":9.35,"f4":6.65,"f4_raw":1.6,"p1":66.1,"p2":33.5,"p3":27.4,"p4":77.4,"crowd":50,"tac":39.8,"wf":44.1,"wf_raw":25.4},{"d":"2026-09-02","close":822.4,"pct":-4.29,"amount":220.602,"circ_mv":9128.1,"cyb":3312.24,"etf":1236.209,"rzye":320.437,"rqye":1.754,"rzmre":24.493,"rzche":25.077,"net":-0.584,"rzrqye":322.191,"f1":3.53,"f2":11.1,"f3":7.64,"f4":10.52,"f4_raw":1.5,"p1":84.8,"p2":24.3,"p3":15.7,"p4":91.7,"crowd":53.4,"tac":34.3,"wf":49.4,"wf_raw":20.9},{"d":"2026-09-03","close":813,"pct":-1.14,"amount":176.909,"circ_mv":9023.8,"cyb":3312.54,"etf":1232.377,"rzye":315.244,"rqye":1.7063,"rzmre":17.254,"rzche":22.447,"net":-5.193,"rzrqye":316.95,"f1":3.512,"f2":9.75,"f3":5.47,"f4":9.23,"f4_raw":0.01,"p1":84.3,"p2":14.8,"p3":5.2,"p4":86.5,"crowd":47.5,"tac":25.3,"wf":46.4,"wf_raw":15.8},{"d":"2026-09-04","close":814,"pct":0.12,"amount":173.782,"circ_mv":9034.9,"cyb":3286.55,"etf":1219.067,"rzye":312.831,"rqye":1.767,"rzmre":15.526,"rzche":17.938,"net":-2.413,"rzrqye":314.598,"f1":3.482,"f2":8.93,"f3":4.96,"f4":7.59,"f4_raw":-0.77,"p1":81.3,"p2":10.9,"p3":3,"p4":80,"crowd":43.9,"tac":21.6,"wf":43.4,"wf_raw":14.2},{"d":"2026-09-07","close":898.46,"pct":10.38,"amount":376.346,"circ_mv":9972.3,"cyb":3398.68,"etf":1291.602,"rzye":318.471,"rqye":2.1148,"rzmre":42.506,"rzche":36.865,"net":5.64,"rzrqye":320.586,"f1":3.215,"f2":11.29,"f3":13.35,"f4":-0.62,"f4_raw":0.97,"p1":47,"p2":25.7,"p3":60.9,"p4":44.3,"crowd":44.7,"tac":43.5,"wf":41.9,"wf_raw":32.5},{"d":"2026-09-08","close":902.37,"pct":0.44,"amount":262.228,"circ_mv":10015.7,"cyb":3359.72,"etf":1280.107,"rzye":324.057,"rqye":2.1384,"rzmre":34.406,"rzche":28.82,"net":5.586,"rzrqye":326.196,"f1":3.257,"f2":13.12,"f3":10.62,"f4":0.54,"f4_raw":2.51,"p1":52.6,"p2":47.4,"p3":35.7,"p4":50.4,"crowd":46.7,"tac":43.3,"wf":41.1,"wf_raw":34.3},{"d":"2026-09-09","close":908.9,"pct":0.72,"amount":184.209,"circ_mv":10088.2,"cyb":3354.97,"etf":1291.499,"rzye":319.325,"rqye":2.2312,"rzmre":23.863,"rzche":28.596,"net":-4.732,"rzrqye":321.556,"f1":3.187,"f2":12.95,"f3":7.47,"f4":-1.92,"f4_raw":0.79,"p1":42.6,"p2":44.3,"p3":15.2,"p4":37,"crowd":35.3,"tac":31.2,"wf":31.3,"wf_raw":24.9},{"d":"2026-09-10","close":890.1,"pct":-2.07,"amount":154.911,"circ_mv":9879.5,"cyb":3338.42,"etf":1280.005,"rzye":315.612,"rqye":2.0907,"rzmre":18.396,"rzche":22.11,"net":-3.713,"rzrqye":317.702,"f1":3.216,"f2":11.88,"f3":5.83,"f4":-1.34,"f4_raw":-0.57,"p1":47.8,"p2":31.3,"p3":7.8,"p4":40.4,"crowd":32.6,"tac":23.7,"wf":30.6,"wf_raw":18.6},{"d":"2026-09-11","close":926,"pct":4.03,"amount":299.741,"circ_mv":10278,"cyb":3322.04,"etf":1287.685,"rzye":320.473,"rqye":2.2241,"rzmre":37.731,"rzche":32.871,"net":4.861,"rzrqye":322.697,"f1":3.14,"f2":12.59,"f3":11.77,"f4":-4,"f4_raw":0.72,"p1":37.8,"p2":39.1,"p3":47.8,"p4":27.4,"crowd":39.1,"tac":40.2,"wf":35.6,"wf_raw":34.1},{"d":"2026-09-14","close":873,"pct":-5.72,"amount":239.368,"circ_mv":9689.8,"cyb":3285.58,"etf":1253.304,"rzye":319.612,"rqye":1.9981,"rzmre":28.542,"rzche":29.403,"net":-0.861,"rzrqye":321.61,"f1":3.319,"f2":11.92,"f3":8.93,"f4":0.73,"f4_raw":0.28,"p1":57.4,"p2":31.7,"p3":22.2,"p4":52.2,"crowd":41.4,"tac":32,"wf":37.2,"wf_raw":24.6},{"d":"2026-09-15","close":864.01,"pct":-1.03,"amount":156.136,"circ_mv":9590,"cyb":3247.92,"etf":1245.659,"rzye":318.823,"rqye":1.8929,"rzmre":17.288,"rzche":18.077,"net":-0.789,"rzrqye":320.716,"f1":3.344,"f2":11.07,"f3":5.42,"f4":0.72,"f4_raw":-0.14,"p1":62.2,"p2":23.9,"p3":4.8,"p4":51.7,"crowd":36.7,"tac":21.8,"wf":33.5,"wf_raw":18.1},{"d":"2026-09-16","close":907.8,"pct":5.07,"amount":214.715,"circ_mv":10076,"cyb":3311.47,"etf":1306.696,"rzye":317.258,"rqye":2.0315,"rzmre":23.531,"rzche":25.096,"net":-1.565,"rzrqye":319.289,"f1":3.169,"f2":10.96,"f3":7.42,"f4":-4.61,"f4_raw":-0.71,"p1":40.9,"p2":22.6,"p3":14.8,"p4":24.3,"crowd":27.3,"tac":19.8,"wf":24.2,"wf_raw":17.6},{"d":"2026-09-17","close":896,"pct":-1.3,"amount":206.844,"circ_mv":9945,"cyb":3298.31,"etf":1308.656,"rzye":324.3,"rqye":1.988,"rzmre":27.613,"rzche":20.571,"net":7.043,"rzrqye":326.288,"f1":3.281,"f2":13.35,"f3":8.51,"f4":-1.43,"f4_raw":1.31,"p1":54.3,"p2":51.3,"p3":20.4,"p4":40,"crowd":42.9,"tac":36.7,"wf":39.5,"wf_raw":34.8},{"d":"2026-09-18","close":926.43,"pct":3.4,"amount":270.796,"circ_mv":10282.8,"cyb":3372.68,"etf":1342.943,"rzye":319.559,"rqye":2.088,"rzmre":33.401,"rzche":38.142,"net":-4.741,"rzrqye":321.647,"f1":3.128,"f2":12.33,"f3":10.45,"f4":-6.1,"f4_raw":-0.14,"p1":35.7,"p2":35.7,"p3":33.9,"p4":19.6,"crowd":32.8,"tac":31.8,"wf":28.7,"wf_raw":28.8},{"d":"2026-09-21","close":941,"pct":1.57,"amount":198.156,"circ_mv":10444.5,"cyb":3399.59,"etf":1358.252,"rzye":316.367,"rqye":2.1302,"rzmre":22.626,"rzche":25.818,"net":-3.192,"rzrqye":318.498,"f1":3.049,"f2":11.42,"f3":7.15,"f4":-7.97,"f4_raw":-0.94,"p1":26.1,"p2":26.5,"p3":11.7,"p4":12.6,"crowd":20.6,"tac":17.8,"wf":16.1,"wf_raw":16.8},{"d":"2026-09-22","close":927.72,"pct":-1.41,"amount":223.374,"circ_mv":10297.1,"cyb":3399.93,"etf":1348.745,"rzye":326.409,"rqye":2.1067,"rzmre":35.49,"rzche":25.448,"net":10.042,"rzrqye":328.516,"f1":3.19,"f2":15.89,"f3":10.87,"f4":-3.28,"f4_raw":2.16,"p1":43.5,"p2":83.5,"p3":38.3,"p4":29.6,"crowd":50.1,"tac":54.6,"wf":48,"wf_raw":50},{"d":"2026-09-23","close":922.5,"pct":-0.56,"amount":136.801,"circ_mv":10239.2,"cyb":3379.61,"etf":1337.28,"rzye":332.232,"rqye":2.188,"rzmre":21.044,"rzche":15.221,"net":5.823,"rzrqye":334.42,"f1":3.266,"f2":15.38,"f3":6.33,"f4":-0.79,"f4_raw":3.77,"p1":53,"p2":78.3,"p3":9.1,"p4":43.5,"crowd":46.9,"tac":43.7,"wf":44.9,"wf_raw":44.7},{"d":"2026-09-24","close":895.86,"pct":-2.89,"amount":168.688,"circ_mv":9943.5,"cyb":3288.95,"etf":1295.29,"rzye":332.962,"rqye":2.0836,"rzmre":19.536,"rzche":18.807,"net":0.729,"rzrqye":335.046,"f1":3.369,"f2":11.58,"f3":5.87,"f4":2.27,"f4_raw":3.72,"p1":64.3,"p2":28.3,"p3":8.3,"p4":60,"crowd":40.7,"tac":26.6,"wf":39.2,"wf_raw":31.9},{"d":"2026-09-28","close":815,"pct":-9.03,"amount":251.855,"circ_mv":9046,"cyb":3139.82,"etf":1196.071,"rzye":327.038,"rqye":2.0129,"rzmre":24.191,"rzche":30.116,"net":-5.924,"rzrqye":329.051,"f1":3.638,"f2":9.61,"f3":7.4,"f4":10.16,"f4_raw":1.89,"p1":91.7,"p2":13.5,"p3":14.3,"p4":91.3,"crowd":52.7,"tac":29.4,"wf":51.3,"wf_raw":27.2},{"d":"2026-09-29","close":813.01,"pct":-0.24,"amount":130.991,"circ_mv":9023.9,"cyb":3142.56,"etf":1199.898,"rzye":325.269,"rqye":1.9982,"rzmre":10.314,"rzche":12.083,"net":-1.769,"rzrqye":327.267,"f1":3.627,"f2":7.87,"f3":3.17,"f4":9.41,"f4_raw":1.2,"p1":90.4,"p2":4.3,"p3":0.9,"p4":88.7,"crowd":46.2,"tac":19.8,"wf":47.2,"wf_raw":22.7},{"d":"2026-09-30","close":808.44,"pct":-0.56,"amount":128.48,"circ_mv":8973.2,"cyb":3135.28,"etf":1194.139,"rzye":322.531,"rqye":2.0549,"rzmre":9.071,"rzche":11.81,"net":-2.738,"rzrqye":324.585,"f1":3.617,"f2":7.06,"f3":2.81,"f4":8.72,"f4_raw":0.34,"p1":90,"p2":1.3,"p3":0.4,"p4":84.8,"crowd":44.6,"tac":17.6,"wf":45.3,"wf_raw":20},{"d":"2026-10-08","close":783,"pct":-3.15,"amount":212.913,"circ_mv":8690.8,"cyb":3036.66,"etf":1133.118,"rzye":319.816,"rqye":2.1335,"rzmre":15.027,"rzche":17.742,"net":-2.715,"rzrqye":321.949,"f1":3.704,"f2":7.06,"f3":4.7,"f4":11.05,"f4_raw":-0.47,"p1":95.2,"p2":1.3,"p3":2.6,"p4":93,"crowd":48.2,"tac":20.2,"wf":50.4,"wf_raw":18.1},{"d":"2026-10-09","close":775.29,"pct":-0.98,"amount":210.916,"circ_mv":8605.2,"cyb":3043.33,"etf":1129.265,"rzye":313.598,"rqye":2.0102,"rzmre":16.167,"rzche":22.384,"net":-6.218,"rzrqye":315.608,"f1":3.668,"f2":7.67,"f3":5.16,"f4":9.71,"f4_raw":-2.41,"p1":93.5,"p2":3.5,"p3":3.9,"p4":90.4,"crowd":48.1,"tac":21,"wf":49.6,"wf_raw":11.4},{"d":"2026-10-12","close":724.47,"pct":-6.41,"amount":156.237,"circ_mv":8041.2,"cyb":2963.82,"etf":1072.012,"rzye":307.744,"rqye":1.8581,"rzmre":12.728,"rzche":18.582,"net":-5.854,"rzrqye":309.602,"f1":3.85,"f2":8.15,"f3":4.14,"f4":14.53,"f4_raw":-4.19,"p1":99.1,"p2":4.8,"p3":1.3,"p4":98.7,"crowd":51,"tac":22.2,"wf":52.2,"wf_raw":7.6},{"d":"2026-10-13","close":735,"pct":1.45,"amount":221.132,"circ_mv":8158,"cyb":2958.34,"etf":1091.093,"rzye":292.785,"rqye":1.8623,"rzmre":16.283,"rzche":31.242,"net":-14.959,"rzrqye":294.648,"f1":3.612,"f2":7.36,"f3":5.56,"f4":6.81,"f4_raw":-8.45,"p1":89.6,"p2":2.6,"p3":7,"p4":78.3,"crowd":45.5,"tac":19.5,"wf":44.9,"wf_raw":6.8},{"d":"2026-10-14","close":692.9,"pct":-5.73,"amount":155.648,"circ_mv":7690.8,"cyb":2866.76,"etf":1045.268,"rzye":285.036,"rqye":1.7356,"rzmre":12.806,"rzche":20.556,"net":-7.75,"rzrqye":286.771,"f1":3.729,"f2":8.23,"f3":4.49,"f4":9.51,"f4_raw":-10.35,"p1":97,"p2":6.1,"p3":2.2,"p4":89.6,"crowd":49.5,"tac":21.2,"wf":50.3,"wf_raw":6.1},{"d":"2026-10-15","close":656.94,"pct":-5.19,"amount":217.783,"circ_mv":7291.6,"cyb":2783.17,"etf":993.736,"rzye":264.403,"rqye":1.7158,"rzmre":14.928,"rzche":35.561,"net":-20.633,"rzrqye":266.118,"f1":3.65,"f2":6.85,"f3":5.65,"f4":6.47,"f4_raw":-16.08,"p1":92.6,"p2":0.4,"p3":7.4,"p4":76.1,"crowd":45.8,"tac":18.3,"wf":45.3,"wf_raw":5},{"d":"2026-10-16","close":670,"pct":1.99,"amount":163.646,"circ_mv":7436.6,"cyb":2772.38,"etf":995.624,"rzye":261.468,"rqye":1.7673,"rzmre":13.816,"rzche":16.75,"net":-2.935,"rzrqye":263.235,"f1":3.54,"f2":8.44,"f3":5.28,"f4":2.77,"f4_raw":-16.27,"p1":85.7,"p2":7.8,"p3":4.3,"p4":62.2,"crowd":42.3,"tac":17.3,"wf":42,"wf_raw":6.1},{"d":"2026-10-19","close":660.7,"pct":-1.39,"amount":128.779,"circ_mv":7333.4,"cyb":2746.29,"etf":997.516,"rzye":260.101,"rqye":1.6417,"rzmre":13.154,"rzche":14.521,"net":-1.367,"rzrqye":261.742,"f1":3.569,"f2":10.21,"f3":5.06,"f4":2.97,"f4_raw":-15.93,"p1":86.5,"p2":17.8,"p3":3.5,"p4":63.5,"crowd":45.1,"tac":21.2,"wf":43.7,"wf_raw":8.1},{"d":"2026-10-20","close":647.9,"pct":-1.94,"amount":144.631,"circ_mv":7191.3,"cyb":2739.2,"etf":1008.987,"rzye":256.96,"rqye":1.6073,"rzmre":11.111,"rzche":14.252,"net":-3.141,"rzrqye":258.567,"f1":3.596,"f2":7.68,"f3":4.32,"f4":3.34,"f4_raw":-16.1,"p1":89.1,"p2":3.9,"p3":1.7,"p4":64.8,"crowd":42.3,"tac":15.2,"wf":40.8,"wf_raw":4.3},{"d":"2026-10-21","close":646.77,"pct":-0.17,"amount":166.066,"circ_mv":7178.7,"cyb":2694.71,"etf":1020.389,"rzye":256.578,"rqye":1.5935,"rzmre":14.168,"rzche":14.55,"net":-0.382,"rzrqye":258.172,"f1":3.596,"f2":8.53,"f3":5.52,"f4":2.97,"f4_raw":-15.37,"p1":89.1,"p2":8.3,"p3":6.1,"p4":63.5,"crowd":44.3,"tac":18.5,"wf":44.5,"wf_raw":9.1},{"d":"2026-10-22","close":590.11,"pct":-8.76,"amount":244.731,"circ_mv":6549.8,"cyb":2576.9,"etf":959.369,"rzye":239.284,"rqye":1.51,"rzmre":17.409,"rzche":34.703,"net":-17.294,"rzrqye":240.794,"f1":3.676,"f2":7.11,"f3":7.28,"f4":4.5,"f4_raw":-20.04,"p1":94.8,"p2":1.7,"p3":13.5,"p4":68.7,"crowd":47.3,"tac":19.8,"wf":49.6,"wf_raw":8.3},{"d":"2026-10-23","close":612.63,"pct":3.82,"amount":279.185,"circ_mv":6799.8,"cyb":2684.1,"etf":980.38,"rzye":224.501,"rqye":1.7698,"rzmre":25.709,"rzche":40.493,"net":-14.783,"rzrqye":226.271,"f1":3.328,"f2":9.21,"f3":11.45,"f4":-5.46,"f4_raw":-23.59,"p1":59.6,"p2":11.7,"p3":43.9,"p4":21.3,"crowd":38,"tac":26.5,"wf":38.4,"wf_raw":18.3},{"d":"2026-10-26","close":594.5,"pct":-2.96,"amount":169.763,"circ_mv":6598.6,"cyb":2638.23,"etf":944.106,"rzye":214.645,"rqye":1.7489,"rzmre":12.687,"rzche":22.543,"net":-9.856,"rzrqye":216.394,"f1":3.279,"f2":7.47,"f3":5.91,"f4":-7.05,"f4_raw":-25.6,"p1":53.5,"p2":3,"p3":8.7,"p4":15.7,"crowd":24,"tac":7.8,"wf":24.1,"wf_raw":7.5},{"d":"2026-10-27","close":577,"pct":-2.94,"amount":140.114,"circ_mv":6404.3,"cyb":2548.15,"etf":909.74,"rzye":208.68,"rqye":1.7557,"rzmre":11.491,"rzche":17.456,"net":-5.965,"rzrqye":210.436,"f1":3.286,"f2":8.2,"f3":5.51,"f4":-7.16,"f4_raw":-26.28,"p1":56.1,"p2":5.7,"p3":5.7,"p4":14.8,"crowd":24.7,"tac":7.5,"wf":25.4,"wf_raw":7.2},{"d":"2026-10-28","close":636.3,"pct":10.28,"amount":235.726,"circ_mv":7062.5,"cyb":2634.76,"etf":959.321,"rzye":206.774,"rqye":1.9234,"rzmre":19.669,"rzche":21.575,"net":-1.906,"rzrqye":208.698,"f1":2.955,"f2":8.34,"f3":9.51,"f4":-16.24,"f4_raw":-25.32,"p1":20.9,"p2":6.5,"p3":28.3,"p4":2.2,"crowd":16.3,"tac":14.4,"wf":16.7,"wf_raw":15.1},{"d":"2026-10-29","close":582.05,"pct":-8.53,"amount":194.76,"circ_mv":6460.4,"cyb":2517.59,"etf":883.055,"rzye":204.778,"rqye":1.9247,"rzmre":17.305,"rzche":19.301,"net":-1.996,"rzrqye":206.703,"f1":3.2,"f2":8.89,"f3":8.45,"f4":-9.21,"f4_raw":-24.31,"p1":44.8,"p2":10,"p3":19.6,"p4":9.1,"crowd":24.4,"tac":13.7,"wf":25.8,"wf_raw":14.4},{"d":"2026-10-30","close":553,"pct":-4.99,"amount":206.555,"circ_mv":6138,"cyb":2413.63,"etf":823.89,"rzye":192.291,"rqye":1.8331,"rzmre":14.98,"rzche":27.467,"net":-12.487,"rzrqye":194.124,"f1":3.163,"f2":7.25,"f3":7.79,"f4":-9.99,"f4_raw":-27.03,"p1":40,"p2":2.2,"p3":16.5,"p4":7.4,"crowd":19.8,"tac":9,"wf":19.5,"wf_raw":10.3},{"d":"2026-11-02","close":550,"pct":-0.54,"amount":188.825,"circ_mv":6104.7,"cyb":2458.7,"etf":829.575,"rzye":195.418,"rqye":1.7632,"rzmre":19.635,"rzche":16.508,"net":3.126,"rzrqye":197.181,"f1":3.23,"f2":10.4,"f3":10.05,"f4":-7.55,"f4_raw":-24,"p1":50.4,"p2":19.1,"p3":30.4,"p4":14.3,"crowd":32.2,"tac":22.7,"wf":34.3,"wf_raw":20.4},{"d":"2026-11-03","close":480.2,"pct":-12.69,"amount":293.187,"circ_mv":5329.9,"cyb":2391.65,"etf":768.518,"rzye":176.019,"rqye":1.3118,"rzmre":25.119,"rzche":44.518,"net":-19.398,"rzrqye":177.331,"f1":3.327,"f2":8.57,"f3":14.27,"f4":-4.36,"f4_raw":-29.62,"p1":59.1,"p2":8.7,"p3":69.6,"p4":26.1,"crowd":44.2,"tac":36.5,"wf":46,"wf_raw":25},{"d":"2026-11-04","close":533.38,"pct":11.07,"amount":306.687,"circ_mv":5920.2,"cyb":2544.73,"etf":831.46,"rzye":174.926,"rqye":1.3755,"rzmre":27.049,"rzche":28.142,"net":-1.093,"rzrqye":176.302,"f1":2.978,"f2":8.82,"f3":15.46,"f4":-13.6,"f4_raw":-27.9,"p1":21.7,"p2":9.6,"p3":77.4,"p4":3.9,"crowd":29.9,"tac":35.6,"wf":28.9,"wf_raw":26.8},{"d":"2026-11-05","close":493.33,"pct":-7.51,"amount":307.8,"circ_mv":5475.7,"cyb":2566.8,"etf":818.074,"rzye":181.455,"rqye":1.322,"rzmre":34.861,"rzche":28.332,"net":6.529,"rzrqye":182.777,"f1":3.338,"f2":11.33,"f3":19.21,"f4":-2.64,"f4_raw":-23.07,"p1":61.3,"p2":26.1,"p3":90.9,"p4":33.5,"crowd":55.7,"tac":53.5,"wf":55.9,"wf_raw":35.6},{"d":"2026-11-06","close":448,"pct":-9.19,"amount":239.735,"circ_mv":4972.5,"cyb":2465.23,"etf":772.343,"rzye":166.438,"rqye":1.1701,"rzmre":20.087,"rzche":35.104,"net":-15.016,"rzrqye":167.609,"f1":3.371,"f2":8.38,"f3":12.07,"f4":-1.25,"f4_raw":-27.18,"p1":64.8,"p2":7.4,"p3":50.4,"p4":40.9,"crowd":43.3,"tac":31.3,"wf":46.5,"wf_raw":21.2},{"d":"2026-11-09","close":452.03,"pct":0.9,"amount":217.278,"circ_mv":5017.2,"cyb":2458.56,"etf":787.636,"rzye":165.896,"rqye":1.208,"rzmre":21.939,"rzche":22.481,"net":-0.542,"rzrqye":167.104,"f1":3.331,"f2":10.1,"f3":13.22,"f4":-1.67,"f4_raw":-25.08,"p1":60.4,"p2":17,"p3":58.7,"p4":39.1,"crowd":45.9,"tac":38.1,"wf":48.4,"wf_raw":27},{"d":"2026-11-10","close":471,"pct":4.2,"amount":185.643,"circ_mv":5227.8,"cyb":2494.4,"etf":810.556,"rzye":162.649,"rqye":1.2686,"rzmre":16.528,"rzche":19.775,"net":-3.247,"rzrqye":163.918,"f1":3.135,"f2":8.9,"f3":10.16,"f4":-6.8,"f4_raw":-24.29,"p1":37,"p2":10.4,"p3":31.7,"p4":17.4,"crowd":26.1,"tac":20.3,"wf":28.2,"wf_raw":20.1},{"d":"2026-11-11","close":542,"pct":15.07,"amount":312.291,"circ_mv":6015.9,"cyb":2572.07,"etf":875.4,"rzye":159.295,"rqye":1.429,"rzmre":31.907,"rzche":35.261,"net":-3.354,"rzrqye":160.724,"f1":2.672,"f2":10.22,"f3":20.03,"f4":-19.3,"f4_raw":-23.54,"p1":9.1,"p2":18.3,"p3":92.2,"p4":0.4,"crowd":30.9,"tac":44.3,"wf":32.5,"wf_raw":34.5},{"d":"2026-11-12","close":508.9,"pct":-6.11,"amount":336.224,"circ_mv":5648.5,"cyb":2509.43,"etf":844.849,"rzye":159.246,"rqye":1.3895,"rzmre":32.245,"rzche":32.294,"net":-0.049,"rzrqye":160.636,"f1":2.844,"f2":9.59,"f3":20.25,"f4":-13.05,"f4_raw":-21.62,"p1":17.8,"p2":13,"p3":93,"p4":5.7,"crowd":33.6,"tac":43.5,"wf":32.7,"wf_raw":33.3},{"d":"2026-11-13","close":466.2,"pct":-8.39,"amount":258.737,"circ_mv":5174.5,"cyb":2426.08,"etf":797.199,"rzye":159.883,"rqye":1.0997,"rzmre":22.552,"rzche":21.914,"net":0.637,"rzrqye":160.983,"f1":3.111,"f2":8.72,"f3":14.11,"f4":-4.25,"f4_raw":-19.44,"p1":33,"p2":9.1,"p3":68.3,"p4":26.5,"crowd":34.9,"tac":36.3,"wf":34.9,"wf_raw":28.7},{"d":"2026-11-16","close":408.97,"pct":-12.28,"amount":235.394,"circ_mv":4539.3,"cyb":2320.02,"etf":734.221,"rzye":155.454,"rqye":0.981,"rzmre":19.277,"rzche":23.705,"net":-4.429,"rzrqye":156.436,"f1":3.446,"f2":8.19,"f3":12.4,"f4":6.26,"f4_raw":-19.59,"p1":76.5,"p2":5.2,"p3":52.6,"p4":74.3,"crowd":52.4,"tac":38,"wf":54.4,"wf_raw":23.2},{"d":"2026-11-17","close":393,"pct":-3.9,"amount":204.749,"circ_mv":4362.1,"cyb":2292.2,"etf":718.949,"rzye":151.786,"rqye":0.9691,"rzmre":19.906,"rzche":23.574,"net":-3.669,"rzrqye":152.755,"f1":3.502,"f2":9.72,"f3":13.11,"f4":8.14,"f4_raw":-19.29,"p1":83.9,"p2":13.9,"p3":57.4,"p4":81.3,"crowd":59.4,"tac":44.8,"wf":64.1,"wf_raw":28.8},{"d":"2026-11-18","close":396.3,"pct":0.84,"amount":164.386,"circ_mv":4398.7,"cyb":2311.62,"etf":728.511,"rzye":153.057,"rqye":0.9026,"rzmre":16.407,"rzche":15.135,"net":1.272,"rzrqye":153.96,"f1":3.5,"f2":9.98,"f3":10.72,"f4":8.24,"f4_raw":-16.35,"p1":83.5,"p2":16.5,"p3":37.4,"p4":81.7,"crowd":55,"tac":37.9,"wf":61.2,"wf_raw":27.2},{"d":"2026-11-19","close":408.4,"pct":3.05,"amount":166.084,"circ_mv":4533,"cyb":2293.34,"etf":724.723,"rzye":151.447,"rqye":1.0033,"rzmre":14.934,"rzche":16.545,"net":-1.611,"rzrqye":152.45,"f1":3.363,"f2":8.99,"f3":9.86,"f4":4.51,"f4_raw":-15.14,"p1":63.5,"p2":11.3,"p3":30,"p4":69.1,"crowd":42.9,"tac":30.3,"wf":48.7,"wf_raw":24.2},{"d":"2026-11-20","close":393.2,"pct":-3.72,"amount":149.408,"circ_mv":4364.3,"cyb":2212.13,"etf":690.371,"rzye":148.803,"rqye":0.8464,"rzmre":12.477,"rzche":15.121,"net":-2.644,"rzrqye":149.65,"f1":3.429,"f2":8.35,"f3":8.39,"f4":6.39,"f4_raw":-14.88,"p1":73.5,"p2":7,"p3":18.7,"p4":75.2,"crowd":43.4,"tac":25.3,"wf":46.9,"wf_raw":19.4},{"d":"2026-11-23","close":417.2,"pct":6.1,"amount":227.666,"circ_mv":4630.7,"cyb":2280.2,"etf":726.615,"rzye":151.77,"rqye":0.9969,"rzmre":23.576,"rzche":20.609,"net":2.967,"rzrqye":152.767,"f1":3.299,"f2":10.36,"f3":15.53,"f4":2.33,"f4_raw":-11.5,"p1":56.5,"p2":18.7,"p3":77.8,"p4":60.4,"crowd":53,"tac":50.7,"wf":56.8,"wf_raw":40.2},{"d":"2026-11-24","close":417,"pct":-0.05,"amount":285.832,"circ_mv":4628.4,"cyb":2278.99,"etf":732.355,"rzye":155.646,"rqye":1.0136,"rzmre":35.517,"rzche":31.641,"net":3.876,"rzrqye":156.66,"f1":3.385,"f2":12.43,"f3":22.82,"f4":4.83,"f4_raw":-7.81,"p1":67,"p2":37.4,"p3":95.2,"p4":72.2,"crowd":67.4,"tac":67.5,"wf":72.4,"wf_raw":50.2},{"d":"2026-11-25","close":409,"pct":-1.92,"amount":170.628,"circ_mv":4539.6,"cyb":2183.58,"etf":711.337,"rzye":153.051,"rqye":0.9389,"rzmre":16.324,"rzche":18.919,"net":-2.595,"rzrqye":153.99,"f1":3.392,"f2":9.57,"f3":10.67,"f4":4.34,"f4_raw":-7.9,"p1":69.1,"p2":12.6,"p3":36.1,"p4":68.3,"crowd":46.6,"tac":33.1,"wf":54.6,"wf_raw":32},{"d":"2026-11-26","close":430.18,"pct":5.18,"amount":197.062,"circ_mv":4774.7,"cyb":2189.82,"etf":730.401,"rzye":154.257,"rqye":1.0852,"rzmre":21.025,"rzche":19.819,"net":1.206,"rzrqye":155.342,"f1":3.253,"f2":10.67,"f3":13.63,"f4":-0.01,"f4_raw":-5.64,"p1":52.2,"p2":20.9,"p3":63.5,"p4":47,"crowd":46.4,"tac":43.2,"wf":51.4,"wf_raw":42.1},{"d":"2026-11-27","close":516.15,"pct":19.98,"amount":333.968,"circ_mv":5728.9,"cyb":2443.96,"etf":802.856,"rzye":150.121,"rqye":1.2045,"rzmre":33.209,"rzche":37.345,"net":-4.135,"rzrqye":151.326,"f1":2.641,"f2":9.94,"f3":22.12,"f4":-18.17,"f4_raw":-6.87,"p1":7.8,"p2":15.7,"p3":94.8,"p4":0.9,"crowd":30.5,"tac":44.4,"wf":33.5,"wf_raw":42.1},{"d":"2026-11-30","close":532.19,"pct":3.11,"amount":349.94,"circ_mv":5907,"cyb":2542.18,"etf":871.501,"rzye":158.832,"rqye":1.2435,"rzmre":54.494,"rzche":45.783,"net":8.711,"rzrqye":160.076,"f1":2.71,"f2":15.57,"f3":34.31,"f4":-15.35,"f4_raw":-0.35,"p1":11.7,"p2":81.3,"p3":100,"p4":3.5,"crowd":49.9,"tac":73.2,"wf":50.3,"wf_raw":63.8},{"d":"2026-12-01","close":494.81,"pct":-7.02,"amount":218.68,"circ_mv":5492.1,"cyb":2469.09,"etf":837.163,"rzye":165.237,"rqye":1.1809,"rzmre":33.138,"rzche":26.733,"net":6.405,"rzrqye":166.418,"f1":3.03,"f2":15.15,"f3":20.05,"f4":-4.91,"f4_raw":3.95,"p1":23.9,"p2":74.3,"p3":92.6,"p4":23.5,"crowd":53.6,"tac":71.5,"wf":53.4,"wf_raw":64.9},{"d":"2026-12-02","close":494.61,"pct":-0.04,"amount":179.914,"circ_mv":5489.9,"cyb":2484.3,"etf":861.944,"rzye":168.437,"rqye":1.1888,"rzmre":25.856,"rzche":22.656,"net":3.2,"rzrqye":169.626,"f1":3.09,"f2":14.37,"f3":15.35,"f4":-3.2,"f4_raw":6.18,"p1":30.4,"p2":64.3,"p3":76.5,"p4":30.4,"crowd":50.4,"tac":62.4,"wf":52.9,"wf_raw":62.7},{"d":"2026-12-03","close":484.13,"pct":-2.12,"amount":150.873,"circ_mv":5373.5,"cyb":2464.51,"etf":858.151,"rzye":169.134,"rqye":1.1273,"rzmre":19.8,"rzche":19.103,"net":0.697,"rzrqye":170.261,"f1":3.169,"f2":13.12,"f3":11.71,"f4":-0.46,"f4_raw":6.99,"p1":40.9,"p2":47.4,"p3":45.7,"p4":45.2,"crowd":44.4,"tac":46.3,"wf":52.6,"wf_raw":56.1},{"d":"2026-12-04","close":440,"pct":-9.12,"amount":252.975,"circ_mv":4883.7,"cyb":2354.09,"etf":804.755,"rzye":164.504,"rqye":1.0572,"rzmre":31.065,"rzche":35.694,"net":-4.629,"rzrqye":165.562,"f1":3.39,"f2":12.28,"f3":18.88,"f4":6.45,"f4_raw":4.11,"p1":67.8,"p2":33.9,"p3":90,"p4":75.7,"crowd":66.1,"tac":64.7,"wf":72.2,"wf_raw":57.7},{"d":"2026-12-07","close":409.6,"pct":-6.91,"amount":182.906,"circ_mv":4523.1,"cyb":2301.07,"etf":764.708,"rzye":165.224,"rqye":0.9522,"rzmre":19.235,"rzche":18.516,"net":0.72,"rzrqye":166.176,"f1":3.674,"f2":10.52,"f3":11.64,"f4":14.75,"f4_raw":4.52,"p1":94.3,"p2":19.6,"p3":45.2,"p4":99.1,"crowd":64.1,"tac":45.7,"wf":74.6,"wf_raw":47.4},{"d":"2026-12-08","close":417,"pct":1.81,"amount":137.467,"circ_mv":4604.9,"cyb":2335.84,"etf":785.685,"rzye":169.874,"rqye":0.941,"rzmre":17.795,"rzche":13.145,"net":4.65,"rzrqye":170.815,"f1":3.709,"f2":12.95,"f3":10.48,"f4":14.81,"f4_raw":7.21,"p1":95.7,"p2":44.3,"p3":34.8,"p4":99.6,"crowd":68.2,"tac":51.6,"wf":80.3,"wf_raw":55.1},{"d":"2026-12-09","close":404.52,"pct":-2.99,"amount":123.545,"circ_mv":4467,"cyb":2304.29,"etf":770.429,"rzye":174.197,"rqye":1.0156,"rzmre":16.156,"rzche":11.833,"net":4.323,"rzrqye":175.213,"f1":3.922,"f2":13.08,"f3":9.27,"f4":19.1,"f4_raw":9.47,"p1":100,"p2":45.2,"p3":27,"p4":100,"crowd":68,"tac":48.9,"wf":79.2,"wf_raw":53.5},{"d":"2026-12-10","close":413.55,"pct":2.23,"amount":161.735,"circ_mv":4566.8,"cyb":2339.31,"etf":779.964,"rzye":170.641,"rqye":0.7947,"rzmre":17.749,"rzche":21.304,"net":-3.556,"rzrqye":171.436,"f1":3.754,"f2":10.97,"f3":10.4,"f4":12.45,"f4_raw":6.75,"p1":97.8,"p2":23,"p3":33.5,"p4":97,"crowd":62.9,"tac":42,"wf":73.8,"wf_raw":49.1},{"d":"2026-12-11","close":416.75,"pct":0.77,"amount":197.904,"circ_mv":4602.1,"cyb":2316.96,"etf":766.615,"rzye":171.543,"rqye":0.8254,"rzmre":19.246,"rzche":18.345,"net":0.901,"rzrqye":172.368,"f1":3.745,"f2":9.73,"f3":11.22,"f4":11.12,"f4_raw":6.95,"p1":97.4,"p2":14.3,"p3":41.3,"p4":93.5,"crowd":62,"tac":40.9,"wf":71.7,"wf_raw":48.1},{"d":"2026-12-14","close":418.63,"pct":0.45,"amount":124.193,"circ_mv":4622.9,"cyb":2322.64,"etf":774.243,"rzye":170.968,"rqye":0.7458,"rzmre":14.897,"rzche":15.472,"net":-0.575,"rzrqye":171.714,"f1":3.714,"f2":12,"f3":8.71,"f4":9.77,"f4_raw":6.04,"p1":96.1,"p2":32.2,"p3":20.9,"p4":90.9,"crowd":60.5,"tac":39.4,"wf":71.8,"wf_raw":49.3},{"d":"2026-12-15","close":418.18,"pct":-0.11,"amount":113.797,"circ_mv":4617.9,"cyb":2329.16,"etf":779.964,"rzye":174.155,"rqye":0.7881,"rzmre":15.762,"rzche":12.575,"net":3.187,"rzrqye":174.943,"f1":3.788,"f2":13.85,"f3":9.05,"f4":11.48,"f4_raw":7.3,"p1":98.7,"p2":56.1,"p3":23.9,"p4":95.2,"crowd":68.8,"tac":51,"wf":79.9,"wf_raw":57},{"d":"2026-12-16","close":445,"pct":6.41,"amount":206.258,"circ_mv":4914.1,"cyb":2359.21,"etf":802.848}],"monthly":[{"ym":"2026-01","n":20,"endClose":649,"mPct":6.39,"endMv":7175,"endTot":228.45,"endF1":3.18,"avgBuy":30.33,"avgRepay":29.44,"netFlow":17.73,"avgF2":14.94},{"ym":"2026-02","n":14,"endClose":534,"mPct":-17.72,"endMv":5903,"endTot":212.22,"endF1":3.6,"avgBuy":26.33,"avgRepay":27.47,"netFlow":-15.98,"avgF2":13.39},{"ym":"2026-03","n":22,"endClose":569.41,"mPct":6.63,"endMv":6295,"endTot":203.88,"endF1":3.24,"avgBuy":22.88,"avgRepay":23.27,"netFlow":-8.58,"avgF2":12.69},{"ym":"2026-04","n":21,"endClose":857.5,"mPct":50.59,"endMv":9504,"endTot":261.69,"endF1":2.75,"avgBuy":33.45,"avgRepay":30.72,"netFlow":57.4,"avgF2":14.83},{"ym":"2026-05","n":18,"endClose":1161.16,"mPct":35.41,"endMv":12869,"endTot":355.04,"endF1":2.76,"avgBuy":44.73,"avgRepay":39.57,"netFlow":93.01,"avgF2":16.26},{"ym":"2026-06","n":21,"endClose":1270,"mPct":9.37,"endMv":14096,"endTot":437.98,"endF1":3.11,"avgBuy":60.43,"avgRepay":56.48,"netFlow":82.95,"avgF2":15.8},{"ym":"2026-07","n":23,"endClose":902.01,"mPct":-28.98,"endMv":10012,"endTot":321.48,"endF1":3.21,"avgBuy":57.24,"avgRepay":62.29,"netFlow":-116.21,"avgF2":14.24},{"ym":"2026-08","n":21,"endClose":851.9,"mPct":-5.56,"endMv":9456,"endTot":318.84,"endF1":3.37,"avgBuy":44.66,"avgRepay":44.81,"netFlow":-3.23,"avgF2":13.52},{"ym":"2026-09","n":21,"endClose":808.44,"mPct":-5.1,"endMv":8973,"endTot":324.58,"endF1":3.62,"avgBuy":24.61,"avgRepay":24.35,"netFlow":5.41,"avgF2":11.53},{"ym":"2026-10","n":17,"endClose":553,"mPct":-31.6,"endMv":6138,"endTot":194.12,"endF1":3.16,"avgBuy":15.26,"avgRepay":22.92,"netFlow":-130.24,"avgF2":8.04},{"ym":"2026-11","n":21,"endClose":532.19,"mPct":-3.76,"endMv":5907,"endTot":160.08,"endF1":2.71,"avgBuy":24.72,"avgRepay":26.31,"netFlow":-33.46,"avgF2":9.94},{"ym":"2026-12","n":11,"endClose":445,"mPct":-16.38,"endMv":4914,"endTot":174.94,"endF1":3.79,"avgBuy":20.97,"avgRepay":19.58,"netFlow":15.32,"avgF2":12.55}],"backtest":{"5":[{"label":"个股过热恶化：WF90 ≥ 85","tag":"逃顶区","cls":"badge-red","stk":{"n":3,"avg":-6.75,"win":0},"alpha":{"n":3,"avg":-2.8,"win":33.3}},{"label":"偏热观察：70 ≤ WF90 < 85","tag":"减仓观察","cls":"badge-amber","stk":{"n":18,"avg":-3.33,"win":33.3},"alpha":{"n":18,"avg":-1.51,"win":44.4}},{"label":"常态区间：20 < WF90 < 70","tag":"中性","cls":"badge-slate","stk":{"n":176,"avg":0.16,"win":48.9},"alpha":{"n":176,"avg":0.73,"win":54}},{"label":"个股深度出清：WF90 ≤ 16","tag":"低吸区","cls":"badge-green","stk":{"n":4,"avg":4.77,"win":50},"alpha":{"n":4,"avg":4.09,"win":75}},{"label":"对照组：未标准化原始余额 WF ≥ 85","tag":"传统口径","cls":"badge-blue","stk":{"n":23,"avg":1.38,"win":56.5},"alpha":{"n":23,"avg":1.78,"win":69.6}},{"label":"对照组：未标准化原始余额 WF ≤ 15","tag":"传统口径","cls":"badge-blue","stk":{"n":24,"avg":-3.71,"win":33.3},"alpha":{"n":24,"avg":-1.66,"win":41.7}}],"10":[{"label":"个股过热恶化：WF90 ≥ 85","tag":"逃顶区","cls":"badge-red","stk":{"n":3,"avg":-10.56,"win":0},"alpha":{"n":3,"avg":-3.89,"win":33.3}},{"label":"偏热观察：70 ≤ WF90 < 85","tag":"减仓观察","cls":"badge-amber","stk":{"n":14,"avg":-4.74,"win":28.6},"alpha":{"n":14,"avg":-1.03,"win":50}},{"label":"常态区间：20 < WF90 < 70","tag":"中性","cls":"badge-slate","stk":{"n":175,"avg":-0.1,"win":49.7},"alpha":{"n":175,"avg":1.13,"win":51.4}},{"label":"个股深度出清：WF90 ≤ 16","tag":"低吸区","cls":"badge-green","stk":{"n":4,"avg":11.91,"win":100},"alpha":{"n":4,"avg":11.82,"win":100}},{"label":"对照组：未标准化原始余额 WF ≥ 85","tag":"传统口径","cls":"badge-blue","stk":{"n":23,"avg":4.32,"win":73.9},"alpha":{"n":23,"avg":3.68,"win":73.9}},{"label":"对照组：未标准化原始余额 WF ≤ 15","tag":"传统口径","cls":"badge-blue","stk":{"n":24,"avg":-6.75,"win":33.3},"alpha":{"n":24,"avg":-2.37,"win":41.7}}],"20":[{"label":"个股过热恶化：WF90 ≥ 85","tag":"逃顶区","cls":"badge-red","stk":{"n":3,"avg":-12.24,"win":0},"alpha":{"n":3,"avg":-9.36,"win":0}},{"label":"偏热观察：70 ≤ WF90 < 85","tag":"减仓观察","cls":"badge-amber","stk":{"n":13,"avg":-13.54,"win":0},"alpha":{"n":13,"avg":-4.6,"win":15.4}},{"label":"常态区间：20 < WF90 < 70","tag":"中性","cls":"badge-slate","stk":{"n":166,"avg":1.02,"win":47},"alpha":{"n":166,"avg":3.52,"win":53}},{"label":"个股深度出清：WF90 ≤ 16","tag":"低吸区","cls":"badge-green","stk":{"n":4,"avg":27.63,"win":100},"alpha":{"n":4,"avg":25.69,"win":100}},{"label":"对照组：未标准化原始余额 WF ≥ 85","tag":"传统口径","cls":"badge-blue","stk":{"n":23,"avg":7.09,"win":69.6},"alpha":{"n":23,"avg":7.56,"win":65.2}},{"label":"对照组：未标准化原始余额 WF ≤ 15","tag":"传统口径","cls":"badge-blue","stk":{"n":24,"avg":-11.06,"win":37.5},"alpha":{"n":24,"avg":-3.65,"win":37.5}}]},"signals":[{"id":"S1","type":"top","tag":"▼ 局部过热","sigDate":"2026-02-05","metric":"WF90 87.9 分 · F1 3.778% · F2 18.26% · F3 14.05% · 两融 234.7亿","turnInfo":"收盘 561.99 元","wave":"后10日 -4.98% / 20日 -3.55%"},{"id":"S2","type":"bot","tag":"▲ 深度出清","sigDate":"2026-03-13","metric":"WF90 9.9 分 · F1 3.228% · F2 10.94% · F3 6.51% · 两融 193.4亿","turnInfo":"03-12 收 534.80 元（Q1 低点）","wave":"后20日 36.16% · 至06-22高点 +155.03%"},{"id":"S3","type":"top","tag":"▼ 拥挤恶化","sigDate":"2026-07-10","metric":"WF90 89.4 分 · F1 3.67% · F2 16% · F3 17.65% · 两融 445.6亿","turnInfo":"06-22 高点 1,382.33 元后的反抽滞涨区","wave":"后10日 -4.34% / 20日 -15.92%"},{"id":"S4","type":"top","tag":"▼ 二次确认","sigDate":"2026-07-16","metric":"WF90 85.9 分 · F1 3.438% · F2 18.94% · F3 15.43% · 两融 424.7亿","turnInfo":"收盘 1113 元","wave":"后10日 -22.37% / 20日 -17.25%"},{"id":"S5","type":"bot","tag":"▲ 战术冰点","sigDate":"2026-11-20","metric":"战术流量 25.3 分 · F2 8.35% · F3 8.39% · 两融 149.65亿（年内谷底）；WF90 46.9 分未达≤16","turnInfo":"11-17 收 393.00 元（年内最低）","wave":"后5日 31.27% / 10日 11.9%"}]};
+const DATA = RAW.rows;
+const MONTHLY = RAW.monthly;
+const BACKTEST = RAW.backtest;
+const SIGNALS = RAW.signals;
+const SIG_MAP = {};
+SIGNALS.forEach(s => { SIG_MAP[s.sigDate] = s; });
+
+const EVENTS = {
+  '2026-01-14': '【监管降温】交易所宣布融资保证金比例由80%上调至100%（1/19施行）',
+  '2026-02-05': '【S1局部过热预警】F1升至3.78%、F2达18.26%，WF90=87.9分预警节前高点',
+  '2026-03-13': '【S2黄金坑抄底】两融缩至193.4亿，周转率6.51%，WF90=9.9分锁定Q2主升起点',
+  '2026-05-12': '【主升低渗透】股价破千元(1,018元)，流通市值暴增使F1降至全年最低2.45%',
+  '2026-06-05': '【年内最大单日净买】单日融资净买入+33.45亿元，加速冲击万亿市值',
+  '2026-06-22': '【股价历史巅峰】收盘1,382.33元，流通市值达15,343亿元',
+  '2026-06-24': '【两融历史峰值】个股两融余额达468.98亿元，稳居全A股第一重仓',
+  '2026-07-10': '【S3高位拥挤恶化】股价回调至1,094元但杠杆惜售，F1升至3.67%，WF90=89.4分触发逃顶',
+  '2026-07-16': '【S3二次逃顶确认】F2融资买入占比飙至18.94%，WF90=85.9分，随后开启深幅调整',
+  '2026-07-30': '【港股主板上市兑现】H股挂牌首日，A股融资单日净偿还-40.50亿元创全年极值',
+  '2026-08-05': '【单日买盘极值】反抽日单日融资买入达102.36亿元，换手博弈白热化',
+  '2026-10-20': '【秋季被动高渗透】传闻扰动下原始余额虽降，但F1仍处3.60%高位，标准化MCCI拒绝盲目抄底',
+  '2026-11-17': '【年内股价最低点】收盘探底393.00元，较6月峰值回撤-71.57%',
+  '2026-11-20': '【S4两融余额谷底】两融缩至149.65亿元(-68.09%)，战术拥挤度25.3分完成深度去杠杆',
+  '2026-11-27': '【20cm涨停反攻】80%保证金新政落地前夕放量暴涨+19.98%收于516.15元',
+  '2026-11-30': '【新政首日抢筹】单日融资净买入+8.71亿元，内生周转率F3飙至34.31%全年最高',
+  '2026-12-09': '【S5底部杠杆回补极值】回踩404.52元时融资逆势加仓，F1达3.922%全年最高渗透水位',
+  '2026-12-16': '【景气催化突破】光通信产业链大单共振，放量大涨+6.41%收于445.00元'
+};
+
+const state = {
+  mode: 'norm',
+  range: 'all',
+  flow: 'monthly',
+  fwd: 10,
+  series: { close: true, rzrqye: true, f1: true, etf: true, cyb: false }
+};
+
+const SERIES_META = {
+  close:  { name: '中际旭创股价', color: '#dc2626', unit: '元' },
+  rzrqye: { name: '个股两融余额', color: '#2563eb', unit: '亿' },
+  f1:     { name: 'F1渗透率',     color: '#0891b2', unit: '%' },
+  etf:    { name: '通信ETF复权',  color: '#7c3aed', unit: '基点' },
+  cyb:    { name: '创业板指',     color: '#d97706', unit: '点' }
+};
+
+const tt = document.getElementById('tooltip');
+function showTT(evt, html) {
+  tt.innerHTML = html;
+  tt.style.display = 'block';
+  const w = tt.offsetWidth, h = tt.offsetHeight;
+  let x = evt.clientX + 16, y = evt.clientY + 14;
+  if (x + w > window.innerWidth - 12) x = evt.clientX - w - 16;
+  if (y + h > window.innerHeight - 12) y = evt.clientY - h - 16;
+  tt.style.left = x + 'px';
+  tt.style.top = y + 'px';
+}
+function hideTT() { tt.style.display = 'none'; }
+
+function svgEl(tag, attrs = {}, text = '') {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== '') el.textContent = text;
+  return el;
+}
+
+function getFilteredData() {
+  if (state.range === 'h1') return DATA.filter(r => r.d <= '2026-07-03');
+  if (state.range === 'jul') return DATA.filter(r => r.d >= '2026-06-18' && r.d <= '2026-08-31');
+  if (state.range === 'h2') return DATA.filter(r => r.d >= '2026-09-01');
+  return DATA;
+}
+
+function renderMainChart() {
+  const svg = document.getElementById('mainChart');
+  svg.innerHTML = '';
+  const rows = getFilteredData();
+  const W = 1200, H = 390;
+  const pad = { l: 64, r: 64, t: 28, b: 36 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const n = rows.length;
+  const xAt = i => pad.l + (i / Math.max(1, n - 1)) * pw;
+
+  const base = {};
+  for (const k of ['close', 'rzrqye', 'f1', 'etf', 'cyb']) {
+    const fv = rows.find(r => r[k] != null);
+    base[k] = fv ? fv[k] : 1;
+  }
+
+  for (let i = 0; i < n; i++) {
+    const r = rows[i];
+    const x0 = xAt(Math.max(0, i - 0.5)), x1 = xAt(Math.min(n - 1, i + 0.5));
+    if (r.wf != null && r.wf >= 85) {
+      svg.appendChild(svgEl('rect', { x: x0, y: pad.t, width: Math.max(3, x1 - x0), height: ph, fill: 'rgba(220,38,38,0.14)' }));
+    } else if (r.wf != null && r.wf <= 16) {
+      svg.appendChild(svgEl('rect', { x: x0, y: pad.t, width: Math.max(3, x1 - x0), height: ph, fill: 'rgba(5,150,105,0.14)' }));
+    }
+  }
+
+  const activeKeys = Object.keys(state.series).filter(k => state.series[k]);
+  let yLeftMin, yLeftMax, yRightMin, yRightMax;
+  if (state.mode === 'norm') {
+    let mn = Infinity, mx = -Infinity;
+    for (const r of rows) {
+      for (const k of activeKeys) {
+        if (r[k] != null) {
+          const v = r[k] / base[k] * 100;
+          if (v < mn) mn = v;
+          if (v > mx) mx = v;
+        }
+      }
+    }
+    if (!Number.isFinite(mn)) { mn = 60; mx = 160; }
+    const span = Math.max(10, mx - mn);
+    yLeftMin = mn - span * 0.08;
+    yLeftMax = mx + span * 0.08;
+  } else {
+    const mVals = rows.filter(r => r.rzrqye != null).map(r => r.rzrqye);
+    const tMin = Math.min(...mVals), tMax = Math.max(...mVals);
+    yLeftMin = tMin - (tMax - tMin) * 0.1;
+    yLeftMax = tMax + (tMax - tMin) * 0.1;
+    const pVals = rows.filter(r => r.close != null).map(r => r.close);
+    const pMin = Math.min(...pVals), pMax = Math.max(...pVals);
+    yRightMin = pMin - (pMax - pMin) * 0.1;
+    yRightMax = pMax + (pMax - pMin) * 0.1;
+  }
+
+  const yLeft = v => pad.t + ph - ((v - yLeftMin) / (yLeftMax - yLeftMin)) * ph;
+  const yRight = v => pad.t + ph - ((v - yRightMin) / (yRightMax - yRightMin)) * ph;
+
+  const ticks = 6;
+  for (let t = 0; t <= ticks; t++) {
+    const val = yLeftMin + (yLeftMax - yLeftMin) * (t / ticks);
+    const y = yLeft(val);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: '#e2e8f0', 'stroke-dasharray': t === 0 ? '' : '3,3' }));
+    svg.appendChild(svgEl('text', { x: pad.l - 8, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11 },
+      state.mode === 'norm' ? val.toFixed(0) : val.toFixed(0) + '亿'));
+    if (state.mode === 'raw') {
+      const rVal = yRightMin + (yRightMax - yRightMin) * (t / ticks);
+      svg.appendChild(svgEl('text', { x: W - pad.r + 8, y: y + 4, 'text-anchor': 'start', fill: '#dc2626', 'font-size': 11 }, rVal.toFixed(0) + '元'));
+    }
+  }
+  svg.appendChild(svgEl('text', { x: pad.l, y: 16, fill: '#475569', 'font-size': 11, 'font-weight': 700 },
+    state.mode === 'norm' ? '区间起点归一化 (=100)' : '个股两融余额 (亿元, 左轴)'));
+  if (state.mode === 'raw') {
+    svg.appendChild(svgEl('text', { x: W - pad.r, y: 16, 'text-anchor': 'end', fill: '#dc2626', 'font-size': 11, 'font-weight': 700 }, '中际旭创股价 (元, 右轴)'));
+  }
+
+  if (state.mode === 'norm' && yLeftMin < 100 && yLeftMax > 100) {
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: yLeft(100), y2: yLeft(100), stroke: '#94a3b8', 'stroke-width': 1, 'stroke-dasharray': '5,4' }));
+  }
+
+  let lastLabelX = -100;
+  for (let i = 0; i < n; i++) {
+    const d = rows[i].d;
+    const prev = i > 0 ? rows[i - 1].d : '';
+    const isMonthStart = i === 0 || d.slice(0, 7) !== prev.slice(0, 7);
+    const x = xAt(i);
+    if ((isMonthStart || i === n - 1) && x - lastLabelX > 52) {
+      svg.appendChild(svgEl('line', { x1: x, x2: x, y1: pad.t + ph, y2: pad.t + ph + 5, stroke: '#94a3b8' }));
+      svg.appendChild(svgEl('text', { x, y: pad.t + ph + 20, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11 }, d.slice(2, 10)));
+      lastLabelX = x;
+    }
+  }
+
+  const drawKeys = state.mode === 'raw' ? ['rzrqye', 'close'] : ['cyb', 'etf', 'f1', 'rzrqye', 'close'];
+  for (const k of drawKeys) {
+    if (!state.series[k]) continue;
+    let pathD = '';
+    for (let i = 0; i < n; i++) {
+      const rawV = rows[i][k];
+      if (rawV == null) continue;
+      const x = xAt(i);
+      const y = state.mode === 'norm'
+        ? yLeft(rawV / base[k] * 100)
+        : (k === 'rzrqye' ? yLeft(rawV) : yRight(rawV));
+      pathD += (pathD === '' ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+    }
+    svg.appendChild(svgEl('path', {
+      d: pathD, fill: 'none',
+      stroke: SERIES_META[k].color,
+      'stroke-width': (k === 'close' || k === 'rzrqye') ? 2.6 : 1.9,
+      'stroke-dasharray': k === 'f1' ? '5,3' : '',
+      'stroke-linejoin': 'round'
+    }));
+  }
+
+  rows.forEach((r, i) => {
+    if (EVENTS[r.d]) {
+      const x = xAt(i);
+      svg.appendChild(svgEl('line', { x1: x, x2: x, y1: pad.t, y2: pad.t + ph, stroke: 'rgba(100,116,139,0.28)', 'stroke-dasharray': '2,3' }));
+      svg.appendChild(svgEl('circle', { cx: x, cy: pad.t + 6, r: 4, fill: '#f59e0b', stroke: '#fff', 'stroke-width': 1.2 }));
+    }
+  });
+
+  const chLine = svgEl('line', { x1: 0, x2: 0, y1: pad.t, y2: pad.t + ph, stroke: '#334155', 'stroke-width': 1, 'stroke-dasharray': '3,3', visibility: 'hidden' });
+  svg.appendChild(chLine);
+  const hitRect = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+  hitRect.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) / rect.width * W;
+    const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+    const r = rows[idx];
+    const cx = xAt(idx);
+    chLine.setAttribute('x1', cx); chLine.setAttribute('x2', cx); chLine.setAttribute('visibility', 'visible');
+
+    let h = `<div class="tt-date"><span>${r.d}</span><span style="color:${r.pct>=0?'#fca5a5':'#6ee7b7'}">${r.pct>=0?'+':''}${r.pct.toFixed(2)}%</span></div>`;
+    h += `<div class="tt-row"><span style="color:#fca5a5">收盘价 / 流通市值</span><strong>${r.close.toFixed(2)}元 / ${r.circ_mv ? r.circ_mv.toFixed(0)+'亿' : '-'}</strong></div>`;
+    if (r.rzrqye != null) {
+      h += `<div class="tt-row"><span style="color:#93c5fd">个股两融余额</span><strong>${r.rzrqye.toFixed(2)} 亿</strong></div>`;
+      h += `<div class="tt-row"><span style="color:#67e8f9">F1 筹码杠杆渗透率</span><strong>${r.f1.toFixed(2)}%</strong></div>`;
+      h += `<div class="tt-row"><span style="color:#cbd5e1">F2 买占成交 / F3 周转</span><span>${r.f2.toFixed(2)}% / ${r.f3.toFixed(2)}%</span></div>`;
+      h += `<div class="tt-row"><span style="color:#cbd5e1">当日融资净买入</span><span style="color:${r.net>=0?'#fca5a5':'#6ee7b7'}">${r.net>=0?'+':''}${r.net.toFixed(2)} 亿</span></div>`;
+      h += `<div class="tt-row"><span style="color:#fde68a">90日标准化MCCI / 原始MCCI</span><strong>${r.wf ?? '预热'} / ${r.wf_raw ?? '预热'} 分</strong></div>`;
+    }
+    if (EVENTS[r.d]) h += `<div class="tt-evt">${EVENTS[r.d]}</div>`;
+    showTT(e, h);
+    if (r.rzrqye != null) renderMcciInspector(r.d, false);
+  });
+  hitRect.addEventListener('mouseleave', () => { chLine.setAttribute('visibility', 'hidden'); hideTT(); });
+  svg.appendChild(hitRect);
+  renderCrowdChart(rows);
+}
+
+function renderCrowdChart(rows) {
+  const svg = document.getElementById('crowdChart');
+  svg.innerHTML = '';
+  const W = 1200, H = 165;
+  const pad = { l: 64, r: 64, t: 22, b: 24 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const n = rows.length;
+  const xAt = i => pad.l + (i / Math.max(1, n - 1)) * pw;
+  const yAt = v => pad.t + ph - (v / 100) * ph;
+
+  svg.appendChild(svgEl('rect', { x: pad.l, y: yAt(100), width: pw, height: yAt(85) - yAt(100), fill: 'rgba(220,38,38,0.09)' }));
+  svg.appendChild(svgEl('rect', { x: pad.l, y: yAt(15), width: pw, height: yAt(0) - yAt(15), fill: 'rgba(5,150,105,0.10)' }));
+
+  for (const [v, col, dash] of [[85, '#dc2626', '4,3'], [50, '#cbd5e1', '2,3'], [15, '#059669', '4,3']]) {
+    const y = yAt(v);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: col, 'stroke-width': 1.1, 'stroke-dasharray': dash }));
+    svg.appendChild(svgEl('text', { x: pad.l - 8, y: y + 4, 'text-anchor': 'end', fill: col === '#cbd5e1' ? '#64748b' : col, 'font-size': 10.5, 'font-weight': 600 }, v));
+  }
+  svg.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#0f172a', 'font-size': 11, 'font-weight': 700 },
+    '流通市值标准化 90日MCCI (红实线) vs 未标准化原始余额MCCI (灰虚线) · ≥85 过热恶化逃顶 / ≤15 出清抄底'));
+
+  let pStd = '', pRaw = '';
+  rows.forEach((r, i) => {
+    const valStd = r.wf ?? r.crowd;
+    if (valStd == null) return;
+    const x = xAt(i).toFixed(1);
+    pStd += (pStd === '' ? 'M' : 'L') + x + ',' + yAt(valStd).toFixed(1);
+    if (r.wf_raw != null) {
+      pRaw += (pRaw === '' ? 'M' : 'L') + x + ',' + yAt(r.wf_raw).toFixed(1);
+    }
+  });
+  if (pRaw) svg.appendChild(svgEl('path', { d: pRaw, fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.35, 'stroke-dasharray': '3,3' }));
+  svg.appendChild(svgEl('path', { d: pStd, fill: 'none', stroke: '#e11d48', 'stroke-width': 2.2 }));
+
+  rows.forEach((r, i) => {
+    const sig = SIG_MAP[r.d];
+    if (!sig) return;
+    const yVal = r.wf ?? r.crowd ?? 50;
+    const x = xAt(i), y = yAt(yVal);
+    const col = sig.type === 'top' ? '#dc2626' : '#059669';
+    svg.appendChild(svgEl('circle', { cx: x, cy: y, r: 5, fill: col, stroke: '#fff', 'stroke-width': 1.5 }));
+    const ly = sig.type === 'top' ? Math.max(pad.t + 12, y - 8) : Math.min(pad.t + ph - 3, y + 14);
+    svg.appendChild(svgEl('text', { x, y: ly, 'text-anchor': 'middle', fill: col, 'font-size': 10.5, 'font-weight': 800 }, sig.id));
+  });
+
+  const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+  hit.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) / rect.width * W;
+    const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+    const r = rows[idx];
+    let h = `<div class="tt-date"><span>${r.d}</span><span>标准化WF90: ${r.wf ?? '-'}分</span></div>`;
+    if (r.rzrqye != null) {
+      h += `<div class="tt-row"><span>标准化WF90 / 全年分位</span><strong>${r.wf ?? '预热'} / ${r.crowd} 分</strong></div>`;
+      h += `<div class="tt-row"><span>未标准化原始余额WF90</span><span>${r.wf_raw ?? '预热'} 分</span></div>`;
+      h += `<div class="tt-row"><span>战术流量拥挤度</span><span>${r.tac} 分</span></div>`;
+      h += `<div class="tt-row"><span>F1渗透率 / 两融余额</span><span>${r.f1}% / ${r.rzrqye.toFixed(2)}亿</span></div>`;
+    }
+    showTT(e, h);
+  });
+  hit.addEventListener('mouseleave', hideTT);
+  svg.appendChild(hit);
+}
+
+function renderFlowChart() {
+  const svg = document.getElementById('flowChart');
+  const cap = document.getElementById('flowCaption');
+  svg.innerHTML = '';
+  const W = 680, H = 315, pad = { l: 56, r: 46, t: 24, b: 38 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  if (state.flow === 'monthly') {
+    cap.innerHTML = '<strong>月度净流特征：</strong> 4~6月合计融资净买入 <strong>+233.36亿</strong> 推升流通市值破 1.4万亿；7月净偿还 <strong>-116.21亿</strong>（其中 7/30 港股挂牌单日 -40.50亿），10月净偿还 <strong>-130.24亿</strong> 为全年最大单月；12月截至15日回流 <strong>+15.32亿</strong>。';
+    const n = MONTHLY.length;
+    const vals = MONTHLY.map(m => m.netFlow);
+    const minV = Math.min(-140, Math.min(...vals) * 1.15);
+    const maxV = Math.max(180, Math.max(...vals) * 1.15);
+    const yAt = v => pad.t + ph - ((v - minV) / (maxV - minV)) * ph;
+    const y0 = yAt(0);
+    for (const v of [-120, -60, 0, 60, 120, 160]) {
+      if (v < minV || v > maxV) continue;
+      const y = yAt(v);
+      svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: v === 0 ? '#64748b' : '#e2e8f0', 'stroke-dasharray': v === 0 ? '' : '3,3' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 6, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 10.5 }, v));
+    }
+    svg.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#475569', 'font-size': 11, 'font-weight': 700 }, '中际旭创 月度融资净买入/净偿还 (亿元)'));
+    const slot = pw / n, bw = slot * 0.62;
+    MONTHLY.forEach((m, i) => {
+      const x = pad.l + i * slot + (slot - bw) / 2;
+      const y = m.netFlow >= 0 ? yAt(m.netFlow) : y0;
+      const h = Math.max(2, Math.abs(yAt(m.netFlow) - y0));
+      const rect = svgEl('rect', { x, y, width: bw, height: h, rx: 3, fill: m.netFlow >= 0 ? '#ef4444' : '#10b981', style: 'cursor:pointer' });
+      rect.addEventListener('mousemove', e => showTT(e,
+        `<div class="tt-date"><span>${m.ym} (${m.n}交易日)</span><span>净流 ${m.netFlow>=0?'+':''}${m.netFlow.toFixed(2)}亿</span></div>` +
+        `<div class="tt-row"><span>月末收盘 / 流通市值</span><span>${m.endClose}元 / ${m.endMv}亿</span></div>` +
+        `<div class="tt-row"><span>月末两融 / F1渗透率</span><span>${m.endTot}亿 / ${m.endF1}%</span></div>` +
+        `<div class="tt-row"><span>日均融资买入 / 偿还</span><span>${m.avgBuy}亿 / ${m.avgRepay}亿</span></div>`
+      ));
+      rect.addEventListener('mouseleave', hideTT);
+      svg.appendChild(rect);
+      svg.appendChild(svgEl('text', { x: x + bw / 2, y: pad.t + ph + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, m.ym.slice(5) + '月'));
+      svg.appendChild(svgEl('text', {
+        x: x + bw / 2, y: m.netFlow >= 0 ? y - 4 : y + h + 11,
+        'text-anchor': 'middle', fill: m.netFlow >= 0 ? '#b91c1c' : '#047857', 'font-size': 9.5, 'font-weight': 700
+      }, (m.netFlow >= 0 ? '+' : '') + m.netFlow.toFixed(1)));
+    });
+  } else if (state.flow === 'f1') {
+    cap.innerHTML = '<strong>F1 筹码杠杆渗透率（两融/流通市值）反直觉真相：</strong> 全年最低值 <strong>2.45%</strong> 恰恰出现在 5/12 主升浪突破千元时；全年最高值 <strong>3.92%</strong> 出现在 12/09 底部横盘吸筹期（3.63% 为全年90分位警戒线）。';
+    const rows = DATA.filter(r => r.f1 != null);
+    const n = rows.length, xAt = i => pad.l + (i / (n - 1)) * pw;
+    const minV = 2.3, maxV = 4.05, yAt = v => pad.t + ph - ((v - minV) / (maxV - minV)) * ph;
+    for (const v of [2.5, 2.8, 3.23, 3.63, 3.9]) {
+      const y = yAt(v);
+      const isHi = v === 3.63, isMid = v === 3.23;
+      svg.appendChild(svgEl('line', {
+        x1: pad.l, x2: W - pad.r, y1: y, y2: y,
+        stroke: isHi ? '#dc2626' : (isMid ? '#94a3b8' : '#e2e8f0'),
+        'stroke-dasharray': (isHi || isMid) ? '4,3' : '2,3'
+      }));
+      svg.appendChild(svgEl('text', { x: pad.l - 6, y: y + 4, 'text-anchor': 'end', fill: isHi ? '#dc2626' : '#64748b', 'font-size': 10.5 }, v + '%'));
+    }
+    svg.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#0891b2', 'font-size': 11, 'font-weight': 700 }, 'F1 筹码杠杆渗透率 = 两融余额 / 流通市值 (%) · 红线3.63%为90分位'));
+    let p = '';
+    rows.forEach((r, i) => { p += (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yAt(r.f1).toFixed(1); });
+    svg.appendChild(svgEl('path', { d: p, fill: 'none', stroke: '#0891b2', 'stroke-width': 2.1 }));
+    let lx = -100;
+    rows.forEach((r, i) => {
+      const x = xAt(i);
+      if ((i === 0 || r.d.slice(0,7) !== rows[i-1].d.slice(0,7)) && x - lx > 42) {
+        svg.appendChild(svgEl('text', { x, y: pad.t + ph + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, r.d.slice(5,7) + '月'));
+        lx = x;
+      }
+    });
+    const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+    hit.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) / rect.width * W;
+      const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+      const r = rows[idx];
+      showTT(e, `<div class="tt-date"><span>${r.d}</span><span>F1: ${r.f1}%</span></div><div class="tt-row"><span>两融余额</span><span>${r.rzrqye} 亿</span></div><div class="tt-row"><span>流通市值</span><span>${r.circ_mv} 亿</span></div><div class="tt-row"><span>收盘价</span><span>${r.close} 元</span></div>`);
+    });
+    hit.addEventListener('mouseleave', hideTT);
+    svg.appendChild(hit);
+  } else {
+    cap.innerHTML = '<strong>流量脉搏（F2 融资占成交比 & F3 内生换手）：</strong> 11-20 谷底时 F2 缩至 8.35%、F3 缩至 8.39%；11-30 保证金降至 80% 首日，F3 内生换手率瞬间爆表至 <strong>34.31%</strong>（单日换手超三成融资盘）！';
+    const rows = DATA.filter(r => r.f2 != null);
+    const n = rows.length, xAt = i => pad.l + (i / (n - 1)) * pw;
+    const minV = 4, maxV = 36, yAt = v => pad.t + ph - ((v - minV) / (maxV - minV)) * ph;
+    for (const v of [8, 14, 20, 26, 32]) {
+      const y = yAt(v);
+      svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: '#e2e8f0', 'stroke-dasharray': '3,3' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 6, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 10.5 }, v + '%'));
+    }
+    svg.appendChild(svgEl('text', { x: pad.l, y: 14, fill: '#2563eb', 'font-size': 11, 'font-weight': 700 }, '— F2 融资买入占成交额比 (%)'));
+    svg.appendChild(svgEl('text', { x: pad.l + 210, y: 14, fill: '#d97706', 'font-size': 11, 'font-weight': 700 }, '--- F3 融资内生周转率 (%)'));
+    let p2 = '', p3 = '';
+    rows.forEach((r, i) => {
+      p2 += (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yAt(r.f2).toFixed(1);
+      p3 += (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yAt(r.f3).toFixed(1);
+    });
+    svg.appendChild(svgEl('path', { d: p3, fill: 'none', stroke: '#d97706', 'stroke-width': 1.5, 'stroke-dasharray': '3,2' }));
+    svg.appendChild(svgEl('path', { d: p2, fill: 'none', stroke: '#2563eb', 'stroke-width': 1.9 }));
+    let lx = -100;
+    rows.forEach((r, i) => {
+      const x = xAt(i);
+      if ((i === 0 || r.d.slice(0,7) !== rows[i-1].d.slice(0,7)) && x - lx > 42) {
+        svg.appendChild(svgEl('text', { x, y: pad.t + ph + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10 }, r.d.slice(5,7) + '月'));
+        lx = x;
+      }
+    });
+    const hit = svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' });
+    hit.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) / rect.width * W;
+      const idx = Math.max(0, Math.min(n - 1, Math.round((sx - pad.l) / pw * (n - 1))));
+      const r = rows[idx];
+      showTT(e, `<div class="tt-date"><span>${r.d}</span><span>成交 ${r.amount.toFixed(1)}亿</span></div><div class="tt-row"><span>F2 融资买占成交比</span><strong>${r.f2}%</strong></div><div class="tt-row"><span>F3 融资内生周转率</span><strong>${r.f3}%</strong></div><div class="tt-row"><span>当日融资买入</span><span>${r.rzmre.toFixed(2)} 亿</span></div>`);
+    });
+    hit.addEventListener('mouseleave', hideTT);
+    svg.appendChild(hit);
+  }
+}
+
+function renderBacktestTable() {
+  const stbl = document.getElementById('signalsTable');
+  let shtml = `<thead><tr>
+    <th>编号</th><th>预警类型</th><th>触发日期</th><th>触发时点个股 MCCI 与四因子读数</th><th>对应股价拐点</th><th>后续波段真实表现</th>
+  </tr></thead><tbody>`;
+  for (const s of SIGNALS) {
+    const isTop = s.type === 'top';
+    shtml += `<tr>
+      <td><strong>${s.id}</strong></td>
+      <td><span class="badge ${isTop ? 'badge-red' : 'badge-green'}">${s.tag}</span></td>
+      <td><strong>${s.sigDate}</strong></td>
+      <td style="text-align:left">${s.metric}</td>
+      <td>${s.turnInfo}</td>
+      <td class="${isTop ? 'dn' : 'up'}"><strong>${s.wave}</strong></td>
+    </tr>`;
+  }
+  shtml += '</tbody>';
+  stbl.innerHTML = shtml;
+
+  const tbl = document.getElementById('backtestTable');
+  const rows = BACKTEST[state.fwd];
+  const cell = s => {
+    if (!s || s.n === 0 || s.avg == null) return `<td style="color:#94a3b8">样本未满${state.fwd}日</td>`;
+    const cls = s.avg > 0 ? 'up' : (s.avg < 0 ? 'dn' : '');
+    return `<td class="${cls}"><strong>${s.avg>=0?'+':''}${s.avg.toFixed(2)}%</strong> <span style="color:#64748b;font-weight:400">(上涨胜率 ${s.win.toFixed(1)}%)</span></td>`;
+  };
+  let html = `<thead><tr>
+    <th>个股拥挤度区间定义 (2026实盘检验)</th>
+    <th>信号角色</th>
+    <th>样本天数</th>
+    <th>中际旭创 未来${state.fwd}日均收益 (胜率)</th>
+    <th>相对创业板指 未来${state.fwd}日超额收益</th>
+  </tr></thead><tbody>`;
+  for (const r of rows) {
+    html += `<tr>
+      <td><strong>${r.label}</strong></td>
+      <td><span class="badge ${r.cls}">${r.tag}</span></td>
+      <td>${r.stk.n} 日</td>
+      ${cell(r.stk)}
+      ${cell(r.alpha)}
+    </tr>`;
+  }
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
+function renderMonthlyTable() {
+  const tbl = document.getElementById('monthlyTable');
+  let html = `<thead><tr>
+    <th>月份</th><th>交易日</th><th>月末收盘(元)</th><th>月涨跌幅</th><th>月末流通市值(亿)</th>
+    <th>月末两融(亿)</th><th>月末F1渗透率</th><th>日均买(亿)</th><th>日均还(亿)</th><th>全月净流(亿)</th><th>日均F2占比</th>
+  </tr></thead><tbody>`;
+  for (const m of MONTHLY) {
+    html += `<tr>
+      <td><strong>${m.ym}</strong></td>
+      <td>${m.n}</td>
+      <td><strong>${m.endClose.toFixed(2)}</strong></td>
+      <td class="${m.mPct>=0?'up':'dn'}">${m.mPct>=0?'+':''}${m.mPct.toFixed(2)}%</td>
+      <td>${m.endMv.toLocaleString()}</td>
+      <td><strong>${m.endTot.toFixed(2)}</strong></td>
+      <td>${m.endF1.toFixed(2)}%</td>
+      <td>${m.avgBuy.toFixed(2)}</td>
+      <td>${m.avgRepay.toFixed(2)}</td>
+      <td class="${m.netFlow>=0?'up':'dn'}"><strong>${m.netFlow>=0?'+':''}${m.netFlow.toFixed(2)}</strong></td>
+      <td>${m.avgF2.toFixed(2)}%</td>
+    </tr>`;
+  }
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
+function renderMcciInspector(dateStr, syncBtn = true) {
+  const r = DATA.find(x => x.d === dateStr && x.rzrqye != null);
+  if (!r) return;
+  if (syncBtn) {
+    document.querySelectorAll('#mcciPresetBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.d === dateStr));
+  }
+  const head = document.getElementById('mcciHead');
+  const bars = document.getElementById('mcciBars');
+  let badge = '<span class="badge badge-slate">常态博弈区</span>';
+  if (r.wf != null && r.wf >= 85) badge = '<span class="badge badge-red">▼ 触发 WF90≥85 过热恶化逃顶预警</span>';
+  else if (r.wf != null && r.wf <= 15) badge = '<span class="badge badge-green">▲ 触发 WF90≤15 深度出清低吸信号</span>';
+  else if (r.tac <= 26) badge = '<span class="badge badge-teal">▲ 战术流量冰点区 (买盘极度冷却)</span>';
+  else if (r.f1 >= 3.70) badge = '<span class="badge badge-amber">⚠ 筹码高杠杆渗透区 (F1≥3.7%)</span>';
+
+  head.innerHTML = `<div><strong style="font-size:15px">${r.d}</strong> · 收盘 <strong>${r.close.toFixed(2)}元</strong> (${r.pct>=0?'+':''}${r.pct.toFixed(2)}%) &nbsp;${badge}</div>
+    <div style="font-size:12.5px">90日滚动 <strong>${r.wf ?? '预热期'}</strong> 分 · 全年分位 <strong>${r.crowd}</strong> 分 · 战术流量 <strong>${r.tac}</strong> 分</div>`;
+
+  const items = [
+    { name: 'F1 筹码杠杆渗透 (35%)', pct: r.p1, raw: r.f1.toFixed(2) + '% (' + r.rzrqye.toFixed(1) + '亿)' },
+    { name: 'F2 融资占成交比 (25%)', pct: r.p2, raw: r.f2.toFixed(2) + '%' },
+    { name: 'F3 融资内生周转 (25%)', pct: r.p3, raw: r.f3.toFixed(2) + '%' },
+    { name: 'F4 渗透率20日乖离 (15%)', pct: r.p4, raw: (r.f4 >= 0 ? '+' : '') + r.f4.toFixed(2) + '%' },
+  ];
+  bars.innerHTML = items.map(it => {
+    const col = it.pct >= 85 ? '#dc2626' : (it.pct <= 15 ? '#059669' : '#2563eb');
+    return `<div class="fbar-row">
+      <div style="font-weight:600;color:#334155">${it.name}</div>
+      <div class="fbar-track"><div class="fbar-fill" style="width:${Math.max(2, it.pct)}%;background:${col}"></div></div>
+      <div style="text-align:right"><strong>${it.raw}</strong> <span style="color:#64748b;font-size:11px">(${it.pct.toFixed(0)}分位)</span></div>
+    </div>`;
+  }).join('');
+}
+
+document.querySelectorAll('#modeBtns .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#modeBtns .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.mode = b.dataset.mode; renderMainChart();
+}));
+document.querySelectorAll('#rangeBtns .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rangeBtns .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.range = b.dataset.range; renderMainChart();
+}));
+document.querySelectorAll('#mainLegend .toggle-chip').forEach(c => c.addEventListener('click', () => {
+  const k = c.dataset.series;
+  state.series[k] = !state.series[k];
+  c.classList.toggle('off', !state.series[k]);
+  renderMainChart();
+}));
+document.querySelectorAll('#flowTabs .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#flowTabs .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.flow = b.dataset.flow; renderFlowChart();
+}));
+document.querySelectorAll('#fwdBtns .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#fwdBtns .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.fwd = +b.dataset.fwd; renderBacktestTable();
+}));
+document.querySelectorAll('#mcciPresetBtns .btn').forEach(b => b.addEventListener('click', () => {
+  renderMcciInspector(b.dataset.d, true);
+}));
+
+renderMainChart();
+renderFlowChart();
+renderBacktestTable();
+renderMonthlyTable();
+renderMcciInspector('2026-12-15', true);
+</script>
+</body>
+</html>
